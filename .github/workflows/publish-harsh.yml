@@ -46,10 +46,10 @@ jobs:
       - name: Package the signed debug-variant APK
         run: |
           mkdir -p packaged
-          cp app/build/outputs/apk/debug/app-debug.apk packaged/HARSH-MUSIC-v1.8.0-harsh.2-debug.apk
+          cp app/build/outputs/apk/debug/app-debug.apk packaged/HARSH-MUSIC-v1.8.0-harsh.3-debug.apk
           "$ANDROID_HOME/build-tools/36.0.0/apksigner" verify --verbose packaged/*.apk
           cd packaged
-          sha256sum HARSH-MUSIC-v1.8.0-harsh.2-debug.apk > HARSH-MUSIC-v1.8.0-harsh.2-debug.apk.sha256
+          sha256sum HARSH-MUSIC-v1.8.0-harsh.3-debug.apk > HARSH-MUSIC-v1.8.0-harsh.3-debug.apk.sha256
       - uses: actions/upload-artifact@v4
         with:
           name: HARSH-MUSIC-debug-native-runtime
@@ -63,10 +63,14 @@ jobs:
             --title "HARSH MUSIC · Green & Anime" \
             --notes-file RELEASE_NOTES_HARSH.md
 
-      - name: Supersede the unannounced initial theme-transition candidate
+      - name: Mark superseded redesign candidates
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          if [ "$GITHUB_REF_NAME" = "harsh-v1.8.0.2" ] && gh release view harsh-v1.8.0.1 >/dev/null 2>&1; then
-            gh release edit harsh-v1.8.0.1 --prerelease --title "HARSH MUSIC · Superseded initial redesign candidate"
+          if [ "$GITHUB_REF_NAME" = "harsh-v1.8.0.3" ]; then
+            for old in harsh-v1.8.0.1 harsh-v1.8.0.2; do
+              if gh release view "$old" >/dev/null 2>&1; then
+                gh release edit "$old" --prerelease --title "HARSH MUSIC · Superseded redesign candidate"
+              fi
+            done
           fi

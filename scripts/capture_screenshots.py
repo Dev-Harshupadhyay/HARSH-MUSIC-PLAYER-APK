@@ -54,6 +54,12 @@ def click(text,scroll=False,exact=True):
         if scroll:adb('shell','input','swipe',240,790,240,320,300)
         time.sleep(.3)
     return False
+def assert_waveform_visible():
+    found=[n for n in nodes() if n.get('content-desc')=='Playback-state waveform']
+    assert found, 'Playback-state waveform not exposed on actual player'
+    bounds=list(map(int,re.findall(r'-?\d+',found[0].get('bounds',''))))
+    assert len(bounds)==4 and bounds[3]-bounds[1]>=24 and 0<=bounds[1]<bounds[3]<=960, f'Waveform clipped: {bounds}'
+    results.setdefault('waveform_visible_bounds',[]).append(bounds)
 def profile():
     root=ET.fromstring(adb('shell','run-as',PKG,'cat','shared_prefs/harsh_experience.xml'))
     return json.loads(next(n.text for n in root if n.get('name')=='profile'))
@@ -118,7 +124,7 @@ try:
     matches=[n for n in nodes() if n.get('text')=='UI test tone A' and center(n)]
     assert matches,'Mini-player track metadata missing'
     adb('shell','input','tap',*max((center(n) for n in matches),key=lambda p:p[1]));time.sleep(2)
-    shot('player-anime-dark-playing')
+    assert_waveform_visible();shot('player-anime-dark-playing')
     sessions=adb('shell','dumpsys','media_session').decode(errors='replace');(OUT/'media-session-playing.txt').write_text(sessions)
     assert re.search(r'state=3\b',sessions), 'Android media session did not report actual playing state'
     adb('shell','screenrecord','--time-limit','6','--bit-rate','1500000','/sdcard/harsh-player-motion.mp4')
@@ -146,7 +152,7 @@ try:
         matches=[n for n in nodes() if n.get('text')=='UI test tone B' and center(n)]
         assert matches,'Persistent mini-player lost current local track during navigation'
         adb('shell','input','tap',*max((center(n) for n in matches),key=lambda p:p[1]));time.sleep(2)
-        shot('player-'+appearance.replace('_','-'))
+        assert_waveform_visible();shot('player-'+appearance.replace('_','-'))
         assert profile()['appearance']==appearance
         sessions=adb('shell','dumpsys','media_session').decode(errors='replace')
         assert re.search(r'state=3\b',sessions),'Playback interrupted while changing appearance'

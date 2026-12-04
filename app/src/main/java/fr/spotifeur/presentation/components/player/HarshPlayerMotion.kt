@@ -35,6 +35,8 @@ import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.contentDescription
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.compose.currentStateAsState
@@ -109,7 +111,7 @@ internal object HarshMotion {
         }
     }
     val accent = LocalMaterialTheme.current.primary
-    Canvas(modifier.fillMaxWidth().height(36.dp).padding(horizontal = 24.dp, vertical = 4.dp)) {
+    Canvas(modifier.fillMaxWidth().height(36.dp).semantics { contentDescription = "Playback-state waveform" }.padding(horizontal = 24.dp, vertical = 4.dp)) {
         val count = 40
         val step = size.width / count
         for (i in 0 until count) {
