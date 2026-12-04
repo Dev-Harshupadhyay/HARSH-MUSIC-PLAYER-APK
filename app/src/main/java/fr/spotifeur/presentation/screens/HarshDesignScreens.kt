@@ -106,13 +106,14 @@ import fr.spotifeur.ui.theme.LocalHarshAppearance
             val badgeH = if (green) .070f else if (light) .17f else .133f
             // Opaque native pill occludes ONLY the baked-in greeting. Source image stays byte-exact.
             // Text scales to the original badge bounds; system font scaling remains supported.
+            val badgeFontSize = with(androidx.compose.ui.platform.LocalDensity.current) { (maxWidth * badgeW * .068f).toSp() }
             val badgeAccent = if (green) Color(0xFF20F076) else Color(0xFFCC39FF)
             Box(Modifier.offset(x = maxWidth * badgeX, y = maxHeight * badgeY)
                 .width(maxWidth * badgeW).height(maxHeight * badgeH)
                 .clip(RoundedCornerShape(50)).background(if (green) Color(0xFF001A0B) else Color(0xFF1E003B))
                 .border(1.dp, badgeAccent, RoundedCornerShape(50)), contentAlignment = Alignment.Center) {
                 Text(greeting.label, color = Color.White, fontWeight = FontWeight.SemiBold,
-                    fontSize = with(androidx.compose.ui.platform.LocalDensity.current) { (maxWidth * badgeW * .068f).toSp() },
+                    fontSize = badgeFontSize,
                     maxLines = 1, modifier = Modifier.padding(horizontal = 3.dp))
             }
             Box(Modifier.offset(x = maxWidth * (if (green) .06f else if (light) .05f else .108f),
