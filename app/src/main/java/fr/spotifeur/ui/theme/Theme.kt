@@ -115,7 +115,9 @@ fun SpotifeurTheme(
     content: @Composable () -> Unit
 ) {
     val context = LocalContext.current
-    val targetColorScheme = when {
+    // ColorScheme uses reference identity. Recreating it on every animation frame restarts
+    // LaunchedEffect(target) forever, leaving the old palette visible until a restart.
+    val targetColorScheme = androidx.compose.runtime.remember(appearance?.appearance, darkTheme, colorSchemePairOverride, context) { when {
         appearance != null -> harshColorScheme(appearance)
         colorSchemePairOverride == null && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S -> {
             // Tema dinámico del sistema como prioridad si no hay override
@@ -139,6 +141,7 @@ fun SpotifeurTheme(
         else -> LightColorScheme.deepControlsForLight()
     }
 
+    }
     val finalColorScheme = fr.spotifeur.presentation.components.scoped.rememberBatchAnimatedColorScheme(targetColorScheme)
     SpotifeurStatusBarStyle(
         color = finalColorScheme.background,
