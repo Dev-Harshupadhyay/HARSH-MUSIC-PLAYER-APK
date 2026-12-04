@@ -1,81 +1,77 @@
-<p align="center"><img src="docs/harsh/logo.svg" width="104" alt="HARSH MUSIC"></p>
-<h1 align="center">HARSH MUSIC</h1>
-<p align="center"><strong>Your Music. Your World.</strong><br>Made by Harsh · Android · Kotlin + Jetpack Compose</p>
+<p align="center"><img src="docs/harsh/references/approved-logo.png" width="112" alt="Approved HARSH MUSIC monogram"></p>
+<h1 align="center">HARSH MUSIC · v1.9.0</h1>
+<p align="center">Your Music. Your World. · Made by Harsh · Existing Kotlin/Compose Android app</p>
 
-## Green or Anime. Your choice.
+## Exactly three themes
 
-- **Anime Dark** by default: cinematic black/plum surfaces, purple controls and an original fixed anime Home banner.
-- **Anime Light**: bright lavender/white surfaces with the same working features.
-- **Green UI**: clean original HARSH MUSIC identity; selecting it initially opens **Green Light**. Green Dark is also available.
-- Change the entire experience in **Profile → Appearance**. Your last choice survives restart; system wallpaper does not silently recolour it.
+- **Spotify UI · Green** — black and neon green; default for a fresh installation.
+- **Anime Dark** — black and neon purple.
+- **Light Theme** — white/lavender with purple accents.
 
-## Music first
+Select in the existing **Settings → Appearance** / **Profile → Appearance** screen. Selection is saved using the existing preferences and read before app composition. Reopening does not force Green: an explicit Anime Dark or Light choice remains. Legacy Green Light migrates to the requested black/green appearance without clearing preferences, playlists or accounts.
 
-A compact search bar, fixed Keep Listening banner and real music shelves—not a page of introductory copy. Recommendations use optional language/artist/mood preferences. Recently played, accessible local tracks, date-ordered Recently Added, playlists and catalogue charts appear when actual data is available.
+**Song art is not the background theme.** Current thumbnail/title/artist/position reflect the actual song; backgrounds, glow and controls follow the selected identity. This also applies to the retained classic artwork presentation.
 
-The Home banner is decorative and fixed. Track cards, the mini-player and full player use actual source/local artwork. Ordinary search suggestions are not mislabelled as verified trending music; dated recent-release metadata is a matching iTunes India subset from the past 90 days, not an exhaustive latest-song chart.
+## Original references, not replacement artwork
 
-## A player that feels alive
+The three user-supplied originals are preserved in [references](docs/harsh/references). Home banner assets are **lossless original pixel crops**, with source hashes/crop rectangles in [asset provenance](docs/harsh/references/asset-provenance.json). The banner is fixed per theme, never replaced by current song art. It includes the reference’s fixed English banner copy; the Play Now hit target dispatches existing real player actions, not a fake button.
 
-Circular vinyl artwork rotates with real playback, decelerates on pause and resumes without resetting its angle. The waveform follows playback state; it is deliberately **not** claimed to measure audio frequencies. Frame animation is visibility/lifecycle gated and respects disabled animations.
+The selected HARSH MUSIC monogram is used at startup and as the launcher foreground. Green uses a deterministic hue conversion of that same geometry, not a new design or Spotify’s logo. No new AI banner/artwork has been substituted for these uploaded references. The older unused generated banner resource is not displayed.
 
-The existing shared playback implementation continues to own play/pause, seek, queue, shuffle, repeat, favourites, lyrics, supported downloads and background playback. A persistent mini-player stays above Home/Search/Library/Profile navigation. The original artwork carousel remains available through Appearance.
+The references are composite mockups. The app uses native, functional controls, not whole-screen pictures pretending to be an app. Existing Home shelves/order, settings/navigation and services remain. Android layout/available controls are retained: **pixel-for-pixel equivalence to the reference montage is not claimed**. Reference sample songs, playlist counts, crowns and notification functionality are not invented.
 
-## Welcome once, then your music
+## Real playback animation
 
-An animated first-use welcome, explicit **English | हिन्दी** selection, optional **Don’t show again**, and skippable music-taste setup. Completed onboarding opens the app directly on later launches without clearing libraries or settings. An explicit About option can request a single replay. Custom English/Hindi text does not silently change the existing whole-app locale preference.
+- Circular mini-player artwork rotates with actual playing state, decelerates on pause and continues its saved angle on resume; covers update with actual track metadata.
+- Full player uses current-song circular art, luminous rotating outer ring and lightweight playback-state waveform.
+- No second music player, fake progress, sample catalogue or substituted song art.
+- Draw/graphics-phase frame work is gated by visibility and resumed lifecycle; disabled animations are respected.
+- The waveform is **decorative playback-state animation, not measured audio frequencies**.
 
-## Optional developer support
+The old welcome modal/Don’t show again checkbox is removed. A short automatic saved-theme startup appears on launches; the existing first-use entry has Get Started, with no forced taste form. Taste remains editable from Settings. Android’s OS-owned launch splash/icon is distinct from the app-rendered saved-theme startup.
 
-**Profile → Support Harsh** contains a UPI payment link, scannable payment QR and **Copy UPI ID** directly below it. UPI ID: `pmharsh@fam`. Donations are optional; users enter an amount and approve it in their own UPI app. Verify the recipient before approving. HARSH MUSIC never asks for a UPI PIN or claims unverified payment success.
+## Download
 
-[Harsh’s website](https://new-profotilo-flame.vercel.app/) opens through Chrome with a default-browser fallback.
+- [Verified APK release](https://github.com/Dev-Harshupadhyay/HARSH-MUSIC-PLAYER-APK/releases/tag/harsh-v1.9.0)
+- [Complete source ZIP](https://github.com/Dev-Harshupadhyay/HARSH-MUSIC-PLAYER-APK/releases/download/harsh-v1.9.0/HARSH-MUSIC-v1.9.0-complete-source.zip)
+- [Original runtime screenshots and videos](https://github.com/Dev-Harshupadhyay/HARSH-MUSIC-PLAYER-APK/releases/download/harsh-v1.9.0/HARSH-MUSIC-v1.9.0-real-ui.zip)
+- [Modified files](MODIFIED_FILES.txt) · [Exact verification](VERIFICATION.md) · [Implementation](HARSH_MUSIC.md)
 
-## Download and source
+**ARM64 Android 8.0+**, package `fr.spotifeur`, version **1.9.0 / code 33**. Debug signing may differ from previous builds. Export/back up before uninstalling a conflicting installation; uninstall deletes private data and may remove downloads. Updates are restricted to this HARSH MUSIC repository and still enforce archive/package/version/digest/signature checks.
 
-- [APK release](https://github.com/Dev-Harshupadhyay/HARSH-MUSIC-PLAYER-APK/releases/tag/harsh-v1.8.1)
-- [Complete source ZIP](https://github.com/Dev-Harshupadhyay/HARSH-MUSIC-PLAYER-APK/releases/download/harsh-v1.8.1/HARSH-MUSIC-v1.8.1-complete-source.zip)
-- [Main-branch source ZIP](https://github.com/Dev-Harshupadhyay/HARSH-MUSIC-PLAYER-APK/archive/refs/heads/main.zip)
-- [Modified-file list](MODIFIED_FILES.txt)
-- [Implementation details](HARSH_MUSIC.md)
-- [Actual verification and limitations](VERIFICATION.md)
+## Actual installed-app captures
 
-Native runtime: **ARM64 Android 8.0+**, package `fr.spotifeur`. Debug-variant distribution. A runner-generated signing certificate may differ from previous APKs. **Back up before uninstalling a conflicting installation**: uninstallation removes private app data/downloads.
-
-## Actual screenshots and animation
-
-Captured from the actual API 30 emulator, not UI mockups. Automated smoke passed onboarding, live rendered theme colours/restart persistence, support QR/copy, real local play/pause and track changes, visible waveform bounds, and uninterrupted playback while changing player appearances. See [the exact results and limitations](VERIFICATION.md).
+Both native and engine-free builds passed **192 tests**, with zero failures/errors/skips and **zero lint errors** (257 warnings/16 hints each). The actual emulator smoke passed all three force-stop/reopen theme checks, current-song playback/track changes, stable backgrounds, and measured artwork motion/freeze/resume. [Exact results](VERIFICATION.md).
 
 <table>
-<tr><th>Anime Dark</th><th>Green Light</th><th>Anime Light</th></tr>
-<tr><td><img src="docs/harsh/screenshots/home-anime-dark.png" width="230" alt="Actual Anime Dark Home"></td><td><img src="docs/harsh/screenshots/home-green-light.png" width="230" alt="Actual Green Light Home"></td><td><img src="docs/harsh/screenshots/home-anime-light.png" width="230" alt="Actual Anime Light Home"></td></tr>
-<tr><td><img src="docs/harsh/screenshots/player-anime-dark-playing.png" width="230" alt="Actual Anime Dark local playback"></td><td><img src="docs/harsh/screenshots/player-green-light.png" width="230" alt="Actual Green Light local playback"></td><td><img src="docs/harsh/screenshots/player-anime-light.png" width="230" alt="Actual Anime Light local playback"></td></tr>
+<tr><th>Green · default</th><th>Anime Dark</th><th>Light</th></tr>
+<tr><td><img src="docs/harsh/screenshots/home-green-dark.png" width="230" alt="Actual Green Home"></td><td><img src="docs/harsh/screenshots/home-anime-dark.png" width="230" alt="Actual Anime Dark Home"></td><td><img src="docs/harsh/screenshots/home-anime-light.png" width="230" alt="Actual Light Home"></td></tr>
+<tr><td><img src="docs/harsh/screenshots/player-green-dark.png" width="230" alt="Actual Green player"></td><td><img src="docs/harsh/screenshots/player-anime-dark-playing.png" width="230" alt="Actual Anime Dark player"></td><td><img src="docs/harsh/screenshots/player-anime-light.png" width="230" alt="Actual Light player"></td></tr>
 </table>
 
-[Watch the actual emulator player animation](docs/harsh/screenshots/player-motion.mp4) · [Appearance and support captures](docs/harsh/screenshots/) · [Machine-readable smoke results](docs/harsh/screenshots/smoke-results.json)
+[Actual mini-player motion](docs/harsh/screenshots/mini-player-motion.mp4) · [Actual full-player motion](docs/harsh/screenshots/player-motion.mp4) · [Machine results](docs/harsh/screenshots/smoke-results.json).
 
-Player captures use explicitly labelled synthetic **local QA tones** with distinct embedded covers. These exercise real local playback; they are not fabricated catalogue songs and are not included in the distributed app. The emulator uses an engine-free build, not the ARM64 Spotify native runtime.
+Emulator songs are explicitly labelled synthetic local QA tones with distinct embedded covers. They are actual local media inputs to the existing player, never packaged music or invented provider tracks. Engine-free emulator evidence is not native Spotify service validation.
+
+## Existing music and support
+
+Existing search, provider integrations, local files, playlists, queue, supported downloads, lyrics, history and media services remain. Ordinary preference searches are not labelled verified trending; recent-release metadata is a matching 90-day iTunes India subset, not a complete chart.
+
+Optional **Profile → Support Harsh** retains the UPI QR/deep link and Copy UPI ID for `pmharsh@fam`. Verify the recipient before payment. The app never collects a UPI PIN or claims settlement. [Developer website](https://new-profotilo-flame.vercel.app/) uses Chrome/default-browser fallback.
 
 ## Build
 
-JDK **21**, Android SDK platform **37.0**, Build Tools **36.0.0**, `ANDROID_HOME` and Internet access for Gradle dependencies.
+JDK 21, Android platform 37.0 and Build Tools 36.0.0:
 
 ```sh
-# Engine-free UI/local playback verification
-./gradlew --no-daemon -PnativeRuntime=false \
-  :app:assembleDebug :app:testDebugUnitTest :app:lintDebug
-
-# Full native variant, with the checksum-verified runtime input
-./gradlew --no-daemon -PupstreamRuntimeApk=/absolute/path/runtime-carrier.apk \
-  :app:assembleDebug :app:testDebugUnitTest :app:lintDebug
+./gradlew --no-daemon -PnativeRuntime=false :app:assembleDebug :app:testDebugUnitTest :app:lintDebug
+./gradlew --no-daemon -PupstreamRuntimeApk=/absolute/path/runtime-carrier.apk :app:assembleDebug :app:testDebugUnitTest :app:lintDebug
 ```
 
-Output: `app/build/outputs/apk/debug/app-debug.apk`. Runtime input provenance and licences: [Credits](docs/harsh/CREDITS.md). Existing alternative `-PspotifyArtifact=/absolute/path/spotify.apkm` packaging remains supported.
+Native runtime provenance/checksums are documented in the build and [Credits](docs/harsh/CREDITS.md). Physical account/native streaming, Bluetooth, headphones/audio focus, exhaustive download/lyrics/playlist flows, accessibility and performance profiling remain device acceptance work, not implied by build/JVM/emulator results.
 
 ## Credits & licence
 
-Original Android application: **[Spotifeur by jean-voila](https://github.com/jean-voila/Spotifeur)**, based on v1.7.1 (`a03746699354e3d0a577ce36a085732f0d6ff537`). This repository modifies that application rather than replacing its playback engines. **[GPL-3.0 licence](LICENSE)**, original copyrights and third-party source notices are retained. [Full credits, service attribution and runtime provenance](docs/harsh/CREDITS.md) · [Original documentation](UPSTREAM_README.md).
+Based on **[Spotifeur by jean-voila](https://github.com/jean-voila/Spotifeur)** v1.7.1 (`a03746699354e3d0a577ce36a085732f0d6ff537`). [GPL-3.0](LICENSE), original copyrights and third-party notices remain. [Full credits](docs/harsh/CREDITS.md) · [Original documentation](UPSTREAM_README.md).
 
-HARSH MUSIC branding and customization: **Harsh Upadhyay**. Green UI is design-inspired; the app is not Spotify and does not use Spotify’s logo as its own identity. Service names/logos identify their respective services. The bundled anime banner is an original AI-generated illustration, separate from provider album artwork.
-
-The update checker is restricted to this HARSH MUSIC repository and supports `harsh-v` version tags. Package/version/digest/signature checks remain enforced; future APKs still need a matching signing key for an in-place upgrade. Physical-device streaming/account/Bluetooth/download scenarios must not be assumed verified merely from build/JVM/emulator checks.
+HARSH MUSIC branding/customization: Harsh Upadhyay. User-provided reference images are retained without claiming authorship. The approved monogram was generated and selected separately by the user. Service names/logos identify their owners; HARSH MUSIC is not Spotify and does not use Spotify’s logo as its identity.

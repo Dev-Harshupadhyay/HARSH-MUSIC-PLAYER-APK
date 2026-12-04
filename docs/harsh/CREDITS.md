@@ -21,7 +21,7 @@ Existing source notices for adapted components, including the Resona/MIT notice 
 
 Recent-release metadata is supplied by the Apple iTunes catalogue (India); ordinary song suggestions and charts are obtained through the existing YouTube Music integration. Availability and catalogue accuracy depend on those services.
 
-The fixed anime Home banner is an original AI-generated illustration made for this customization. It is a decorative banner, not song metadata or the artwork of all recordings. Actual track art remains supplied by the track source/local metadata.
+The current fixed Home banners are original pixel crops from the user-supplied Green, Light and Anime Dark reference composites. The originals and crop/hash provenance are retained under references/. No authorship of those supplied images is claimed. The selected HARSH MUSIC monogram was generated and approved separately by the user; its green treatment is a deterministic hue shift. The older unused generated banner resource is not displayed. Actual track art remains supplied by the track source/local metadata.
 
 ## Optional support
 

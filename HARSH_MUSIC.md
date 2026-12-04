@@ -1,31 +1,31 @@
-# HARSH MUSIC — Green & Anime implementation
+# HARSH MUSIC — v1.9.0 reference-theme implementation
 
 This is the existing Kotlin/Jetpack Compose Android application, not a separate demo. Original project and service credits are collected in [Credits](docs/harsh/CREDITS.md); source licences and copyright notices are retained.
 
 ## Architecture and responsibilities
 
-- `MainActivity`: same Android entry point. Activity-scoped saved welcome state is initialized before composition, so completed onboarding cannot flash a repeated startup screen. The existing shared `SpotifeurModel` and original playback services are retained.
-- `HarshExperienceStore`: persists appearance, custom English/Hindi language, onboarding, optional listening preferences and classic-artwork choice. Invalid appearance values safely fall back to Anime Dark. Existing profile fields are preserved.
-- `HarshAppearance.kt`: explicit Anime Dark/Light and Green Light/Dark colour schemes, including fixed Material colour roles. System wallpaper does not silently recolour the brand.
-- `Theme.kt` / `SheetThemeState.kt`: shared interpolated colour transitions; no duplicate navigation trees or new player instances on appearance changes. Animation targets are remembered to avoid restarting the interpolation every frame. Default vinyl mode directly inherits the selected identity rather than silently replacing it with an unrelated album palette. The optional original carousel retains its legacy album-colour customization.
+- `MainActivity`: same Android entry point. Activity-scoped launch state and the persisted appearance are initialized before composition. A short automatic saved-theme launch is distinct from the first-use Get Started entry. The existing shared `SpotifeurModel` and original playback services are retained.
+- `HarshExperienceStore`: persists appearance, custom English/Hindi language, onboarding, optional listening preferences and classic-artwork choice. Invalid appearance values safely fall back to Green Dark. Legacy Green Light migrates to Green Dark; explicit Anime/Light choices remain. Existing profile fields are preserved.
+- `HarshAppearance.kt`: exactly three explicit Green Dark, Anime Dark and Light colour schemes, including fixed Material colour roles. System wallpaper does not silently recolour the brand.
+- `Theme.kt` / `SheetThemeState.kt`: shared interpolated colour transitions; no duplicate navigation trees or new player instances on appearance changes. Animation targets are remembered to avoid restarting the interpolation every frame. Default vinyl mode directly inherits the selected identity rather than silently replacing it with an unrelated album palette. The optional original carousel retains its swipe presentation, but its background also follows the selected identity, not song art.
 - `HarshDesignScreens.kt`: appearance cards/subchoices, fixed anime Home banner, real-data Play Now, functional Profile routes, optional UPI QR/deep link/copy ID and Chrome/default-browser website fallback.
 - `HomeDiscoveryRepository` / `HomeExplore`: bounded cached preference searches, independent dated metadata, actual chart browse data and actual playlist cards when the provider returns them. A failure/empty response never invents tracks. Ordinary search results are not labelled trending or a verified popularity ranking.
 - `RecentLocalMusic.kt`: MediaStore DATE_ADDED ordering mapped to actual accessible device tracks, not an alphabetical list relabelled as recent.
-- `HarshPlayerMotion.kt`: actual current-song artwork in a circular vinyl presentation; saved rotation angle, playback-driven spin/deceleration, lifecycle/visibility gating and reduced-animation handling. Waveform is a lightweight playback-state decoration, not measured audio frequencies. Frame state is consumed in graphics/draw phases rather than invalidating the whole application.
+- `HarshPlayerMotion.kt`: actual current-song artwork in a circular presentation with a luminous rotating ring; mini/full saved rotation angles, playback-driven spin/deceleration and a luminous rotating full-art ring, lifecycle/visibility gating and reduced-animation handling. Waveform is a lightweight playback-state decoration, not measured audio frequencies. Frame state is consumed in graphics/draw phases rather than invalidating the whole application.
 - `FullPlayerContent` / `AnimatedPlaybackControls`: retain existing callbacks for position, duration, seek, queue, shuffle, repeat, favourites, lyrics and menu actions. Default transport uses a circular touch-spring play/pause control; the original carousel presentation remains selectable.
 - `Screen`, `AppNavigation`, `MainRootRoutes`, `SpotifeurMain`: add a real Profile destination to existing navigation; the persistent mini-player remains owned by the existing root scaffold.
 
 ## Appearance behavior
 
-Fresh profiles default to Anime Dark. Selecting the Green design card initially chooses Green Light; users can also choose Green Dark. Anime offers Dark and Light. The last selected appearance persists on restart. Existing standalone whole-app locale preferences remain separate from the custom English/Hindi experience.
+Fresh profiles default to Green Dark. Exactly three entries are offered in the existing Appearance selector: Green, Anime Dark and Light. The last selected appearance persists on restart. Existing standalone whole-app locale preferences remain separate from the custom English/Hindi experience.
 
-The Home banner is a bundled original anime illustration, independent of current song art. It intentionally remains the same banner when another song plays. Track cards, mini-player and full player use actual source/local artwork.
+The three Home banners are unchanged pixel crops from the user-supplied original reference images, independent of current song art. Source files, hashes and crop coordinates are retained in docs/harsh/references. It intentionally remains the same banner when another song plays. Track cards, mini-player and full player use actual source/local artwork.
 
 ## Onboarding behavior
 
-Welcome and optional listening setup run for an incomplete profile. Get Started enables the existing guest flow; users can still sign in through existing account settings. Completing/skipping taste setup causes future launches to enter the app without the intro. No account, library or playlist data is cleared.
+The themed first-use entry runs for an incomplete profile. Get Started enables the existing guest flow; users can still sign in through existing account settings. Get Started completes first use; subsequent launches automatically enter Home after the short saved-theme launch. No account, library or playlist data is cleared.
 
-The About option can explicitly request one welcome replay on the next launch. It cannot interrupt settings navigation. Don’t show again remains persisted; ordinary completed launches never replay the popup.
+The old welcome modal, Don’t show again checkbox and replay toggle are removed. The app uses a short automatic theme-matched launch and an existing first-use Get Started entry; taste is editable from Settings, not forced at startup.
 
 ## Support and external apps
 

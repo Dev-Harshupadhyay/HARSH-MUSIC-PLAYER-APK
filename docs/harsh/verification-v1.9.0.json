@@ -1,0 +1,84 @@
+{
+  "version": "1.9.0",
+  "version_code": 33,
+  "package": "fr.spotifeur",
+  "implementation_revision": "8e04153",
+  "release_tag": "harsh-v1.9.0",
+  "apk": {
+    "name": "HARSH-MUSIC-v1.9.0-debug.apk",
+    "bytes": 81484733,
+    "sha256": "fd62e151521338105d644bea24617ffa72f00a70c87b7702c823f6841b8684c2",
+    "signer_certificate_sha256": "828b9572671c233836b2c5691328c4ec4cf9cff362053658a19c73869768bda7",
+    "signing": "APK Signature Scheme v2; Android Debug RSA 2048"
+  },
+  "builds": {
+    "engine_free": {
+      "run": 47320378059,
+      "conclusion": "success",
+      "tests": 192,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "lint_errors": 0,
+      "lint_warnings": 257,
+      "lint_hints": 16
+    },
+    "native": {
+      "run": 47321147874,
+      "conclusion": "success",
+      "tests": 192,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "lint_errors": 0,
+      "lint_warnings": 257,
+      "lint_hints": 16
+    }
+  },
+  "ui": {
+    "run": 47321736668,
+    "conclusion": "success",
+    "capture_revision": "771074121f3fee98f20f6d08412e8146e6f75bac",
+    "results": "screenshots/smoke-results.json",
+    "native_spotify_tested": false,
+    "physical_phone_tested": false,
+    "artwork_frame_delta": {
+      "playing": 27.06439236111111,
+      "paused": 0.0,
+      "resumed": 11.089212962962963
+    }
+  },
+  "visual_scope": "Original user banner pixel crops; native theme gradients/glow and current-song artwork; functional existing layout retained, not pixel-identical whole-reference UI/UX.",
+  "capture_sha256": {
+    "appearance-anime-dark.png": "3c761cf0daf979066a62a8c9f2d75eb5c1a0ec1c55972f1a89e2dde43090f756",
+    "appearance-anime-light.png": "84b1f1d19f2d69c0ede42654ff8660e9c1bf89c9336219f7c5fdfd7b6ffe358c",
+    "appearance-green-dark.png": "02fc6d54381d0851da24c3794479037ceb5c0699c7ac5af6c9bc12cddd03cc53",
+    "device-log.txt": "97ca18d0bccc1d1d1782c96add42ca2130e630d064681d7de5254027e39a6982",
+    "first-use-green.png": "34e6936c6622af9b53e846471cbbe5e6bb704306fc2145e1ce4220d58fb38dd0",
+    "home-anime-dark.png": "c91e36905e17597c370a0b2807fbf1c073d5bc07f28b5dd6d469b7931bcd290a",
+    "home-anime-light.png": "efa90a4894a9e021e98f8e56f550358fe0ab06419685f875771811f3931be765",
+    "home-green-dark.png": "e76273e293f37f88fd67e4307c475c39f14bd66fe60cd4f2eeb2409a4818c888",
+    "local-files.txt": "ba64e2120330cc342b02dd4ab184b965d4ae660a5b23a8fa4bcdb7e394f6e26c",
+    "local-media-index.txt": "df2a288f78df2a5d4c021cbe7737a01c4767dfb71219e6354896183005e79bdf",
+    "media-session-paused.txt": "9b36426f6b3a0495d92c0c0e56d443e5c7354566a7828a09f231a3f38594cdec",
+    "media-session-playing.txt": "6616aa657e2c9c5321fee6377b13b9cd076cf3de76d6431f238ee3cf4b79a923",
+    "mini-player-motion.mp4": "013b3f8932e01b3f4558e391f1b5012388306c6e1b64e4daa71f5502f295f97d",
+    "mini-player-playing.png": "f48bd0b634fdb9896efbbb8e3bd59c3c68ac3693d9440b5e9af9088deeef1446",
+    "player-anime-dark-paused.png": "d5d477df8af66b290d6bca4d08723723d22de14206267ef9e15b79f491d0bbcb",
+    "player-anime-dark-playing.png": "1f3690590f3a1fc8442a570cb998fa0ea459ddccc3783f2760c6e1672fc6297e",
+    "player-anime-light.png": "621d5b74a6c43eba73cd39b6b2b558f04ac354009a2243a308aefd04068019df",
+    "player-green-dark.png": "2965743b79822fddb377b7ddf1fb5064c801c0575bd91aa176b08ba462c6dcd8",
+    "player-motion.mp4": "9b0a4f063052d825e7903d624e6d164e563b21f8491e6f9eadf4dc84bfdf7369",
+    "player-next-local-artwork.png": "d9549b5d4da735b93df72494df9cff3847303da567db3d413cc53948524d0cd8",
+    "player-paused-still.png": "9c56a50f296228fc5f4480a11317fbfc1d7d3a47799edb636f6124d8f6fdd67b",
+    "player-resumed-one.png": "f0979b601dfb43d1e3504ac1cbab36370872df3116ccac94173208e19157e8c6",
+    "player-resumed-two.png": "18358a3fe115e08cb42fb5fc6b56f7c3aebe0da721ce94f2b6e348e204145e64",
+    "smoke-results.json": "ac100bb01deb432a399067357935652db346b9b914f095da180251ba04f141ab",
+    "startup-anime-dark.png": "54521bb76d046a23dd5ba5951a9a07b55061fee4a939b1f90921e1c520d6d0ac",
+    "startup-anime-light.png": "54521bb76d046a23dd5ba5951a9a07b55061fee4a939b1f90921e1c520d6d0ac",
+    "startup-green-dark.png": "54521bb76d046a23dd5ba5951a9a07b55061fee4a939b1f90921e1c520d6d0ac",
+    "support-qr.png": "7ba194560d8d18051db0a20f9b2985120f9d6d6d3f8e7c922937c37da95d76f9",
+    "support-top.png": "5f5777bf2a89cf107d4e1facdd89eaf5d927121933718490c04e571324e76784"
+  },
+  "native_jni_sha256": "25911630321ee57f033a1191291becbd84a7f266224c2fbb522b3cf1a8659f65"
+}

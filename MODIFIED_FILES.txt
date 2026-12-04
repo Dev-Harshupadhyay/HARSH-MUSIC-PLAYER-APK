@@ -1,5 +1,5 @@
-HARSH MUSIC v1.8.1 — modified/added/deleted files
-Compared byte-for-byte with original v1.7.1 source a03746699354e3d0a577ce36a085732f0d6ff537.
+HARSH MUSIC v1.9.0 — modified/added/deleted files
+Compared with original v1.7.1 source a03746699354e3d0a577ce36a085732f0d6ff537.
 
 MODIFIED .github/workflows/build.yml
 ADDED    .github/workflows/finalize-release.yml
@@ -22,6 +22,8 @@ MODIFIED app/src/main/java/fr/spotifeur/data/diagnostics/DiagnosticReport.kt
 ADDED    app/src/main/java/fr/spotifeur/data/preferences/HarshExperienceStore.kt
 MODIFIED app/src/main/java/fr/spotifeur/data/preferences/HomeLayout.kt
 MODIFIED app/src/main/java/fr/spotifeur/presentation/SpotifeurMain.kt
+MODIFIED app/src/main/java/fr/spotifeur/presentation/components/UnifiedPlayerSheetLayers.kt
+MODIFIED app/src/main/java/fr/spotifeur/presentation/components/UnifiedPlayerSheetShared.kt
 MODIFIED app/src/main/java/fr/spotifeur/presentation/components/player/AnimatedPlaybackControls.kt
 MODIFIED app/src/main/java/fr/spotifeur/presentation/components/player/FullPlayerContent.kt
 ADDED    app/src/main/java/fr/spotifeur/presentation/components/player/HarshPlayerMotion.kt
@@ -36,13 +38,20 @@ MODIFIED app/src/main/java/fr/spotifeur/presentation/screens/HomeScreen.kt
 MODIFIED app/src/main/java/fr/spotifeur/presentation/screens/SettingsScreen.kt
 ADDED    app/src/main/java/fr/spotifeur/presentation/screens/WelcomeScreen.kt
 ADDED    app/src/main/java/fr/spotifeur/ui/theme/HarshAppearance.kt
+ADDED    app/src/main/java/fr/spotifeur/ui/theme/HarshThemeBackdrop.kt
 MODIFIED app/src/main/java/fr/spotifeur/ui/theme/Theme.kt
 MODIFIED app/src/main/java/fr/spotifeur/update/GitHubRelease.kt
 MODIFIED app/src/main/java/fr/spotifeur/update/UpdatePrompt.kt
 ADDED    app/src/main/res/drawable-nodpi/harsh_anime_banner.jpg
+ADDED    app/src/main/res/drawable-nodpi/harsh_approved_logo.png
+ADDED    app/src/main/res/drawable-nodpi/harsh_approved_logo_green.png
+ADDED    app/src/main/res/drawable-nodpi/harsh_reference_banner_dark.png
+ADDED    app/src/main/res/drawable-nodpi/harsh_reference_banner_green.png
+ADDED    app/src/main/res/drawable-nodpi/harsh_reference_banner_light.png
 ADDED    app/src/main/res/drawable-nodpi/harsh_support_qr.png
 ADDED    app/src/main/res/drawable/harsh_profile.xml
 ADDED    app/src/main/res/drawable/ic_harsh_music.xml
+MODIFIED app/src/main/res/drawable/ic_launcher_foreground.xml
 ADDED    app/src/main/res/values-fr/harsh_redesign_strings.xml
 ADDED    app/src/main/res/values-fr/welcome_strings.xml
 ADDED    app/src/main/res/values/harsh_experience_strings.xml
@@ -60,31 +69,44 @@ MODIFIED app/src/test/java/fr/spotifeur/update/GitHubReleaseTest.kt
 ADDED    docs/harsh/CREDITS.md
 ADDED    docs/harsh/VERIFICATION-v1.7.1.md
 ADDED    docs/harsh/VERIFICATION-v1.7.2.md
+ADDED    docs/harsh/VERIFICATION-v1.8.1.md
 ADDED    docs/harsh/logo.svg
+ADDED    docs/harsh/references/approved-logo.png
+ADDED    docs/harsh/references/asset-provenance.json
+ADDED    docs/harsh/references/dark.png
+ADDED    docs/harsh/references/green.png
+ADDED    docs/harsh/references/light.png
 ADDED    docs/harsh/screenshots/appearance-anime-dark.png
 ADDED    docs/harsh/screenshots/appearance-anime-light.png
-ADDED    docs/harsh/screenshots/appearance-green-light.png
+ADDED    docs/harsh/screenshots/appearance-green-dark.png
 ADDED    docs/harsh/screenshots/device-log.txt
-ADDED    docs/harsh/screenshots/home-anime-dark-restored.png
+ADDED    docs/harsh/screenshots/first-use-green.png
 ADDED    docs/harsh/screenshots/home-anime-dark.png
 ADDED    docs/harsh/screenshots/home-anime-light.png
-ADDED    docs/harsh/screenshots/home-green-light.png
+ADDED    docs/harsh/screenshots/home-green-dark.png
 ADDED    docs/harsh/screenshots/local-files.txt
 ADDED    docs/harsh/screenshots/local-media-index.txt
 ADDED    docs/harsh/screenshots/media-session-paused.txt
 ADDED    docs/harsh/screenshots/media-session-playing.txt
+ADDED    docs/harsh/screenshots/mini-player-motion.mp4
+ADDED    docs/harsh/screenshots/mini-player-playing.png
 ADDED    docs/harsh/screenshots/player-anime-dark-paused.png
 ADDED    docs/harsh/screenshots/player-anime-dark-playing.png
 ADDED    docs/harsh/screenshots/player-anime-light.png
-ADDED    docs/harsh/screenshots/player-green-light.png
+ADDED    docs/harsh/screenshots/player-green-dark.png
 ADDED    docs/harsh/screenshots/player-motion.mp4
 ADDED    docs/harsh/screenshots/player-next-local-artwork.png
-ADDED    docs/harsh/screenshots/profile.png
+ADDED    docs/harsh/screenshots/player-paused-still.png
+ADDED    docs/harsh/screenshots/player-resumed-one.png
+ADDED    docs/harsh/screenshots/player-resumed-two.png
 ADDED    docs/harsh/screenshots/smoke-results.json
+ADDED    docs/harsh/screenshots/startup-anime-dark.png
+ADDED    docs/harsh/screenshots/startup-anime-light.png
+ADDED    docs/harsh/screenshots/startup-green-dark.png
 ADDED    docs/harsh/screenshots/support-qr.png
 ADDED    docs/harsh/screenshots/support-top.png
-ADDED    docs/harsh/screenshots/welcome-popup.png
 ADDED    docs/harsh/verification-v1.8.1.json
+ADDED    docs/harsh/verification-v1.9.0.json
 ADDED    docs/harsh/verification/TEST-fr.spotifeur.data.AccountAudioQualityTest.xml
 ADDED    docs/harsh/verification/TEST-fr.spotifeur.data.AudioFingerprintTest.xml
 ADDED    docs/harsh/verification/TEST-fr.spotifeur.data.HomeDiscoveryRulesTest.xml
@@ -117,6 +139,6 @@ ADDED    docs/harsh/verification/lint-results-debug.xml
 ADDED    docs/harsh/verification/native-build.log
 ADDED    scripts/capture_screenshots.py
 
-Playback: all 19 existing playback files and 7 YouTube integration files are byte-identical to original.
-Native runtime: pinned external build input, not committed binaries.
-Changes: HARSH identity, persisted appearances, first-use flow, Home/Profile, player motion, support QR, fork-restricted updater, regression tests and genuine emulator evidence.
+Playback: all 19 playback files and 7 YouTube integration files are byte-identical to original.
+Original runtime is a pinned external build input. v1.9.0 adds no music engine or backend.
+Current scope: original-reference theme assets, three persisted identities (Green default), saved-theme startup, no popup/checkbox, mini/full real-art rotation and theme-only player backgrounds. Existing functional Android layout is retained, not a pixel-identical reference clone.

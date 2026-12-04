@@ -2,7 +2,7 @@ name: Publish verified source and real UI evidence
 on:
   push:
     branches: [main]
-    paths: [docs/harsh/verification-v1.8.1.json]
+    paths: [docs/harsh/verification-v1.9.0.json]
   workflow_dispatch:
 permissions:
   contents: write
@@ -18,32 +18,32 @@ jobs:
           fetch-depth: 0
       - name: Verify source and successful implementation runs
         run: |
-          git diff --exit-code harsh-v1.8.1 HEAD -- app native-runtime gradle gradlew gradlew.bat build.gradle.kts settings.gradle.kts gradle.properties
-          for run in 47310877524 47310898183; do
+          git diff --exit-code harsh-v1.9.0 HEAD -- app native-runtime gradle gradlew gradlew.bat build.gradle.kts settings.gradle.kts gradle.properties
+          for run in 47320378059 47321147874; do
             test "$(gh run view "$run" --json conclusion --jq .conclusion)" = success
           done
-          test "$(gh run view 47311993711 --json jobs --jq '.jobs[].steps[] | select(.name == "Capture and smoke-test the actual application") | .conclusion')" = success
-          test "$(gh run view 47311993711 --json jobs --jq '.jobs[].steps[] | select(.name == "Upload real captures and smoke results") | .conclusion')" = success
-          gh run download 47311993711 --name harsh-music-real-screenshots --dir "$RUNNER_TEMP/original-captures"
+          test "$(gh run view 47321736668 --json jobs --jq '.jobs[].steps[] | select(.name == "Capture and smoke-test the actual application") | .conclusion')" = success
+          test "$(gh run view 47321736668 --json jobs --jq '.jobs[].steps[] | select(.name == "Upload real captures and smoke results") | .conclusion')" = success
+          gh run download 47321736668 --name harsh-music-real-screenshots --dir "$RUNNER_TEMP/original-captures"
           diff -r "$RUNNER_TEMP/original-captures" docs/harsh/screenshots
           python3 - <<'PY'
           import json, subprocess
           r=json.load(open('docs/harsh/screenshots/smoke-results.json'))
           assert 'failure' not in r
-          for key in ['completed_onboarding_opens_home_without_repeated_intro','real_local_audio_play_pause_and_media_session','local_queue_changed_to_second_track','playback_continues_across_navigation_and_all_three_player_appearances']:
+          for key in ['all_three_themes_restore_after_force_stop','actual_artwork_rotation_freezes_and_resumes','player_background_independent_of_song_artwork','real_local_audio_play_pause_and_media_session','local_queue_changed_to_second_track','playback_continues_across_navigation_and_all_three_player_appearances']:
               assert r[key] is True, key
           assert len(r['waveform_visible_bounds'])==3
-          subprocess.run(['git','diff','--exit-code','harsh-v1.8.1',r['capture_revision'],'--','app','native-runtime','gradle','gradlew','gradlew.bat','build.gradle.kts','settings.gradle.kts','gradle.properties'],check=True)
+          subprocess.run(['git','diff','--exit-code','harsh-v1.9.0',r['capture_revision'],'--','app','native-runtime','gradle','gradlew','gradlew.bat','build.gradle.kts','settings.gradle.kts','gradle.properties'],check=True)
           PY
       - name: Package complete source and unaltered real captures
         run: |
           mkdir -p packaged
-          git archive --format=zip --prefix=HARSH-MUSIC-v1.8.1/ HEAD > packaged/HARSH-MUSIC-v1.8.1-complete-source.zip
-          zip -qr packaged/HARSH-MUSIC-v1.8.1-real-ui.zip docs/harsh/screenshots
-          cp VERIFICATION.md packaged/HARSH-MUSIC-v1.8.1-VERIFICATION.md
-          cp docs/harsh/verification-v1.8.1.json packaged/
+          git archive --format=zip --prefix=HARSH-MUSIC-v1.9.0/ HEAD > packaged/HARSH-MUSIC-v1.9.0-complete-source.zip
+          zip -qr packaged/HARSH-MUSIC-v1.9.0-real-ui.zip docs/harsh/screenshots
+          cp VERIFICATION.md packaged/HARSH-MUSIC-v1.9.0-VERIFICATION.md
+          cp docs/harsh/verification-v1.9.0.json packaged/
           cd packaged
-          sha256sum *.zip > HARSH-MUSIC-v1.8.1-source-and-evidence.sha256
+          sha256sum *.zip > HARSH-MUSIC-v1.9.0-source-and-evidence.sha256
       - name: Update final release and mark old candidates
         run: |
           for old in harsh-v1.8.0.1 harsh-v1.8.0.2 harsh-v1.8.0.3; do
@@ -51,5 +51,5 @@ jobs:
               gh release edit "$old" --prerelease --title 'HARSH MUSIC · Superseded redesign candidate'
             fi
           done
-          gh release edit harsh-v1.8.1 --latest --title 'HARSH MUSIC v1.8.1 · Green & Anime' --notes-file RELEASE_NOTES_HARSH.md
-          gh release upload harsh-v1.8.1 packaged/* --clobber
+          gh release edit harsh-v1.9.0 --latest --title 'HARSH MUSIC v1.9.0 · Green & Anime' --notes-file RELEASE_NOTES_HARSH.md
+          gh release upload harsh-v1.9.0 packaged/* --clobber

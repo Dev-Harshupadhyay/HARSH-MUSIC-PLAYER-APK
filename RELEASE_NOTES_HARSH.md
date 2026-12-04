@@ -11,4 +11,10 @@ The supplied references are composite mockups; only their fixed Home banner regi
 
 ARM64 Android 8+. Debug-variant distribution: signer can differ from older builds. Back up/export before uninstalling a signature-conflicting APK; uninstall removes private data. Physical-phone/native Spotify/account/Bluetooth/headphone/audio-focus/performance and donation settlement scenarios must not be assumed verified from build or engine-free emulator checks.
 
-Actual v1.9.0 build, unit-test/lint and UI evidence will be recorded in the current repository verification document after the runs finish. Prior v1.8.1 verification is not proof of this update.
+## Observed verification
+
+Both native and engine-free builds passed **192 tests** with zero failures/errors/skips. Lint: **zero errors**, 257 warnings/16 hints in each variant. Actual API 30 emulator smoke passed all three theme force-stop/reopen checks, real local playback/track changes, background independence and measured artwork rotation/freeze/resume (paused artwork pixel delta 0). Source, original runtime captures/videos and exact machine results are attached to this release.
+
+APK SHA-256: `fd62e151521338105d644bea24617ffa72f00a70c87b7702c823f6841b8684c2`.
+
+[Full observed verification and remaining physical-device limits](https://github.com/Dev-Harshupadhyay/HARSH-MUSIC-PLAYER-APK/blob/main/VERIFICATION.md).

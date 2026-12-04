@@ -1,77 +1,59 @@
-# HARSH MUSIC v1.8.1 — observed verification
+# HARSH MUSIC v1.9.0 — observed verification
 
-Verification date: **4 December 2026**. This is the existing Android application, not a static mockup or replacement playback demo.
+Date: 4 December 2026. Package `fr.spotifeur`, version **1.9.0**, code **33**. Tested implementation/tag revision **8e04153**, tag `harsh-v1.9.0`; later screenshot/documentation changes do not alter tested Android code.
 
-## Exact build and evidence
-
-- Android implementation: `2295240a0d692e93a56ccc2900614c8d5066cfdb`.
-- Release: `harsh-v1.8.1`; app version **1.8.1**, version code **32**, package **fr.spotifeur**.
-- Subsequent capture/documentation commits do not change the tested Android implementation.
-
-| Check | Actual result | Evidence |
+| Check | Observed result | Evidence |
 |---|---|---|
-| Engine-free build, JVM unit tests and lint | **Success: 190 tests, 0 failures/errors/skips; lint 0 errors, 230 warnings, 16 hints** | [Build](https://github.com/Dev-Harshupadhyay/HARSH-MUSIC-PLAYER-APK/actions/runs/47310877524) |
-| Native-runtime build, JVM unit tests, lint and APK signature | **Success: 190 tests, 0 failures/errors/skips; lint 0 errors, 225 warnings, 16 hints; APK signature verified** | [Native publication](https://github.com/Dev-Harshupadhyay/HARSH-MUSIC-PLAYER-APK/actions/runs/47310898183) |
-| API 30 x86_64 actual-emulator UI/local-audio smoke | **Smoke and artifact-upload steps passed. The later automatic screenshot Git-commit step failed; see below.** | [Real UI run](https://github.com/Dev-Harshupadhyay/HARSH-MUSIC-PLAYER-APK/actions/runs/47311993711), [machine results](docs/harsh/screenshots/smoke-results.json) |
+| Engine-free build/unit tests/lint | **192 tests, zero failures/errors/skips; lint 0 errors, 257 warnings, 16 hints** | [47320378059](https://github.com/Dev-Harshupadhyay/HARSH-MUSIC-PLAYER-APK/actions/runs/47320378059) |
+| Full native build/unit tests/lint/signature | **192 tests, zero failures/errors/skips; lint 0 errors, 257 warnings, 16 hints; APK signature verified** | [47321147874](https://github.com/Dev-Harshupadhyay/HARSH-MUSIC-PLAYER-APK/actions/runs/47321147874) |
+| Actual API 30 emulator | **Success, including artifact storage; actual theme, local playback and frame-motion assertions passed** | [47321736668](https://github.com/Dev-Harshupadhyay/HARSH-MUSIC-PLAYER-APK/actions/runs/47321736668) |
 
-Lint warnings/hints are retained in the reports; “lint passed” does not mean warning-free. Complete report artifacts are downloadable from the linked Actions runs.
+Warnings/hints remain; lint is not warning-free. Full reports are uploaded to the linked Actions runs. Three outdated startup-duration assertions were caught in the initial native attempt `47320251399` after shortening the automatic launch from 2500 to 900 ms; the assertions were updated to the new timer behavior, not removed. Only the later successful native build is the deliverable.
 
-## Real UI checks
+## Actual UI behavior checked
 
-The emulator installs the engine-free APK built from the same Android source. It generates **two explicit synthetic local QA audio files**, with distinct embedded cover images, and verifies their actual Android MediaStore rows before opening the app. These are real local audio inputs to the existing player, not mocked playback state, catalogue tracks, or songs bundled into the APK.
+- Fresh install uses Green/black, with no Don’t show again checkbox.
+- Green, Light and Anime Dark each survive force-stop and reopening; no repeated first-use entry.
+- Actual Home background samples are Green `[0,8,4]`, Light `[252,248,255]`, Anime Dark `[5,2,12]`.
+- Support QR and copy remain reachable.
+- Local tone A plays, pauses and resumes; Android media-session states report playing (`3`) and paused (`2`).
+- Full-artwork region pixel-difference measurements: **27.0644 playing**, **0.0000 paused**, **11.0892 resumed**. The test asserts motion while playing/resumed and a frozen paused image, not merely a changed icon.
+- Actual local queue reaches tone B with its different embedded art. A background sample is exactly unchanged across tone A → B.
+- Navigation/theme changes retain the real current track and playing media-session state.
+- Bottom waveform is visible in all three player appearances; mini-player and full-player motion are recorded.
 
-- First-use welcome and skippable setup; completed onboarding opens Home without a repeated intro.
-- Live rendered Home backgrounds: Anime Dark `#080510`, Green Light `#FFFFFF`, Anime Light `#FAF7FF`, and return to Anime Dark; saved Green selection survives force-stop/relaunch.
-- Profile/Appearance/Support navigation, visible payment QR, `pmharsh@fam` and Copy UPI ID confirmation.
-- Actual local tone A playback, Android media-session state `3` (playing), pause state `2`, then resume.
-- Actual queue transition to local tone B with distinct embedded artwork.
-- Persistent mini-player and uninterrupted playing state while navigating and changing all three player appearances.
-- Bottom waveform visible UI bounds in all three appearances: `[36,927,444,960]` at the emulator's logical 480×960 resolution.
+See [machine results](docs/harsh/screenshots/smoke-results.json), [playing media session](docs/harsh/screenshots/media-session-playing.txt), and [paused media session](docs/harsh/screenshots/media-session-paused.txt).
 
-**Capture-workflow storage caveat:** run `47311993711` completed its actual emulator smoke and artifact-upload steps successfully. Its later `Store the real PNGs and smoke results` step failed while rebasing a concurrent prior screenshot commit. The full workflow therefore reports **failure**, not success. The uploaded, complete v1.8.1 artifact was downloaded and imported byte-for-byte into this repository; the release-evidence workflow independently compares that artifact against the committed files. No UI test was bypassed or relabelled. The storage step is updated to commit only the new capture directory against the latest main rather than rebasing competing binary captures.
+The smoke creates two explicit synthetic **local QA tones**, with separate embedded covers and actual MediaStore metadata. It uses the existing local playback pipeline and Android media-session state. These are not fabricated catalogue tracks or media bundled into the distributed APK. The emulator has no ARM64 Spotify native engine.
 
-Screenshots are actual framebuffer PNGs; [player-motion.mp4](docs/harsh/screenshots/player-motion.mp4) is an actual six-second emulator screen recording. No static prototype images are substituted for runtime evidence. [Media session playing](docs/harsh/screenshots/media-session-playing.txt) / [paused](docs/harsh/screenshots/media-session-paused.txt) show Android playback states, not just changed button labels.
+Screenshots are actual framebuffer PNGs. `mini-player-motion.mp4` and `player-motion.mp4` are actual emulator recordings, not recreated animation clips. Waveform is playback-state decoration, not live frequency measurement. Source gating checks visibility, resumed lifecycle and disabled animations; physical-device battery/performance profiling is not claimed.
 
-The waveform is **decorative playback-state animation, not audio-frequency measurement**. It is lifecycle gated and does not request a second player or claim microphone/audio-session visualization.
+## Reference asset integrity and visual scope
 
-## APK integrity and installation
+- Original user files: `docs/harsh/references/{green,light,dark}.png`.
+- `asset-provenance.json` records each original SHA-256 and crop rectangle.
+- Each bundled banner was compared pixel-for-pixel against that original crop with NumPy: all three are identical. No AI alternative was substituted.
+- Crop sizes are 428×222 (Green), 430×226 (Light), 408×215 (Dark), exactly the resolution present in the uploaded composite. No imaginary higher-resolution source is claimed.
+- Fixed banner text remains the original English text baked into those crops. The native Play Now hit target routes existing actions.
+- Approved logo geometry is unchanged; the Green treatment is a deterministic hue shift. No Spotify logo is used.
+- Background gradients/glow are native theme-owned rendering, not song-derived palettes. Existing Home shelf order and controls are retained. **This is not a claim of pixel-identical layout/UX reproduction of the composite reference images.** Nonexistent premium/notification functions and sample playlist counts are not added.
+- Native Android OS-owned splash/icon behavior is separate from the app-rendered saved-theme startup. The saved profile is loaded synchronously before composing main/startup UI; device-specific system launch transitions still need physical testing.
 
-- File: `HARSH-MUSIC-v1.8.1-debug.apk`
-- Size: 80,683,535 bytes.
-- SHA-256: `304837a3fd8f572571899a51f1c56381e1f914668deeb9917cbb1658f29a52d2`.
-- Signing: verified APK Signature Scheme v2; RSA 2048-bit Android Debug certificate.
-- Signer certificate SHA-256: `421b54c6088c9db4ed556a928b3c0d02f8b0744b1330e63e7e9c0f0373e2dfc4`.
-- Min SDK 26 (Android 8.0), target SDK 36. The original native Spotify engine is ARM64; do not infer non-ARM64 native support from other shared libraries in the APK.
-- Debug-variant distribution, not a Play Store production-signed build. This runner-generated signer differs from the previously delivered build. An in-place upgrade may fail with a signature conflict. **Back up/export first. Uninstalling removes private app data and may remove downloads.** No automated migration between unrelated signing keys is claimed.
+## APK integrity
 
-## Regressions caught instead of concealed
+- File: `HARSH-MUSIC-v1.9.0-debug.apk`
+- Size: 81,484,733 bytes
+- SHA-256: `fd62e151521338105d644bea24617ffa72f00a70c87b7702c823f6841b8684c2`
+- Verified APK Signature Scheme v2, RSA 2048 Android Debug certificate.
+- Signer SHA-256: `828b9572671c233836b2c5691328c4ec4cf9cff362053658a19c73869768bda7`
+- ARM64 native runtime, min SDK 26, target SDK 36. Successful packaging does not validate live account/service availability.
 
-An earlier smoke checked persisted appearance values but the actual captured Home colours exposed a live-transition bug. `ColorScheme` targets were being recreated during animation; they are now remembered. Default player sheets directly inherit the animated application identity rather than nesting another unstable interpolation. The corrected smoke asserts actual rendered background RGB for Anime Dark (`8,5,16`), Green Light (`255,255,255`) and Anime Light (`250,247,255`), including return to Anime Dark.
+Debug signer can differ from older delivered APKs. An in-place update can fail due to signature conflict. **Export/back up before uninstalling; uninstall removes private data/downloads.** Existing updater digest/package/archive-version/signature protections remain; no migration between unrelated signing keys is claimed.
 
-An earlier ADB media fixture had only a filename placeholder row for tone A. Synchronous MediaStore scans now wait for real title metadata; the test never injects fake application music records. Visual review then found the bottom waveform had no reserved height. Its player controls now reserve the full content budget, and the emulator asserts the visible waveform's actual UI bounds in all three appearances. The `harsh-v1.8.0.*` redesign candidates are superseded; use `harsh-v1.8.1`.
+## Music functionality and remaining device acceptance
 
-The bundled QR and the actual captured on-screen QR were independently decoded with OpenCV. Both contain exactly `upi://pay?pa=pmharsh%40fam&pn=Harsh&cu=INR`; this verifies QR encoding, not ownership or successful payment.
+All 19 existing playback files and all 7 YouTube integration files are byte-identical to v1.8.1 (and to the original v1.7.1 tree). UI callbacks still use the shared player, not a second instance. Artist/song/position/artwork remain actual metadata. Playlists, taste preferences, accounts and libraries are not reset by theme changes.
 
-## App identity and update safety
+Not verified by this smoke: physical native Spotify/account login/streaming; Bluetooth/headphones/lockscreen/audio focus; exhaustive search/download/share/favourite/lyrics/playlist mutations; TalkBack/large text/landscape/low-end phones; battery profiling; external browser/UPI-app launch and donation settlement. QR/copy support is retained, not a financial transaction. No claim is made that every supported Android device has been tested.
 
-Visible update-dialog labels, exported diagnostic-report heading and suggested backup filename use HARSH MUSIC. Unused upstream-credit UI resources were removed; source/repository licence notices remain. The update checker now uses only `Dev-Harshupadhyay/HARSH-MUSIC-PLAYER-APK`, accepts `harsh-v` numeric version tags and rejects original-project APK URLs. It retains existing digest, archive-version/package and signing validation rather than weakening install safety.
-
-## Preserved code and attribution
-
-The final APK’s ARM64 `liborbit-jni-spotify.so` independently hashes to the pinned `25911630321ee57f033a1191291becbd84a7f266224c2fbb522b3cf1a8659f65`.
-
-All **19 playback files** and all **7 YouTube integration files** were compared byte-for-byte with the original v1.7.1 tree and are unchanged. Playback engines/services and provider integration remain the existing implementation, not a second custom player. GPL licence, copyrights and third-party notices remain in source/repository. Original project attribution is in [README](README.md#credits--licence), [Credits](docs/harsh/CREDITS.md) and [upstream documentation](UPSTREAM_README.md), not a visible in-app upstream Credits page. Technical package identifiers remain unchanged for compatibility.
-
-The Home anime banner is a fixed original bundled illustration. Player artwork comes from the current song or local embedded art/fallback. Ordinary preference searches are not described as verified trending; dated recent metadata is only the matching 90-day iTunes India subset.
-
-## Not verified / physical-device acceptance still required
-
-- ARM64 native Spotify playback/account login and long real-provider streaming sessions. Successful native packaging is not a live Spotify service test.
-- Phone Bluetooth, notification/lockscreen/headphone controls, audio focus, interruptions, background restrictions and battery profiling.
-- Every queue/playlist mutation, favourites, downloads, sharing and provider-specific lyrics on physical hardware. Existing callbacks are retained; only the explicitly listed runtime actions were exercised here.
-- Complete search and all remote catalogue routes during this smoke; live shelves were loaded, but provider availability and content can change.
-- TalkBack, large text, landscape layout, low-end phones and reduced-motion behavior on hardware. Source contains lifecycle/reduced-animation handling; this is not a completed device performance audit.
-- Launching installed Chrome/UPI applications on a physical phone, actual recipient ownership verification or financial settlement. The test reaches QR/copy; it performs no donation.
-- Physical-device update download/installation. Update metadata, trusted asset/page URL restrictions and `harsh-v` tags are covered by unit tests; actual install still requires matching signing certificates. The updater now targets only this HARSH MUSIC repository, never the original project’s distribution.
-
-Historical record: [v1.7.2 verification](docs/harsh/VERIFICATION-v1.7.2.md).
+Original source/legal/service notices remain in [Credits](docs/harsh/CREDITS.md), [LICENSE](LICENSE) and the corresponding source files; no visible upstream Credits page is introduced. Historical v1.8.1 record is retained separately.
