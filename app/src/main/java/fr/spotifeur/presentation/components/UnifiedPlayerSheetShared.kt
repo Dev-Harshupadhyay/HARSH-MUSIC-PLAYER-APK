@@ -70,7 +70,8 @@ internal fun MiniPlayerContentInternal(
     onPrevious: () -> Unit,
     onNext: () -> Unit,
     modifier: Modifier = Modifier,
-    canScroll: Boolean = true
+    canScroll: Boolean = true,
+    artworkVisible: Boolean = true
 ) {
     val hapticFeedback = LocalHapticFeedback.current
     val controlsEnabled = !isCastConnecting && !isPreparingPlayback
@@ -90,7 +91,7 @@ internal fun MiniPlayerContentInternal(
         val albumArtModel = song.albumArtUriString?.takeIf { it.isNotBlank() }
         Box(contentAlignment = Alignment.Center) {
             fr.spotifeur.presentation.components.player.RotatingMiniArtwork(
-                song, isPlaying && !isPreparingPlayback && !isCastConnecting, canScroll,
+                song, isPlaying && !isPreparingPlayback && !isCastConnecting, artworkVisible,
                 Modifier.size(44.dp))
             if (isCastConnecting) {
                 CircularProgressIndicator(

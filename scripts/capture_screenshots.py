@@ -114,6 +114,9 @@ try:
     back();assert click('Home');top()
     assert click('UI test tone A',scroll=True), 'Real MediaStore QA track not found on Home'
     time.sleep(2)
+    shot('mini-player-playing')
+    adb('shell','screenrecord','--time-limit','5','--bit-rate','1000000','/sdcard/harsh-mini-motion.mp4')
+    adb('pull','/sdcard/harsh-mini-motion.mp4',str(OUT/'mini-player-motion.mp4'))
     matches=[n for n in nodes() if n.get('text')=='UI test tone A' and center(n)]
     assert matches,'Mini-player track metadata missing'
     adb('shell','input','tap',*max((center(n) for n in matches),key=lambda p:p[1]));time.sleep(2)

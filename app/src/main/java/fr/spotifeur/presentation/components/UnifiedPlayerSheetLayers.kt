@@ -127,6 +127,7 @@ internal fun BoxScope.UnifiedPlayerMiniAndFullLayers(
                         onPrevious = { playerViewModel.previousSong() },
                         onNext = { playerViewModel.nextSong() },
                         canScroll = isMiniPlayerVisible && infrequentPlayerState.isPlaying,
+                        artworkVisible = isMiniPlayerVisible,
                         modifier = Modifier.fillMaxSize()
                     )
                 }
