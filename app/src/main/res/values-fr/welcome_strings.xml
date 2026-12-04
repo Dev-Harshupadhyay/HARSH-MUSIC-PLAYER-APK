@@ -1,0 +1,9 @@
+<resources>
+    <string name="developer_title">Développeur</string>
+    <string name="developer_subtitle">Harsh · Portfolio et crédits</string>
+    <string name="developer_name">Harsh</string>
+    <string name="developer_description">Identité visuelle et accueil de HARSH MUSIC par Harsh.</string>
+    <string name="developer_portfolio">Voir le portfolio du développeur</string>
+    <string name="developer_open_failed">Aucun navigateur disponible pour ouvrir le portfolio.</string>
+    <string name="developer_upstream_credit">Basé sur le projet open source Spotifeur de jean-voila. Les droits du projet original et sa licence GPL-3.0 restent applicables. Spotify et YouTube Music sont des services tiers ; leurs noms, logos et mentions légales appartiennent à leurs propriétaires respectifs.</string>
+</resources>

@@ -1,0 +1,64 @@
+name: Build and publish HARSH MUSIC
+
+on:
+  push:
+    tags: ["harsh-v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+      - name: Install Android platform
+        run: '"$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --install "platforms;android-37.0" "build-tools;36.0.0"'
+      - uses: gradle/actions/setup-gradle@v4
+      - name: Fetch and verify the user-selected upstream runtime carrier
+        run: |
+          curl --fail --location --retry 3 \
+            https://github.com/jean-voila/Spotifeur/releases/download/v1.7.1/Spotifeur-v1.7.1.apk \
+            --output "$RUNNER_TEMP/upstream.apk"
+          echo "a06ebb501a1a2783c972e75f3d1aebce7ab6571c96c7cc2a70cd9e146c92e1a3  $RUNNER_TEMP/upstream.apk" | sha256sum -c -
+      - name: Build, unit tests and lint (native runtime included)
+        run: |
+          ./gradlew --no-daemon --max-workers=2 \
+            -Dorg.gradle.jvmargs="-Xmx3g -Dfile.encoding=UTF-8" \
+            -Pkotlin.compiler.execution.strategy=in-process \
+            -PupstreamRuntimeApk="$RUNNER_TEMP/upstream.apk" \
+            :app:assembleDebug :app:testDebugUnitTest :app:lintDebug | tee verification.log
+      - name: Upload verification reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: harsh-music-verification
+          path: |
+            verification.log
+            app/build/reports/tests/
+            app/build/test-results/
+            app/build/reports/lint-results-debug.*
+      - name: Package the signed debug-variant APK
+        run: |
+          mkdir -p packaged
+          cp app/build/outputs/apk/debug/app-debug.apk packaged/HARSH-MUSIC-v1.7.1-harsh.1-debug.apk
+          "$ANDROID_HOME/build-tools/36.0.0/apksigner" verify --verbose packaged/*.apk
+          cd packaged
+          sha256sum HARSH-MUSIC-v1.7.1-harsh.1-debug.apk > HARSH-MUSIC-v1.7.1-harsh.1-debug.apk.sha256
+      - uses: actions/upload-artifact@v4
+        with:
+          name: HARSH-MUSIC-debug-native-runtime
+          path: packaged/*
+      - name: Publish only after build, tests, lint and APK verification succeed
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" packaged/* \
+            --verify-tag \
+            --title "HARSH MUSIC · Premium Welcome Edition" \
+            --notes-file RELEASE_NOTES_HARSH.md

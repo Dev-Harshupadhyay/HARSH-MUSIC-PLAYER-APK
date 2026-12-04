@@ -1,0 +1,19 @@
+<resources>
+    <string name="welcome_heading" translatable="false">WELCOME TO HARSH MUSIC</string>
+    <string name="welcome_supporting" translatable="false">Your Music. Your World.</string>
+    <string name="welcome_credit" translatable="false">MADE BY HARSH</string>
+    <!-- Deliberate in-screen translation; the toggle does not change the app locale. -->
+    <string name="welcome_heading_hi" translatable="false">हार्श म्यूज़िक में आपका स्वागत है</string>
+    <string name="welcome_supporting_hi" translatable="false">आपका संगीत। आपकी दुनिया।</string>
+    <string name="welcome_credit_hi" translatable="false">हर्ष द्वारा निर्मित</string>
+    <string name="welcome_hindi_button" translatable="false">हिन्दी</string>
+    <string name="welcome_english_button" translatable="false">English</string>
+    <string name="developer_title">Developer</string>
+    <string name="developer_subtitle">Harsh · Portfolio and app credits</string>
+    <string name="developer_name">Harsh</string>
+    <string name="developer_description">HARSH MUSIC branding and welcome experience by Harsh.</string>
+    <string name="developer_portfolio">Visit developer portfolio</string>
+    <string name="developer_portfolio_url" translatable="false">https://new-profotilo-flame.vercel.app/</string>
+    <string name="developer_open_failed">No browser is available to open the portfolio.</string>
+    <string name="developer_upstream_credit">Based on the open-source Spotifeur project by jean-voila. Original project copyright and GPL-3.0 license remain in effect. Spotify and YouTube Music are third-party services; their names, logos and legal notices belong to their respective owners.</string>
+</resources>

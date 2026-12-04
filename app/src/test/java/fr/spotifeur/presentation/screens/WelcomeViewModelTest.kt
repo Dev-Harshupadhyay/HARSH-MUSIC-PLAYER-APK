@@ -1,0 +1,37 @@
+package fr.spotifeur.presentation.screens
+
+import androidx.lifecycle.SavedStateHandle
+import org.junit.Assert.*
+import org.junit.Test
+
+class WelcomeViewModelTest {
+    @Test fun newLaunchStartsEnglishAndVisible() {
+        val model = WelcomeViewModel(SavedStateHandle())
+        assertEquals(2_500L, model.remaining.value)
+        assertFalse(model.hindi.value)
+    }
+
+    @Test fun restorationContinuesRemainingTimeAndLanguage() {
+        val saved = SavedStateHandle()
+        val first = WelcomeViewModel(saved)
+        first.advance(1_200L)
+        first.toggleLanguage()
+        val restored = WelcomeViewModel(saved)
+        assertEquals(1_300L, restored.remaining.value)
+        assertTrue(restored.hindi.value)
+    }
+
+    @Test fun restoredCompletedLaunchDoesNotShowWelcomeAgain() {
+        val restored = WelcomeViewModel(SavedStateHandle(mapOf("welcome_remaining" to 0L)))
+        assertEquals(0L, restored.remaining.value)
+    }
+
+    @Test fun languageCanSwitchBackWithoutResettingTimer() {
+        val model = WelcomeViewModel(SavedStateHandle())
+        model.advance(500L)
+        model.toggleLanguage()
+        model.toggleLanguage()
+        assertFalse(model.hindi.value)
+        assertEquals(2_000L, model.remaining.value)
+    }
+}
