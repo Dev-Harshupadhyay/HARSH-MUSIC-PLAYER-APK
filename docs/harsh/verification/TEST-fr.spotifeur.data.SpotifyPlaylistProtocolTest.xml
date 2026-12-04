@@ -1,13 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="fr.spotifeur.data.SpotifyPlaylistProtocolTest" tests="7" skipped="0" failures="0" errors="0" timestamp="2026-12-04T06:26:24.586Z" hostname="runnervm5g69j" time="0.012">
+<testsuite name="fr.spotifeur.data.SpotifyPlaylistProtocolTest" tests="7" skipped="0" failures="0" errors="0" timestamp="2026-12-04T08:06:37.535Z" hostname="runnervm5g69j" time="0.015">
   <properties/>
-  <testcase name="createMatchesAndroidRootlistContractAndKeepsDuplicates" classname="fr.spotifeur.data.SpotifyPlaylistProtocolTest" time="0.003"/>
-  <testcase name="accountPlaylistsAndLocalPlaylistsCannotBeConfused" classname="fr.spotifeur.data.SpotifyPlaylistProtocolTest" time="0.001"/>
-  <testcase name="removalTargetsRowsAndKeepsLocalReferencesAsWritten" classname="fr.spotifeur.data.SpotifyPlaylistProtocolTest" time="0.001"/>
-  <testcase name="ownershipSurvivesCatalogueStorage" classname="fr.spotifeur.data.SpotifyPlaylistProtocolTest" time="0.001"/>
-  <testcase name="rowsRequestAsksForUrisAndRowIdsOfEveryRow" classname="fr.spotifeur.data.SpotifyPlaylistProtocolTest" time="0.003"/>
-  <testcase name="oldBackupsKeepBoundedQueueAndSettingsRoundTrip" classname="fr.spotifeur.data.SpotifyPlaylistProtocolTest" time="0.0"/>
-  <testcase name="swipeSettingsDefaultToQueueOnTheRightAndRoundTrip" classname="fr.spotifeur.data.SpotifyPlaylistProtocolTest" time="0.001"/>
+  <testcase name="createMatchesAndroidRootlistContractAndKeepsDuplicates" classname="fr.spotifeur.data.SpotifyPlaylistProtocolTest" time="0.001"/>
+  <testcase name="accountPlaylistsAndLocalPlaylistsCannotBeConfused" classname="fr.spotifeur.data.SpotifyPlaylistProtocolTest" time="0.002"/>
+  <testcase name="removalTargetsRowsAndKeepsLocalReferencesAsWritten" classname="fr.spotifeur.data.SpotifyPlaylistProtocolTest" time="0.004"/>
+  <testcase name="ownershipSurvivesCatalogueStorage" classname="fr.spotifeur.data.SpotifyPlaylistProtocolTest" time="0.0"/>
+  <testcase name="rowsRequestAsksForUrisAndRowIdsOfEveryRow" classname="fr.spotifeur.data.SpotifyPlaylistProtocolTest" time="0.004"/>
+  <testcase name="oldBackupsKeepBoundedQueueAndSettingsRoundTrip" classname="fr.spotifeur.data.SpotifyPlaylistProtocolTest" time="0.001"/>
+  <testcase name="swipeSettingsDefaultToQueueOnTheRightAndRoundTrip" classname="fr.spotifeur.data.SpotifyPlaylistProtocolTest" time="0.003"/>
   <system-out><![CDATA[]]></system-out>
   <system-err><![CDATA[]]></system-err>
 </testsuite>

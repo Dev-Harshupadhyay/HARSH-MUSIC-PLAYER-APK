@@ -1,11 +1,12 @@
-HARSH MUSIC — complete modified/added file list
-Compared with Spotifeur v1.7.1 (a03746699354e3d0a577ce36a085732f0d6ff537).
-Unchanged upstream source is included as well. Runtime payloads are published in the APK, not committed to Git.
+HARSH MUSIC — modified/added source and documentation
+Compared with upstream Spotifeur v1.7.1 (a03746699354e3d0a577ce36a085732f0d6ff537).
+Original playback engines are not rewritten. Runtime payloads ship only in the APK.
 
 MODIFIED .github/workflows/build.yml
 ADDED    .github/workflows/publish-harsh.yml
 ADDED    .github/workflows/screenshots.yml
-ADDED    HARSH_MUSIC.md
+MODIFIED .gitignore
+MODIFIED HARSH_MUSIC.md
 ADDED    MODIFIED_FILES.txt
 MODIFIED README.md
 ADDED    RELEASE_NOTES_HARSH.md
@@ -13,34 +14,37 @@ ADDED    UPSTREAM_README.md
 ADDED    VERIFICATION.md
 MODIFIED app/build.gradle.kts
 MODIFIED app/src/main/java/fr/spotifeur/MainActivity.kt
-MODIFIED app/src/main/java/fr/spotifeur/presentation/components/UnifiedPlayerSheetV2.kt
-MODIFIED app/src/main/java/fr/spotifeur/presentation/screens/AccountScreen.kt
+MODIFIED app/src/main/java/fr/spotifeur/SpotifeurModel.kt
+ADDED    app/src/main/java/fr/spotifeur/data/HomeDiscoveryRepository.kt
+ADDED    app/src/main/java/fr/spotifeur/data/preferences/HarshExperienceStore.kt
+ADDED    app/src/main/java/fr/spotifeur/presentation/screens/HarshExperienceScreen.kt
+ADDED    app/src/main/java/fr/spotifeur/presentation/screens/HarshHomeDiscovery.kt
+MODIFIED app/src/main/java/fr/spotifeur/presentation/screens/HomeScreen.kt
 MODIFIED app/src/main/java/fr/spotifeur/presentation/screens/SettingsScreen.kt
-ADDED    app/src/main/java/fr/spotifeur/presentation/screens/WelcomeScreen.kt
-ADDED    app/src/main/res/drawable/ic_harsh_music.xml
-MODIFIED app/src/main/res/drawable/ic_launcher_background.xml
-MODIFIED app/src/main/res/drawable/ic_launcher_foreground.xml
-MODIFIED app/src/main/res/drawable/ic_launcher_monochrome.xml
-MODIFIED app/src/main/res/values-fr/spotifeur_strings.xml
-MODIFIED app/src/main/res/values-fr/ui_strings.xml
-MODIFIED app/src/main/res/values-fr/update_strings.xml
-ADDED    app/src/main/res/values-fr/welcome_strings.xml
-MODIFIED app/src/main/res/values/spotifeur_strings.xml
-MODIFIED app/src/main/res/values/styles.xml
-MODIFIED app/src/main/res/values/ui_strings.xml
-MODIFIED app/src/main/res/values/update_strings.xml
-ADDED    app/src/main/res/values/welcome_strings.xml
-ADDED    app/src/test/java/fr/spotifeur/presentation/screens/WelcomeTimingTest.kt
-ADDED    app/src/test/java/fr/spotifeur/presentation/screens/WelcomeViewModelTest.kt
+MODIFIED app/src/main/java/fr/spotifeur/presentation/screens/WelcomeScreen.kt
+ADDED    app/src/main/res/values/harsh_experience_strings.xml
+MODIFIED app/src/main/res/values/welcome_strings.xml
+ADDED    app/src/test/java/fr/spotifeur/data/HomeDiscoveryRulesTest.kt
+ADDED    app/src/test/java/fr/spotifeur/data/preferences/HarshExperienceTest.kt
+MODIFIED app/src/test/java/fr/spotifeur/presentation/screens/WelcomeViewModelTest.kt
+ADDED    docs/harsh/VERIFICATION-v1.7.1.md
 ADDED    docs/harsh/logo.svg
+ADDED    docs/harsh/screenshots/about-harsh-hindi.png
+ADDED    docs/harsh/screenshots/about-harsh.png
 ADDED    docs/harsh/screenshots/account.png
-ADDED    docs/harsh/screenshots/developer.png
+ADDED    docs/harsh/screenshots/device-log.txt
 ADDED    docs/harsh/screenshots/home.png
+ADDED    docs/harsh/screenshots/music-preferences.png
+ADDED    docs/harsh/screenshots/music-setup.png
+ADDED    docs/harsh/screenshots/recent-releases.png
 ADDED    docs/harsh/screenshots/settings.png
+ADDED    docs/harsh/screenshots/smoke-results.json
 ADDED    docs/harsh/screenshots/welcome-english.png
 ADDED    docs/harsh/screenshots/welcome-hindi.png
+ADDED    docs/harsh/screenshots/welcome-popup.png
 ADDED    docs/harsh/verification/TEST-fr.spotifeur.data.AccountAudioQualityTest.xml
 ADDED    docs/harsh/verification/TEST-fr.spotifeur.data.AudioFingerprintTest.xml
+ADDED    docs/harsh/verification/TEST-fr.spotifeur.data.HomeDiscoveryRulesTest.xml
 ADDED    docs/harsh/verification/TEST-fr.spotifeur.data.ListeningHistoryTest.xml
 ADDED    docs/harsh/verification/TEST-fr.spotifeur.data.LocalAndLyricsTest.xml
 ADDED    docs/harsh/verification/TEST-fr.spotifeur.data.MultiServiceTest.xml
@@ -57,6 +61,7 @@ ADDED    docs/harsh/verification/TEST-fr.spotifeur.data.SpotifyRadioTest.xml
 ADDED    docs/harsh/verification/TEST-fr.spotifeur.data.SpotifySearchTest.xml
 ADDED    docs/harsh/verification/TEST-fr.spotifeur.data.TrackRelinkingTest.xml
 ADDED    docs/harsh/verification/TEST-fr.spotifeur.data.YouTubeAccountTest.xml
+ADDED    docs/harsh/verification/TEST-fr.spotifeur.data.preferences.HarshExperienceTest.xml
 ADDED    docs/harsh/verification/TEST-fr.spotifeur.playback.DownloadCollectionTest.xml
 ADDED    docs/harsh/verification/TEST-fr.spotifeur.playback.NativeAudioTest.xml
 ADDED    docs/harsh/verification/TEST-fr.spotifeur.presentation.screens.HistorySwipeTest.xml

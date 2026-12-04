@@ -1,16 +1,16 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="fr.spotifeur.data.SkibidisongTest" tests="10" skipped="0" failures="0" errors="0" timestamp="2026-12-04T06:26:24.515Z" hostname="runnervm5g69j" time="0.034">
+<testsuite name="fr.spotifeur.data.SkibidisongTest" tests="10" skipped="0" failures="0" errors="0" timestamp="2026-12-04T08:06:37.443Z" hostname="runnervm5g69j" time="0.047">
   <properties/>
   <testcase name="cyrillicAndLatinNamesAreTheSameArtist" classname="fr.spotifeur.data.SkibidisongTest" time="0.001"/>
-  <testcase name="restrictedFreeAccountIsDetected" classname="fr.spotifeur.data.SkibidisongTest" time="0.022"/>
-  <testcase name="decoratedTitlesAreSearchedAsPlainLetters" classname="fr.spotifeur.data.SkibidisongTest" time="0.003"/>
-  <testcase name="searchKeepsVersionWordsAndTheSecondSearchNamesEveryArtist" classname="fr.spotifeur.data.SkibidisongTest" time="0.005"/>
-  <testcase name="introductoryFreeAndPremiumAccountsAreNotRestricted" classname="fr.spotifeur.data.SkibidisongTest" time="0.0"/>
-  <testcase name="karaokeAndStyleCopiesRankBelowTheOriginal" classname="fr.spotifeur.data.SkibidisongTest" time="0.001"/>
-  <testcase name="anotherSongOfTheSameArtistIsNotPlausible" classname="fr.spotifeur.data.SkibidisongTest" time="0.0"/>
+  <testcase name="restrictedFreeAccountIsDetected" classname="fr.spotifeur.data.SkibidisongTest" time="0.027"/>
+  <testcase name="decoratedTitlesAreSearchedAsPlainLetters" classname="fr.spotifeur.data.SkibidisongTest" time="0.002"/>
+  <testcase name="searchKeepsVersionWordsAndTheSecondSearchNamesEveryArtist" classname="fr.spotifeur.data.SkibidisongTest" time="0.001"/>
+  <testcase name="introductoryFreeAndPremiumAccountsAreNotRestricted" classname="fr.spotifeur.data.SkibidisongTest" time="0.004"/>
+  <testcase name="karaokeAndStyleCopiesRankBelowTheOriginal" classname="fr.spotifeur.data.SkibidisongTest" time="0.003"/>
+  <testcase name="anotherSongOfTheSameArtistIsNotPlausible" classname="fr.spotifeur.data.SkibidisongTest" time="0.005"/>
   <testcase name="classicalPerformanceIsKnownByItsCreditsAndLength" classname="fr.spotifeur.data.SkibidisongTest" time="0.001"/>
-  <testcase name="punctuationTitlesCompareAsWritten" classname="fr.spotifeur.data.SkibidisongTest" time="0.0"/>
-  <testcase name="classicalMovementsAreSearchedByWorkAndPerformers" classname="fr.spotifeur.data.SkibidisongTest" time="0.001"/>
+  <testcase name="punctuationTitlesCompareAsWritten" classname="fr.spotifeur.data.SkibidisongTest" time="0.001"/>
+  <testcase name="classicalMovementsAreSearchedByWorkAndPerformers" classname="fr.spotifeur.data.SkibidisongTest" time="0.002"/>
   <system-out><![CDATA[]]></system-out>
   <system-err><![CDATA[]]></system-err>
 </testsuite>

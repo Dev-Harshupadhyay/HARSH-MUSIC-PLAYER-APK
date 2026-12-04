@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="fr.spotifeur.data.HomeDiscoveryRulesTest" tests="11" skipped="0" failures="0" errors="0" timestamp="2026-12-04T08:06:36.493Z" hostname="runnervm5g69j" time="0.077">
+  <properties/>
+  <testcase name="successfulSeedsAreInterleavedInsteadOfFirstArtistTakingAllSlots" classname="fr.spotifeur.data.HomeDiscoveryRulesTest" time="0.039"/>
+  <testcase name="successfulEmptyResultsAreNotNetworkFailure" classname="fr.spotifeur.data.HomeDiscoveryRulesTest" time="0.001"/>
+  <testcase name="partialProviderFailureKeepsSuccessfulSongs" classname="fr.spotifeur.data.HomeDiscoveryRulesTest" time="0.001"/>
+  <testcase name="emptyMetadataStaysEmptyRatherThanInventingNewSongs" classname="fr.spotifeur.data.HomeDiscoveryRulesTest" time="0.005"/>
+  <testcase name="offlineResetNewPreferencesExpiryAndRetryCanRefresh" classname="fr.spotifeur.data.HomeDiscoveryRulesTest" time="0.0"/>
+  <testcase name="querySeedsUseSelectedArtistLanguageAndMood" classname="fr.spotifeur.data.HomeDiscoveryRulesTest" time="0.013"/>
+  <testcase name="cachedResultsDoNotStartDuplicateRequests" classname="fr.spotifeur.data.HomeDiscoveryRulesTest" time="0.001"/>
+  <testcase name="newestFirstAndDuplicateRecordingRemoved" classname="fr.spotifeur.data.HomeDiscoveryRulesTest" time="0.008"/>
+  <testcase name="onlyRealDatedRecentSongsAreEligible" classname="fr.spotifeur.data.HomeDiscoveryRulesTest" time="0.003"/>
+  <testcase name="preferenceSeedsCanRotateWithoutExtraRequests" classname="fr.spotifeur.data.HomeDiscoveryRulesTest" time="0.0"/>
+  <testcase name="emptyProfileUsesGeneralMusicNotAnInventedIdentity" classname="fr.spotifeur.data.HomeDiscoveryRulesTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

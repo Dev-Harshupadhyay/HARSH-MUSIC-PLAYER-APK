@@ -18,7 +18,7 @@
 
 **HARSH MUSIC is a customization of the existing [Spotifeur](https://github.com/jean-voila/Spotifeur) Android application.** It adds a premium launch experience and developer section without replacing the app's navigation or rewriting its playback engines. Original project attribution and third-party service notices are preserved.
 
-> **v1.7.2 update in verification:** persistent welcome popup, explicit English/Hindi chips, optional music-taste setup, Home discovery and About have been added. Build/test/lint and fresh UI results will be recorded in [VERIFICATION.md](VERIFICATION.md). The previous v1.7.1 release remains available until the new release passes its checks.
+> **v1.7.2 is published:** [Download the APK](https://github.com/Dev-Harshupadhyay/HARSH-MUSIC-PLAYER-APK/releases/tag/harsh-v1.7.2.3). Native and engine-free builds succeeded; **171 JVM tests passed**, lint reported **0 errors / 213 warnings / 16 hints**, and the real-emulator first-run smoke check passed. [Exact evidence and limitations](VERIFICATION.md).
 
 ## New: a more personal first run
 
@@ -39,9 +39,9 @@
 | Tagline | **Your Music. Your World.** |
 | Motion | Gentle purple particles, glowing waves, fade and scale entrance |
 | Transition | Approximately **2.5 seconds** in the foreground, then a **350 ms crossfade** |
-| Language | English by default; **हिन्दी / English** button translates the welcome text |
+| Language | Explicit **English | हिन्दी** chips with highlighted current selection |
 
-The language button changes only the welcome text—not the rest of the app's language or its navigation state.
+The selected language is remembered for the HARSH MUSIC welcome, popup, taste setup, discovery and About experience. It does not silently change the original app’s separate locale setting.
 
 ### Thoughtful startup behaviour
 
@@ -54,29 +54,24 @@ The language button changes only the welcome text—not the rest of the app's la
 
 ## Screenshots
 
-**The images below currently document v1.7.1. Updated v1.7.2 captures are pending.** These are real emulator captures, not mockups or AI-generated screens.
+Real **v1.7.2** emulator captures, not mockups or AI-generated screens.
 
 <table>
-  <tr>
-    <th>Welcome · English</th>
-    <th>Welcome · हिन्दी</th>
-    <th>Developer & portfolio</th>
-  </tr>
-  <tr>
-    <td><img src="docs/harsh/screenshots/welcome-english.png" width="240" alt="Actual HARSH MUSIC English welcome screen"></td>
-    <td><img src="docs/harsh/screenshots/welcome-hindi.png" width="240" alt="Actual HARSH MUSIC Hindi welcome screen"></td>
-    <td><img src="docs/harsh/screenshots/developer.png" width="240" alt="Actual Developer settings screen with portfolio and upstream credits"></td>
-  </tr>
-</table>
-<table>
-  <tr><th>Existing sign-in & guest choices</th><th>Existing Settings · new Developer entry</th></tr>
-  <tr>
-    <td><img src="docs/harsh/screenshots/account.png" width="240" alt="HARSH MUSIC branding on the existing account screen"></td>
-    <td><img src="docs/harsh/screenshots/settings.png" width="240" alt="Existing app Settings categories"></td>
-  </tr>
+<tr><th>Welcome popup</th><th>Optional music taste</th><th>Guest Home</th></tr>
+<tr>
+<td><img src="docs/harsh/screenshots/welcome-popup.png" width="240" alt="Real welcome popup with checkbox and Get started"></td>
+<td><img src="docs/harsh/screenshots/music-setup.png" width="240" alt="Real music-language artist and mood setup"></td>
+<td><img src="docs/harsh/screenshots/home.png" width="240" alt="Real guest Home with music discovery"></td>
+</tr>
+<tr><th>English startup</th><th>हिन्दी startup</th><th>About Harsh</th></tr>
+<tr>
+<td><img src="docs/harsh/screenshots/welcome-english.png" width="240" alt="English selected on the real purple startup"></td>
+<td><img src="docs/harsh/screenshots/welcome-hindi.png" width="240" alt="Hindi selected on the real purple startup"></td>
+<td><img src="docs/harsh/screenshots/about-harsh.png" width="240" alt="Real About page with developer introduction"></td>
+</tr>
 </table>
 
-Captured on an **Android 11 / API 30 emulator**, using the tested engine-free UI APK from the same Android source revision as the native-runtime release. No account, playlists or music library were fabricated. The unchanged 2.5-second welcome was used for these captures. [Capture workflow evidence](https://github.com/Dev-Harshupadhyay/HARSH-MUSIC-PLAYER-APK/actions/runs/47282874702).
+Captured on **Android 11 / API 30**, using the successfully tested engine-free APK from Android implementation `56026b9`. The capture workflow verifies that later script changes have not changed the Android/build source before reusing that APK. No account, playlists or catalogue songs were fabricated. The unchanged 2.5-second startup timer was used. [Successful capture/smoke workflow](https://github.com/Dev-Harshupadhyay/HARSH-MUSIC-PLAYER-APK/actions/runs/47295514020) · [Machine-readable results](docs/harsh/screenshots/smoke-results.json) · [All PNGs](docs/harsh/screenshots/).
 
 ## Existing music features retained
 
@@ -100,7 +95,7 @@ Open **Settings → Developer** for:
 - [Developer portfolio](https://new-profotilo-flame.vercel.app/), opened in your browser
 - Original project and third-party service attribution
 
-HARSH MUSIC's branding/welcome customization is by **Harsh**. The original Spotifeur application and its playback implementation are credited to the upstream project and its contributors.
+Harsh Upadhyay’s [portfolio](https://new-profotilo-flame.vercel.app/) describes him as a BCA student and self-taught full-stack web developer (checked 4 December 2026). HARSH MUSIC's branding/welcome customization is by **Harsh**. The original Spotifeur application and its playback implementation are credited to the upstream project and its contributors.
 
 ## Download & install
 
@@ -112,7 +107,7 @@ HARSH MUSIC's branding/welcome customization is by **Harsh**. The original Spoti
 With ADB:
 
 ```sh
-adb install -r HARSH-MUSIC-v1.7.1-harsh.1-debug.apk
+adb install -r HARSH-MUSIC-v1.7.2-harsh.3-debug.apk
 adb shell am start -n fr.spotifeur/.MainActivity
 ```
 
@@ -177,6 +172,8 @@ For a separate test installation without replacing an existing app:
 - Activity-scoped welcome state; no new splash activity or duplicate navigation destination
 - JVM tests for duration boundaries, default language, toggling and saved-state restoration
 - Native-runtime release workflow gates publication on build, unit tests, lint and APK signature verification
+
+Complete source: [browse this repository](https://github.com/Dev-Harshupadhyay/HARSH-MUSIC-PLAYER-APK), [download current source ZIP](https://github.com/Dev-Harshupadhyay/HARSH-MUSIC-PLAYER-APK/archive/refs/heads/main.zip), or inspect the [modified-file list](MODIFIED_FILES.txt).
 
 See [actual build/test/lint results](VERIFICATION.md), [implementation and manual device checklist](HARSH_MUSIC.md), and the [release workflow](.github/workflows/publish-harsh.yml). Automated tests are not a replacement for physical-device playback testing.
 

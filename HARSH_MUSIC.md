@@ -1,4 +1,4 @@
-# HARSH MUSIC — welcome screen customization
+# HARSH MUSIC — welcome, personalization and discovery
 
 This is a modification of the existing Spotifeur Android application, not a separate demo.
 Upstream: https://github.com/jean-voila/Spotifeur
@@ -8,7 +8,7 @@ Base commit: `a03746699354e3d0a577ce36a085732f0d6ff537`
 
 - Black/deep-purple Compose welcome screen with a custom vector music emblem, matching adaptive launcher icon, soft particles and glowing equalizer waves.
 - `HARSH MUSIC`, `MADE BY HARSH`, `WELCOME TO HARSH MUSIC`, and `Your Music. Your World.` branding.
-- English by default. The `हिन्दी` button translates the welcome text; `English` switches back. This does not change the language of the rest of the app or restart the timer.
+- English by default. Both **English | हिन्दी** selection chips are visible and highlight the current choice. The persisted language controls the custom welcome/popup/setup/discovery/About experience without restarting the timer or changing the original app locale.
 - Approximately 2.5 seconds of **foreground/resumed** welcome time, followed by a 350 ms crossfade to the existing app. Existing account/home routing is unchanged, so a new user still sees the existing login/guest choices.
 - Activity-scoped `WelcomeViewModel` with `SavedStateHandle`: navigation does not restart the welcome, rotation retains its remaining duration/language, and restoration of a completed activity does not replay it. A genuinely new activity launch gets a new welcome budget. Merely resuming an existing activity from Recents does not replay it.
 - Countdown pauses while the activity is not resumed. Infinite glow animation leaves composition in the background; entrance animation cancels while paused. Compose animation APIs respect system animation-duration settings.
@@ -16,6 +16,17 @@ Base commit: `a03746699354e3d0a577ce36a085732f0d6ff537`
 - Settings → Developer opens a new category through the **existing** settings category route. It includes the portfolio link, browser-unavailable fallback, customization credit and original project/service attribution.
 - Visible application-name strings in English/French, the account heading and player accessibility label are rebranded. Package IDs, data formats, service names, Spotify/YouTube Music logos, legal notices, original license and upstream update metadata remain unchanged.
 - New JVM tests cover countdown boundaries, default language, language toggling and saved launch-state restoration. These tests are not device/UI lifecycle tests.
+
+## v1.7.2 implementation
+
+- `HarshExperienceStore`: normalized local JSON preferences; welcome suppression, completion, UI language, up to five artist names, music languages and moods.
+- `StartupExperience`: separate welcome dialog with checkbox/Get started and optional skippable profile form. The per-launch popup policy is snapshotted in SavedStateHandle, so toggling it in Settings never interrupts internal navigation.
+- `HomeDiscoveryRepository`: bounded/rotating preference-seeded YouTube Music queries and independent iTunes India dated metadata; interleaving, partial failures, positive metadata IDs, no future/undated/older-than-90-day recent releases. Network invalidation cancels iTunes calls, and the model closes the repository.
+- `SpotifeurModel`: 30-minute elapsed-time cache and manual refresh; existing playback interfaces only. Settings exposes the editor and About via existing category routes.
+- The optional taste form can be skipped from the top or bottom. Preferences remain editable later. UI language is separate from listening language.
+- No new global locale or playback-engine implementation. No fabricated catalogue data or blanket “latest music” claim.
+
+Actual automated results and real UI captures: [VERIFICATION.md](VERIFICATION.md). Physical-device checklist below remains unexecuted.
 
 ## Native runtime provenance
 
@@ -75,7 +86,7 @@ Original APKM checks and native bootstrap compilation are retained. The native d
 4. Alternatively, with USB debugging enabled:
 
    ```sh
-   adb install -r HARSH-MUSIC-v1.7.1-harsh.1-debug.apk
+   adb install -r HARSH-MUSIC-v1.7.2-harsh.3-debug.apk
    adb shell am start -n fr.spotifeur/.MainActivity
    ```
 

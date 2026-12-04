@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="fr.spotifeur.ui.theme.ExpressiveColorsTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-12-04T06:26:24.721Z" hostname="runnervm5g69j" time="0.28">
+<testsuite name="fr.spotifeur.ui.theme.ExpressiveColorsTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-12-04T08:06:37.694Z" hostname="runnervm5g69j" time="0.474">
   <properties/>
-  <testcase name="lightControlsAreDeepAndVividAccentsKeepTones" classname="fr.spotifeur.ui.theme.ExpressiveColorsTest" time="0.055"/>
-  <testcase name="deepBackdropStaysDarkForWhiteText" classname="fr.spotifeur.ui.theme.ExpressiveColorsTest" time="0.002"/>
-  <testcase name="artworkSchemesKeepTheirControlsReadableInBothThemes" classname="fr.spotifeur.ui.theme.ExpressiveColorsTest" time="0.223"/>
+  <testcase name="lightControlsAreDeepAndVividAccentsKeepTones" classname="fr.spotifeur.ui.theme.ExpressiveColorsTest" time="0.067"/>
+  <testcase name="deepBackdropStaysDarkForWhiteText" classname="fr.spotifeur.ui.theme.ExpressiveColorsTest" time="0.004"/>
+  <testcase name="artworkSchemesKeepTheirControlsReadableInBothThemes" classname="fr.spotifeur.ui.theme.ExpressiveColorsTest" time="0.403"/>
   <system-out><![CDATA[]]></system-out>
   <system-err><![CDATA[]]></system-err>
 </testsuite>

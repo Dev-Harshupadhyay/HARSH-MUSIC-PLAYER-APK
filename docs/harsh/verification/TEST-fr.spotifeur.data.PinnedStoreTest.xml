@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="fr.spotifeur.data.PinnedStoreTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-12-04T06:26:24.173Z" hostname="runnervm5g69j" time="0.004">
+<testsuite name="fr.spotifeur.data.PinnedStoreTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-12-04T08:06:36.918Z" hostname="runnervm5g69j" time="0.005">
   <properties/>
   <testcase name="nothingOrGarbageGivesNoPins" classname="fr.spotifeur.data.PinnedStoreTest" time="0.0"/>
-  <testcase name="unknownKindsAreDropped" classname="fr.spotifeur.data.PinnedStoreTest" time="0.0"/>
-  <testcase name="pinsSurviveEncodingInOrder" classname="fr.spotifeur.data.PinnedStoreTest" time="0.003"/>
+  <testcase name="unknownKindsAreDropped" classname="fr.spotifeur.data.PinnedStoreTest" time="0.002"/>
+  <testcase name="pinsSurviveEncodingInOrder" classname="fr.spotifeur.data.PinnedStoreTest" time="0.001"/>
   <system-out><![CDATA[]]></system-out>
   <system-err><![CDATA[]]></system-err>
 </testsuite>

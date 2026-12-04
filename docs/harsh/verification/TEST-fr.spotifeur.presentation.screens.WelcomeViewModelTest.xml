@@ -1,9 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="fr.spotifeur.presentation.screens.WelcomeViewModelTest" tests="4" skipped="0" failures="0" errors="0" timestamp="2026-12-04T06:26:24.715Z" hostname="runnervm5g69j" time="0.004">
+<testsuite name="fr.spotifeur.presentation.screens.WelcomeViewModelTest" tests="8" skipped="0" failures="0" errors="0" timestamp="2026-12-04T08:06:37.681Z" hostname="runnervm5g69j" time="0.009">
   <properties/>
-  <testcase name="restoredCompletedLaunchDoesNotShowWelcomeAgain" classname="fr.spotifeur.presentation.screens.WelcomeViewModelTest" time="0.003"/>
+  <testcase name="restoredCompletedLaunchDoesNotShowWelcomeAgain" classname="fr.spotifeur.presentation.screens.WelcomeViewModelTest" time="0.006"/>
+  <testcase name="explicitLanguageSelectionIsNotAnOppositeToggle" classname="fr.spotifeur.presentation.screens.WelcomeViewModelTest" time="0.002"/>
   <testcase name="newLaunchStartsEnglishAndVisible" classname="fr.spotifeur.presentation.screens.WelcomeViewModelTest" time="0.0"/>
-  <testcase name="restorationContinuesRemainingTimeAndLanguage" classname="fr.spotifeur.presentation.screens.WelcomeViewModelTest" time="0.001"/>
+  <testcase name="popupDismissalSurvivesActivityRecreationButNotANewLaunch" classname="fr.spotifeur.presentation.screens.WelcomeViewModelTest" time="0.001"/>
+  <testcase name="reenabledPopupAppearsOnlyOnANewLaunch" classname="fr.spotifeur.presentation.screens.WelcomeViewModelTest" time="0.0"/>
+  <testcase name="restorationContinuesRemainingTimeAndLanguage" classname="fr.spotifeur.presentation.screens.WelcomeViewModelTest" time="0.0"/>
+  <testcase name="hiddenPopupPreferenceIsSnapshottedOncePerLaunch" classname="fr.spotifeur.presentation.screens.WelcomeViewModelTest" time="0.0"/>
   <testcase name="languageCanSwitchBackWithoutResettingTimer" classname="fr.spotifeur.presentation.screens.WelcomeViewModelTest" time="0.0"/>
   <system-out><![CDATA[]]></system-out>
   <system-err><![CDATA[]]></system-err>

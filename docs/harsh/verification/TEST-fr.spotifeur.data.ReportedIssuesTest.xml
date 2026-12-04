@@ -1,17 +1,17 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="fr.spotifeur.data.ReportedIssuesTest" tests="11" skipped="0" failures="0" errors="0" timestamp="2026-12-04T06:26:24.343Z" hostname="runnervm5g69j" time="0.054">
+<testsuite name="fr.spotifeur.data.ReportedIssuesTest" tests="11" skipped="0" failures="0" errors="0" timestamp="2026-12-04T08:06:37.204Z" hostname="runnervm5g69j" time="0.057">
   <properties/>
-  <testcase name="mixedSearchKeepsSpotifysVersionAtTheBetterRank" classname="fr.spotifeur.data.ReportedIssuesTest" time="0.009"/>
+  <testcase name="mixedSearchKeepsSpotifysVersionAtTheBetterRank" classname="fr.spotifeur.data.ReportedIssuesTest" time="0.011"/>
   <testcase name="playlistSearchMatchesTitleArtistOrAlbumWithoutAccents" classname="fr.spotifeur.data.ReportedIssuesTest" time="0.001"/>
   <testcase name="artistProfileIsStoredWithThePage" classname="fr.spotifeur.data.ReportedIssuesTest" time="0.007"/>
   <testcase name="floatsAndLongVarintsAreRead" classname="fr.spotifeur.data.ReportedIssuesTest" time="0.001"/>
-  <testcase name="nativePlaylistPageKeepsOrderLocalFilesAndLength" classname="fr.spotifeur.data.ReportedIssuesTest" time="0.007"/>
+  <testcase name="nativePlaylistPageKeepsOrderLocalFilesAndLength" classname="fr.spotifeur.data.ReportedIssuesTest" time="0.009"/>
   <testcase name="mixedSearchPutsTheClosestNameFirstAndShowsATrackOnce" classname="fr.spotifeur.data.ReportedIssuesTest" time="0.003"/>
   <testcase name="metadataStatusesAreSummarisedWithoutIdentifiers" classname="fr.spotifeur.data.ReportedIssuesTest" time="0.016"/>
-  <testcase name="newSettingsSurviveABackupAndUnknownSwipeValuesFallBack" classname="fr.spotifeur.data.ReportedIssuesTest" time="0.002"/>
+  <testcase name="newSettingsSurviveABackupAndUnknownSwipeValuesFallBack" classname="fr.spotifeur.data.ReportedIssuesTest" time="0.003"/>
   <testcase name="youTubeCountsAreExpanded" classname="fr.spotifeur.data.ReportedIssuesTest" time="0.001"/>
   <testcase name="normalizationLowersLoudTracksAndKeepsQuietOnesUnchanged" classname="fr.spotifeur.data.ReportedIssuesTest" time="0.002"/>
-  <testcase name="onlyRequestRefusalsTryAnotherPlaylistReader" classname="fr.spotifeur.data.ReportedIssuesTest" time="0.002"/>
+  <testcase name="onlyRequestRefusalsTryAnotherPlaylistReader" classname="fr.spotifeur.data.ReportedIssuesTest" time="0.0"/>
   <system-out><![CDATA[]]></system-out>
   <system-err><![CDATA[]]></system-err>
 </testsuite>

@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="fr.spotifeur.playback.NativeAudioTest" tests="4" skipped="0" failures="0" errors="0" timestamp="2026-12-04T06:26:24.664Z" hostname="runnervm5g69j" time="0.043">
+<testsuite name="fr.spotifeur.playback.NativeAudioTest" tests="4" skipped="0" failures="0" errors="0" timestamp="2026-12-04T08:06:37.626Z" hostname="runnervm5g69j" time="0.032">
   <properties/>
-  <testcase name="forwardsSchemeGeometryAndDestroysEachProcessorOnce" classname="fr.spotifeur.playback.NativeAudioTest" time="0.017"/>
-  <testcase name="mediaHandleWireContract" classname="fr.spotifeur.playback.NativeAudioTest" time="0.016"/>
-  <testcase name="reportsProcessorRefusalWithoutLosingTheNativeCode" classname="fr.spotifeur.playback.NativeAudioTest" time="0.006"/>
+  <testcase name="forwardsSchemeGeometryAndDestroysEachProcessorOnce" classname="fr.spotifeur.playback.NativeAudioTest" time="0.02"/>
+  <testcase name="mediaHandleWireContract" classname="fr.spotifeur.playback.NativeAudioTest" time="0.007"/>
+  <testcase name="reportsProcessorRefusalWithoutLosingTheNativeCode" classname="fr.spotifeur.playback.NativeAudioTest" time="0.004"/>
   <testcase name="rejectsInvalidBoundsAndSurfacesNativeFailure" classname="fr.spotifeur.playback.NativeAudioTest" time="0.001"/>
   <system-out><![CDATA[]]></system-out>
   <system-err><![CDATA[]]></system-err>

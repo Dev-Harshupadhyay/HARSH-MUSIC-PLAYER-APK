@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="fr.spotifeur.data.SkibidisongFallbackCasesTest" tests="4" skipped="0" failures="0" errors="0" timestamp="2026-12-04T06:26:24.401Z" hostname="runnervm5g69j" time="0.112">
+<testsuite name="fr.spotifeur.data.SkibidisongFallbackCasesTest" tests="4" skipped="0" failures="0" errors="0" timestamp="2026-12-04T08:06:37.267Z" hostname="runnervm5g69j" time="0.17">
   <properties/>
-  <testcase name="theRecordingOfTheSameSongIsKept" classname="fr.spotifeur.data.SkibidisongFallbackCasesTest" time="0.025"/>
-  <testcase name="classicalPerformanceIsChosenByItsCredits" classname="fr.spotifeur.data.SkibidisongFallbackCasesTest" time="0.006"/>
-  <testcase name="everyChoiceHasTheTitleAndArtist" classname="fr.spotifeur.data.SkibidisongFallbackCasesTest" time="0.057"/>
-  <testcase name="tracksMissingFromYouTubeMusicAreNotReplacedByAnotherSong" classname="fr.spotifeur.data.SkibidisongFallbackCasesTest" time="0.022"/>
+  <testcase name="theRecordingOfTheSameSongIsKept" classname="fr.spotifeur.data.SkibidisongFallbackCasesTest" time="0.03"/>
+  <testcase name="classicalPerformanceIsChosenByItsCredits" classname="fr.spotifeur.data.SkibidisongFallbackCasesTest" time="0.007"/>
+  <testcase name="everyChoiceHasTheTitleAndArtist" classname="fr.spotifeur.data.SkibidisongFallbackCasesTest" time="0.098"/>
+  <testcase name="tracksMissingFromYouTubeMusicAreNotReplacedByAnotherSong" classname="fr.spotifeur.data.SkibidisongFallbackCasesTest" time="0.033"/>
   <system-out><![CDATA[]]></system-out>
   <system-err><![CDATA[]]></system-err>
 </testsuite>

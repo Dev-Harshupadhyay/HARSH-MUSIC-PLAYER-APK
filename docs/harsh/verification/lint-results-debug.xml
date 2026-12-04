@@ -2063,7 +2063,7 @@
         errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="/home/runner/work/HARSH-MUSIC-PLAYER-APK/HARSH-MUSIC-PLAYER-APK/app/src/main/java/fr/spotifeur/SpotifeurModel.kt"
-            line="604"
+            line="639"
             column="13"/>
     </issue>
 
@@ -2079,7 +2079,7 @@
         errorLine2="                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="/home/runner/work/HARSH-MUSIC-PLAYER-APK/HARSH-MUSIC-PLAYER-APK/app/src/main/java/fr/spotifeur/SpotifeurModel.kt"
-            line="1094"
+            line="1129"
             column="17"/>
     </issue>
 
@@ -2933,7 +2933,7 @@
         errorLine2="                               ~~~~~~~~~~~~~~">
         <location
             file="/home/runner/work/HARSH-MUSIC-PLAYER-APK/HARSH-MUSIC-PLAYER-APK/app/src/main/java/fr/spotifeur/presentation/screens/SettingsScreen.kt"
-            line="422"
+            line="429"
             column="32"/>
     </issue>
 
@@ -3433,7 +3433,7 @@
         errorLine2="                    ~~~~~~~~~~~~~~~~~~">
         <location
             file="/home/runner/work/HARSH-MUSIC-PLAYER-APK/HARSH-MUSIC-PLAYER-APK/app/src/main/java/fr/spotifeur/MainActivity.kt"
-            line="56"
+            line="61"
             column="21"/>
     </issue>
 
@@ -3449,7 +3449,7 @@
         errorLine2="                        ~~~~~~~~~~~~~~~~~~">
         <location
             file="/home/runner/work/HARSH-MUSIC-PLAYER-APK/HARSH-MUSIC-PLAYER-APK/app/src/main/java/fr/spotifeur/MainActivity.kt"
-            line="68"
+            line="73"
             column="25"/>
     </issue>
 
@@ -3481,7 +3481,7 @@
         errorLine2="                                                                                                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="/home/runner/work/HARSH-MUSIC-PLAYER-APK/HARSH-MUSIC-PLAYER-APK/app/src/main/java/fr/spotifeur/presentation/screens/SettingsScreen.kt"
-            line="755"
+            line="762"
             column="102"/>
     </issue>
 

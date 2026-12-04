@@ -1,16 +1,3 @@
-Fetching distribution.
-Downloading https://services.gradle.org/distributions/gradle-9.8.2-bin.zip
-..............10%..............20%...............30%..............40%...............50%..............60%...............70%..............80%...............90%..............100%
-
-Welcome to Gradle 9.8.2!
-
-Here are the highlights of this release:
- - Java 27 support
- - Maven mirror settings reuse
- - Linked problem locations in build output
-
-For more details see https://docs.gradle.org/9.8.2/release-notes.html
-
 To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/9.8.2/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
 Daemon will be stopped at the end of the build 
 
@@ -37,11 +24,11 @@ Unable to strip the following libraries, packaging them as they are: libandroidx
 > Task :app:processDebugNavigationResources
 > Task :app:mergeDebugNativeDebugMetadata NO-SOURCE
 > Task :app:javaPreCompileDebug
-> Task :app:parseDebugLocalResources
 > Task :app:checkDebugAarMetadata
 > Task :app:mapDebugSourceSetPaths
-> Task :app:generateDebugRFile
+> Task :app:parseDebugLocalResources
 > Task :app:compileDebugNavigationResources
+> Task :app:generateDebugRFile
 > Task :app:mergeDebugResources
 > Task :app:createDebugCompatibleScreenManifests
 > Task :app:extractDeepLinksDebug
@@ -116,12 +103,12 @@ w: file:///home/runner/work/HARSH-MUSIC-PLAYER-APK/HARSH-MUSIC-PLAYER-APK/app/sr
 w: file:///home/runner/work/HARSH-MUSIC-PLAYER-APK/HARSH-MUSIC-PLAYER-APK/app/src/main/java/fr/spotifeur/presentation/screens/EqualizerScreen.kt:1479:9 'fun Slider(value: Float, onValueChange: (Float) -> Unit, modifier: Modifier = ..., enabled: Boolean = ..., valueRange: ClosedFloatingPointRange<Float> = ..., steps: Int = ..., onValueChangeFinished: (() -> Unit)? = ..., colors: SliderColors = ..., interactionSource: MutableInteractionSource = ...): Unit' is deprecated. Use the Slider overload that accepts SliderState, onValueChange, and onValueChangeFinished instead.
 w: file:///home/runner/work/HARSH-MUSIC-PLAYER-APK/HARSH-MUSIC-PLAYER-APK/app/src/main/java/fr/spotifeur/presentation/screens/EqualizerScreen.kt:1529:21 'fun Slider(value: Float, onValueChange: (Float) -> Unit, modifier: Modifier = ..., enabled: Boolean = ..., valueRange: ClosedFloatingPointRange<Float> = ..., steps: Int = ..., onValueChangeFinished: (() -> Unit)? = ..., colors: SliderColors = ..., interactionSource: MutableInteractionSource = ...): Unit' is deprecated. Use the Slider overload that accepts SliderState, onValueChange, and onValueChangeFinished instead.
 w: file:///home/runner/work/HARSH-MUSIC-PLAYER-APK/HARSH-MUSIC-PLAYER-APK/app/src/main/java/fr/spotifeur/presentation/screens/EqualizerScreen.kt:1744:40 'fun Slider(value: Float, onValueChange: (Float) -> Unit, modifier: Modifier = ..., enabled: Boolean = ..., valueRange: ClosedFloatingPointRange<Float> = ..., steps: Int = ..., onValueChangeFinished: (() -> Unit)? = ..., colors: SliderColors = ..., interactionSource: MutableInteractionSource = ...): Unit' is deprecated. Use the Slider overload that accepts SliderState, onValueChange, and onValueChangeFinished instead.
-w: file:///home/runner/work/HARSH-MUSIC-PLAYER-APK/HARSH-MUSIC-PLAYER-APK/app/src/main/java/fr/spotifeur/presentation/screens/HomeScreen.kt:532:22 'fun rememberModalBottomSheetState(skipPartiallyExpanded: Boolean = ..., confirmValueChange: (SheetValue) -> Boolean = ...): SheetState' is deprecated. Use rememberBottomSheetState with Hidden initial value.
+w: file:///home/runner/work/HARSH-MUSIC-PLAYER-APK/HARSH-MUSIC-PLAYER-APK/app/src/main/java/fr/spotifeur/presentation/screens/HomeScreen.kt:535:22 'fun rememberModalBottomSheetState(skipPartiallyExpanded: Boolean = ..., confirmValueChange: (SheetValue) -> Boolean = ...): SheetState' is deprecated. Use rememberBottomSheetState with Hidden initial value.
 w: file:///home/runner/work/HARSH-MUSIC-PLAYER-APK/HARSH-MUSIC-PLAYER-APK/app/src/main/java/fr/spotifeur/presentation/screens/SearchScreen.kt:171:21 'fun DockedSearchBar(inputField: ComposableFunction0<Unit>, expanded: Boolean, onExpandedChange: (Boolean) -> Unit, modifier: Modifier = ..., shape: Shape = ..., colors: SearchBarColors = ..., tonalElevation: Dp = ..., shadowElevation: Dp = ..., content: ComposableFunction1<ColumnScope, Unit>): Unit' is deprecated. Use SearchBar with SearchBarState, and ExpandedDockedSearchBar to display results.
 w: file:///home/runner/work/HARSH-MUSIC-PLAYER-APK/HARSH-MUSIC-PLAYER-APK/app/src/main/java/fr/spotifeur/presentation/screens/SearchScreen.kt:173:47 'fun InputField(query: String, onQueryChange: (String) -> Unit, onSearch: (String) -> Unit, expanded: Boolean, onExpandedChange: (Boolean) -> Unit, modifier: Modifier = ..., enabled: Boolean = ..., placeholder: ComposableFunction0<Unit>? = ..., leadingIcon: ComposableFunction0<Unit>? = ..., trailingIcon: ComposableFunction0<Unit>? = ..., colors: TextFieldColors = ..., interactionSource: MutableInteractionSource? = ...): Unit' is deprecated. Use SearchBarDefaults.InputField with TextFieldState and SearchBarState.
 w: file:///home/runner/work/HARSH-MUSIC-PLAYER-APK/HARSH-MUSIC-PLAYER-APK/app/src/main/java/fr/spotifeur/presentation/screens/SettingsComponents.kt:412:13 'fun Slider(value: Float, onValueChange: (Float) -> Unit, modifier: Modifier = ..., enabled: Boolean = ..., valueRange: ClosedFloatingPointRange<Float> = ..., steps: Int = ..., onValueChangeFinished: (() -> Unit)? = ..., colors: SliderColors = ..., interactionSource: MutableInteractionSource = ...): Unit' is deprecated. Use the Slider overload that accepts SliderState, onValueChange, and onValueChangeFinished instead.
-w: file:///home/runner/work/HARSH-MUSIC-PLAYER-APK/HARSH-MUSIC-PLAYER-APK/app/src/main/java/fr/spotifeur/presentation/screens/SettingsScreen.kt:431:83 This declaration needs opt-in. Its usage should be marked with '@coil.annotation.ExperimentalCoilApi' or '@OptIn(coil.annotation.ExperimentalCoilApi::class)'
-w: file:///home/runner/work/HARSH-MUSIC-PLAYER-APK/HARSH-MUSIC-PLAYER-APK/app/src/main/java/fr/spotifeur/presentation/screens/SettingsScreen.kt:460:82 This declaration needs opt-in. Its usage should be marked with '@coil.annotation.ExperimentalCoilApi' or '@OptIn(coil.annotation.ExperimentalCoilApi::class)'
+w: file:///home/runner/work/HARSH-MUSIC-PLAYER-APK/HARSH-MUSIC-PLAYER-APK/app/src/main/java/fr/spotifeur/presentation/screens/SettingsScreen.kt:438:83 This declaration needs opt-in. Its usage should be marked with '@coil.annotation.ExperimentalCoilApi' or '@OptIn(coil.annotation.ExperimentalCoilApi::class)'
+w: file:///home/runner/work/HARSH-MUSIC-PLAYER-APK/HARSH-MUSIC-PLAYER-APK/app/src/main/java/fr/spotifeur/presentation/screens/SettingsScreen.kt:467:82 This declaration needs opt-in. Its usage should be marked with '@coil.annotation.ExperimentalCoilApi' or '@OptIn(coil.annotation.ExperimentalCoilApi::class)'
 
 > Task :app:compileDebugJavaWithJavac
 > Task :app:dexBuilderDebug
@@ -145,19 +132,19 @@ w: file:///home/runner/work/HARSH-MUSIC-PLAYER-APK/HARSH-MUSIC-PLAYER-APK/app/sr
 > Task :app:bundleDebugClassesToRuntimeJar
 > Task :app:bundleDebugClassesToCompileJar
 > Task :app:preDebugUnitTestBuild
+> Task :app:lintVitalAnalyzeDebug
 > Task :app:compileDebugUnitTestKotlin
 > Task :app:javaPreCompileDebugUnitTest
 > Task :app:compileDebugUnitTestJavaWithJavac NO-SOURCE
 > Task :app:processDebugUnitTestJavaRes
-> Task :app:lintVitalAnalyzeDebug
 > Task :app:testDebugUnitTest
 > Task :app:preDebugAndroidTestBuild SKIPPED
 > Task :app:generateDebugAndroidTestLintModel
 > Task :app:generateDebugLintReportModel
 > Task :app:generateDebugUnitTestLintModel
+> Task :app:lintAnalyzeDebug
 > Task :app:lintVitalReportDebug SKIPPED
 > Task :app:lintVitalDebug SKIPPED
-> Task :app:lintAnalyzeDebug
 > Task :app:packageDebug
 > Task :app:createDebugApkListingFileRedirect
 > Task :app:assembleDebug
@@ -168,7 +155,7 @@ w: file:///home/runner/work/HARSH-MUSIC-PLAYER-APK/HARSH-MUSIC-PLAYER-APK/app/sr
 Wrote HTML report to file:///home/runner/work/HARSH-MUSIC-PLAYER-APK/HARSH-MUSIC-PLAYER-APK/app/build/reports/lint-results-debug.html
 
 > Task :app:lintDebug
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_3-1796365354677.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_3-1796371334778.json
 
 [Incubating] Problems report is available at: file:///home/runner/work/HARSH-MUSIC-PLAYER-APK/HARSH-MUSIC-PLAYER-APK/build/reports/problems/problems-report.html
 
@@ -178,6 +165,6 @@ You can use '--warning-mode all' to show the individual deprecation warnings and
 
 For more on this, please refer to https://docs.gradle.org/9.8.2/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
 
-BUILD SUCCESSFUL in 5m 46s
+BUILD SUCCESSFUL in 7m 55s
 64 actionable tasks: 64 executed
 Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.8.2/userguide/configuration_cache_enabling.html

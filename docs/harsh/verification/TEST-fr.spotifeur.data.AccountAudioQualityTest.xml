@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="fr.spotifeur.data.AccountAudioQualityTest" tests="6" skipped="0" failures="0" errors="0" timestamp="2026-12-04T06:26:23.113Z" hostname="runnervm5g69j" time="0.084">
+<testsuite name="fr.spotifeur.data.AccountAudioQualityTest" tests="6" skipped="0" failures="0" errors="0" timestamp="2026-12-04T08:06:34.750Z" hostname="runnervm5g69j" time="0.129">
   <properties/>
-  <testcase name="summaryReportsEntitlementsWithoutOtherValues" classname="fr.spotifeur.data.AccountAudioQualityTest" time="0.051"/>
-  <testcase name="premiumGrantPreservesBothQualityLevels" classname="fr.spotifeur.data.AccountAudioQualityTest" time="0.014"/>
-  <testcase name="officialQualityValuesMapToVariants" classname="fr.spotifeur.data.AccountAudioQualityTest" time="0.0"/>
-  <testcase name="freeGrantOverridesHighPreferenceAndCachedHighFile" classname="fr.spotifeur.data.AccountAudioQualityTest" time="0.0"/>
-  <testcase name="unsupportedOnlyVariantFailsBeforePlayingClearLead" classname="fr.spotifeur.data.AccountAudioQualityTest" time="0.001"/>
+  <testcase name="summaryReportsEntitlementsWithoutOtherValues" classname="fr.spotifeur.data.AccountAudioQualityTest" time="0.073"/>
+  <testcase name="premiumGrantPreservesBothQualityLevels" classname="fr.spotifeur.data.AccountAudioQualityTest" time="0.038"/>
+  <testcase name="officialQualityValuesMapToVariants" classname="fr.spotifeur.data.AccountAudioQualityTest" time="0.001"/>
+  <testcase name="freeGrantOverridesHighPreferenceAndCachedHighFile" classname="fr.spotifeur.data.AccountAudioQualityTest" time="0.001"/>
+  <testcase name="unsupportedOnlyVariantFailsBeforePlayingClearLead" classname="fr.spotifeur.data.AccountAudioQualityTest" time="0.002"/>
   <testcase name="unknownGrantKeepsHighQualityForPremiumOnly" classname="fr.spotifeur.data.AccountAudioQualityTest" time="0.0"/>
   <system-out><![CDATA[]]></system-out>
   <system-err><![CDATA[]]></system-err>

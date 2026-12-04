@@ -1,24 +1,24 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="fr.spotifeur.data.MultiServiceTest" tests="18" skipped="0" failures="0" errors="0" timestamp="2026-12-04T06:26:24.039Z" hostname="runnervm5g69j" time="0.096">
+<testsuite name="fr.spotifeur.data.MultiServiceTest" tests="18" skipped="0" failures="0" errors="0" timestamp="2026-12-04T08:06:36.639Z" hostname="runnervm5g69j" time="0.213">
   <properties/>
-  <testcase name="titlesCompareWithoutVersionsAndFeaturings" classname="fr.spotifeur.data.MultiServiceTest" time="0.007"/>
-  <testcase name="csvKeepsSourcesAndReferences" classname="fr.spotifeur.data.MultiServiceTest" time="0.003"/>
+  <testcase name="titlesCompareWithoutVersionsAndFeaturings" classname="fr.spotifeur.data.MultiServiceTest" time="0.014"/>
+  <testcase name="csvKeepsSourcesAndReferences" classname="fr.spotifeur.data.MultiServiceTest" time="0.009"/>
   <testcase name="spotifyLocalReferencesAreDecoded" classname="fr.spotifeur.data.MultiServiceTest" time="0.002"/>
-  <testcase name="searchAndPlaylistRowsBecomeTracks" classname="fr.spotifeur.data.MultiServiceTest" time="0.007"/>
+  <testcase name="searchAndPlaylistRowsBecomeTracks" classname="fr.spotifeur.data.MultiServiceTest" time="0.018"/>
   <testcase name="videoUploadsJoinOnlyFromKnownArtists" classname="fr.spotifeur.data.MultiServiceTest" time="0.001"/>
-  <testcase name="audioFormatsPreferKnownLengthsAndBitrate" classname="fr.spotifeur.data.MultiServiceTest" time="0.001"/>
-  <testcase name="playlistLinksAreRecognized" classname="fr.spotifeur.data.MultiServiceTest" time="0.027"/>
-  <testcase name="localReferencesFindTheirFile" classname="fr.spotifeur.data.MultiServiceTest" time="0.003"/>
-  <testcase name="localFilesBecomeSpotifyLocalReferences" classname="fr.spotifeur.data.MultiServiceTest" time="0.002"/>
-  <testcase name="pageActionsKeepOrderAndIgnoreForeignButtons" classname="fr.spotifeur.data.MultiServiceTest" time="0.002"/>
-  <testcase name="playlistPagesKeepLocalReferencesInOrder" classname="fr.spotifeur.data.MultiServiceTest" time="0.015"/>
-  <testcase name="bestMatchRefusesUnrelatedTracks" classname="fr.spotifeur.data.MultiServiceTest" time="0.002"/>
-  <testcase name="bestMatchPrefersTheOriginalRecording" classname="fr.spotifeur.data.MultiServiceTest" time="0.006"/>
-  <testcase name="bestMatchReadsVideoTitlesAndChannels" classname="fr.spotifeur.data.MultiServiceTest" time="0.004"/>
-  <testcase name="csvRejectsForeignFilesAndSkipsUnknownRows" classname="fr.spotifeur.data.MultiServiceTest" time="0.001"/>
-  <testcase name="spotifyEmbedPagesListTracks" classname="fr.spotifeur.data.MultiServiceTest" time="0.002"/>
-  <testcase name="playlistHeaderGivesTheTitle" classname="fr.spotifeur.data.MultiServiceTest" time="0.001"/>
-  <testcase name="homeLayoutKeepsChoicesAndFillsNewShelves" classname="fr.spotifeur.data.MultiServiceTest" time="0.001"/>
+  <testcase name="audioFormatsPreferKnownLengthsAndBitrate" classname="fr.spotifeur.data.MultiServiceTest" time="0.003"/>
+  <testcase name="playlistLinksAreRecognized" classname="fr.spotifeur.data.MultiServiceTest" time="0.056"/>
+  <testcase name="localReferencesFindTheirFile" classname="fr.spotifeur.data.MultiServiceTest" time="0.011"/>
+  <testcase name="localFilesBecomeSpotifyLocalReferences" classname="fr.spotifeur.data.MultiServiceTest" time="0.007"/>
+  <testcase name="pageActionsKeepOrderAndIgnoreForeignButtons" classname="fr.spotifeur.data.MultiServiceTest" time="0.006"/>
+  <testcase name="playlistPagesKeepLocalReferencesInOrder" classname="fr.spotifeur.data.MultiServiceTest" time="0.034"/>
+  <testcase name="bestMatchRefusesUnrelatedTracks" classname="fr.spotifeur.data.MultiServiceTest" time="0.005"/>
+  <testcase name="bestMatchPrefersTheOriginalRecording" classname="fr.spotifeur.data.MultiServiceTest" time="0.007"/>
+  <testcase name="bestMatchReadsVideoTitlesAndChannels" classname="fr.spotifeur.data.MultiServiceTest" time="0.01"/>
+  <testcase name="csvRejectsForeignFilesAndSkipsUnknownRows" classname="fr.spotifeur.data.MultiServiceTest" time="0.003"/>
+  <testcase name="spotifyEmbedPagesListTracks" classname="fr.spotifeur.data.MultiServiceTest" time="0.003"/>
+  <testcase name="playlistHeaderGivesTheTitle" classname="fr.spotifeur.data.MultiServiceTest" time="0.004"/>
+  <testcase name="homeLayoutKeepsChoicesAndFillsNewShelves" classname="fr.spotifeur.data.MultiServiceTest" time="0.003"/>
   <system-out><![CDATA[]]></system-out>
   <system-err><![CDATA[]]></system-err>
 </testsuite>

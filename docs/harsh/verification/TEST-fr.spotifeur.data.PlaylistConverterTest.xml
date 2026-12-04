@@ -1,13 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="fr.spotifeur.data.PlaylistConverterTest" tests="9" skipped="0" failures="0" errors="0" timestamp="2026-12-04T06:26:24.186Z" hostname="runnervm5g69j" time="0.149">
+<testsuite name="fr.spotifeur.data.PlaylistConverterTest" tests="9" skipped="0" failures="0" errors="0" timestamp="2026-12-04T08:06:36.929Z" hostname="runnervm5g69j" time="0.268">
   <properties/>
-  <testcase name="matchesAreRankedAndClassified" classname="fr.spotifeur.data.PlaylistConverterTest" time="0.083"/>
-  <testcase name="creationFailureIsShownAndCanBeRetried" classname="fr.spotifeur.data.PlaylistConverterTest" time="0.005"/>
-  <testcase name="videoTitlesGiveTheSongTitle" classname="fr.spotifeur.data.PlaylistConverterTest" time="0.005"/>
-  <testcase name="deviceFilesStayAsLocalReferencesInSpotify" classname="fr.spotifeur.data.PlaylistConverterTest" time="0.004"/>
-  <testcase name="kindsAndWhatTheyAccept" classname="fr.spotifeur.data.PlaylistConverterTest" time="0.001"/>
-  <testcase name="aFailedSearchIsTriedAgain" classname="fr.spotifeur.data.PlaylistConverterTest" time="0.03"/>
-  <testcase name="userChoicesRemovalsAndCreation" classname="fr.spotifeur.data.PlaylistConverterTest" time="0.017"/>
+  <testcase name="matchesAreRankedAndClassified" classname="fr.spotifeur.data.PlaylistConverterTest" time="0.188"/>
+  <testcase name="creationFailureIsShownAndCanBeRetried" classname="fr.spotifeur.data.PlaylistConverterTest" time="0.007"/>
+  <testcase name="videoTitlesGiveTheSongTitle" classname="fr.spotifeur.data.PlaylistConverterTest" time="0.004"/>
+  <testcase name="deviceFilesStayAsLocalReferencesInSpotify" classname="fr.spotifeur.data.PlaylistConverterTest" time="0.005"/>
+  <testcase name="kindsAndWhatTheyAccept" classname="fr.spotifeur.data.PlaylistConverterTest" time="0.004"/>
+  <testcase name="aFailedSearchIsTriedAgain" classname="fr.spotifeur.data.PlaylistConverterTest" time="0.028"/>
+  <testcase name="userChoicesRemovalsAndCreation" classname="fr.spotifeur.data.PlaylistConverterTest" time="0.013"/>
   <testcase name="everythingGoesAsItIsIntoAMultiServicePlaylist" classname="fr.spotifeur.data.PlaylistConverterTest" time="0.002"/>
   <testcase name="searchTextDropsVersionsAndFeaturing" classname="fr.spotifeur.data.PlaylistConverterTest" time="0.001"/>
   <system-out><![CDATA[]]></system-out>
