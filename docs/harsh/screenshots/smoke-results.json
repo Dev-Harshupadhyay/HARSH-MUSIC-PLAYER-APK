@@ -1,32 +1,26 @@
 {
-  "capture_revision": "2295240a0d692e93a56ccc2900614c8d5066cfdb",
+  "capture_revision": "771074121f3fee98f20f6d08412e8146e6f75bac",
   "apk_mode": "engine-free UI and real local-playback verification; not native Spotify validation",
   "rendered_palette_rgb": {
-    "home-anime-dark": [
+    "home-green-dark": [
+      0,
       8,
-      5,
-      16
-    ],
-    "home-green-light": [
-      255,
-      255,
-      255
+      4
     ],
     "home-anime-light": [
-      250,
-      247,
+      252,
+      248,
       255
     ],
-    "home-anime-dark-restored": [
-      8,
+    "home-anime-dark": [
       5,
-      16
+      2,
+      12
     ]
   },
-  "first_launch_popup_and_skippable_setup": true,
-  "completed_onboarding_opens_home_without_repeated_intro": true,
-  "green_light_selection_and_restart_persistence": true,
-  "all_three_requested_appearances_are_selectable": true,
+  "fresh_install_defaults_green_without_dont_show_popup": true,
+  "all_three_themes_restore_after_force_stop": true,
+  "no_repeated_onboarding_or_dont_show_checkbox": true,
   "support_qr_and_copy_button_reachable": true,
   "waveform_visible_bounds": [
     [
@@ -48,7 +42,14 @@
       960
     ]
   ],
+  "artwork_frame_delta": {
+    "playing": 27.06439236111111,
+    "paused": 0.0,
+    "resumed": 11.089212962962963
+  },
+  "actual_artwork_rotation_freezes_and_resumes": true,
   "real_local_audio_play_pause_and_media_session": true,
+  "player_background_independent_of_song_artwork": true,
   "local_queue_changed_to_second_track": true,
   "playback_continues_across_navigation_and_all_three_player_appearances": true,
   "physical_device_playback_tested": false,
