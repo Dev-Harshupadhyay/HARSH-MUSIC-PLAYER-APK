@@ -3,7 +3,7 @@
     <string name="welcome_supporting" translatable="false">Your Music. Your World.</string>
     <string name="welcome_credit" translatable="false">MADE BY HARSH</string>
     <!-- Deliberate in-screen translation; the toggle does not change the app locale. -->
-    <string name="welcome_heading_hi" translatable="false">हार्श म्यूज़िक में आपका स्वागत है</string>
+    <string name="welcome_heading_hi" translatable="false">हर्ष म्यूज़िक में आपका स्वागत है</string>
     <string name="welcome_supporting_hi" translatable="false">आपका संगीत। आपकी दुनिया।</string>
     <string name="welcome_credit_hi" translatable="false">हर्ष द्वारा निर्मित</string>
     <string name="welcome_hindi_button" translatable="false">हिन्दी</string>

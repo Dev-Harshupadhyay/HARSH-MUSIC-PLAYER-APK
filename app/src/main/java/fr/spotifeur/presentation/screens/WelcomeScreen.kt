@@ -49,7 +49,10 @@ class WelcomeViewModel(private val saved: SavedStateHandle) : ViewModel() {
         saved["welcome_remaining"] = WelcomeTiming.remaining(remaining.value, elapsedMs)
     }
 
-    fun toggleLanguage() { saved["welcome_hindi"] = !hindi.value }
+    fun toggleLanguage() { selectLanguage(!hindi.value) }
+    fun selectLanguage(hindi: Boolean) { saved["welcome_hindi"] = hindi }
+    val popupDismissed = saved.getStateFlow("welcome_popup_dismissed", false)
+    fun dismissPopup() { saved["welcome_popup_dismissed"] = true }
 }
 
 internal object WelcomeTiming {
@@ -60,7 +63,7 @@ internal object WelcomeTiming {
 
 /** Keeps the existing NavHost intact. Only the launch gate owns the welcome UI. */
 @Composable
-fun WelcomeGate(model: WelcomeViewModel, content: @Composable () -> Unit) {
+fun WelcomeGate(model: WelcomeViewModel, onLanguage: (Boolean) -> Unit, content: @Composable () -> Unit) {
     val remaining by model.remaining.collectAsState()
     val hindi by model.hindi.collectAsState()
     val lifecycle = LocalLifecycleOwner.current.lifecycle
@@ -79,13 +82,13 @@ fun WelcomeGate(model: WelcomeViewModel, content: @Composable () -> Unit) {
     Crossfade(targetState = remaining == 0L, animationSpec = tween(350), label = "Welcome to music") { complete ->
         if (complete) content() else {
             BackHandler { /* Do not navigate the home stack during startup. */ }
-            WelcomeScreen(hindi, model::toggleLanguage)
+            WelcomeScreen(hindi) { selected -> model.selectLanguage(selected); onLanguage(selected) }
         }
     }
 }
 
 @Composable
-private fun WelcomeScreen(hindi: Boolean, onLanguage: () -> Unit) {
+private fun WelcomeScreen(hindi: Boolean, onLanguage: (Boolean) -> Unit) {
     val state by LocalLifecycleOwner.current.lifecycle.currentStateAsState()
     val active = state.isAtLeast(Lifecycle.State.RESUMED)
     val entrance = remember { Animatable(0f) }
@@ -102,13 +105,9 @@ private fun WelcomeScreen(hindi: Boolean, onLanguage: () -> Unit) {
             Modifier.fillMaxSize().safeDrawingPadding().padding(horizontal = 28.dp, vertical = 20.dp),
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
-            Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-                Text(stringResource(R.string.app_name), color = Color.White, fontWeight = FontWeight.Bold,
-                    fontSize = 14.sp, letterSpacing = 2.sp, modifier = Modifier.weight(1f))
-                TextButton(onClick = onLanguage) {
-                    Text(stringResource(if (hindi) R.string.welcome_english_button else R.string.welcome_hindi_button), color = violet)
-                }
-            }
+            Text(stringResource(R.string.app_name), color = Color.White, fontWeight = FontWeight.Bold,
+                fontSize = 14.sp, letterSpacing = 2.sp)
+            ExperienceLanguageSelector(hindi, onLanguage, dark = true)
             Box(Modifier.weight(1f).fillMaxWidth(), contentAlignment = Alignment.Center) {
             Column(
                 Modifier.widthIn(max = 440.dp).verticalScroll(rememberScrollState())

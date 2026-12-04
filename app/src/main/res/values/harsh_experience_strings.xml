@@ -1,0 +1,85 @@
+<resources>
+    <!-- Explicit English/Hindi selection for HARSH MUSIC features, independent of app locale. -->
+    <string name="hx_popup_title" translatable="false">Welcome to HARSH MUSIC</string>
+    <string name="hx_popup_title_hi" translatable="false">हर्ष म्यूज़िक में आपका स्वागत है</string>
+    <string name="hx_popup_body" translatable="false">Your music, your world. Discover songs, enjoy your favourite artists, and keep your playlists and local music together. Let us make your home feel personal.</string>
+    <string name="hx_popup_body_hi" translatable="false">आपका संगीत, आपकी दुनिया। नए गाने खोजें, पसंदीदा कलाकारों को सुनें और अपनी प्लेलिस्ट व फोन के गाने साथ रखें। आइए होम स्क्रीन को आपकी पसंद का बनाएं।</string>
+    <string name="hx_popup_credit" translatable="false">Made by Harsh · Based on the open-source Spotifeur project.</string>
+    <string name="hx_popup_credit_hi" translatable="false">हर्ष द्वारा कस्टमाइज़ किया गया · मूल ओपन-सोर्स Spotifeur प्रोजेक्ट पर आधारित।</string>
+    <string name="hx_dont_show" translatable="false">Don\'t show again</string>
+    <string name="hx_dont_show_hi" translatable="false">दोबारा न दिखाएं</string>
+    <string name="hx_get_started" translatable="false">Get started</string>
+    <string name="hx_get_started_hi" translatable="false">शुरू करें</string>
+    <string name="hx_setup_title" translatable="false">Make this home yours</string>
+    <string name="hx_setup_title_hi" translatable="false">आपकी पसंद, आपका होम</string>
+    <string name="hx_setup_body" translatable="false">What do you like to listen to? Choose music languages, favourite artists and moods. Everything is optional, and you can change it later in Settings → Music preferences.</string>
+    <string name="hx_setup_body_hi" translatable="false">आपको कैसा संगीत पसंद है? गानों की भाषाएं, पसंदीदा कलाकार और मूड चुनें। यह वैकल्पिक है और बाद में सेटिंग्स → संगीत की पसंद में बदल सकते हैं।</string>
+    <string name="hx_music_languages" translatable="false">Music languages</string>
+    <string name="hx_music_languages_hi" translatable="false">गानों की भाषाएं</string>
+    <string name="hx_artists" translatable="false">Favourite artists</string>
+    <string name="hx_artists_hi" translatable="false">पसंदीदा कलाकार</string>
+    <string name="hx_artists_hint" translatable="false">Optional: up to 5 names, separated by commas. For example: Arijit Singh, Shreya Ghoshal.</string>
+    <string name="hx_artists_hint_hi" translatable="false">वैकल्पिक: कॉमा से अलग करके अधिकतम 5 नाम लिखें। जैसे: Arijit Singh, Shreya Ghoshal।</string>
+    <string name="hx_moods" translatable="false">Your moods</string>
+    <string name="hx_moods_hi" translatable="false">आपका मूड</string>
+    <string name="hx_privacy" translatable="false">Saved on this phone. No name or email needed. Selected music preferences are used in YouTube Music and Apple iTunes catalogue queries. Skipping uses general discovery; no listening history is uploaded by this feature.</string>
+    <string name="hx_privacy_hi" translatable="false">पसंद इस फोन पर सेव होती है। नाम या ईमेल की जरूरत नहीं। चुनी गई पसंद से YouTube Music और Apple iTunes कैटलॉग में खोज होती है। छोड़ने पर सामान्य सुझाव मिलते हैं; यह सुविधा सुनने का इतिहास अपलोड नहीं करती।</string>
+    <string name="hx_save_taste" translatable="false">Save my taste</string>
+    <string name="hx_save_taste_hi" translatable="false">मेरी पसंद सेव करें</string>
+    <string name="hx_skip" translatable="false">Skip for now</string>
+    <string name="hx_skip_hi" translatable="false">अभी छोड़ें</string>
+    <string name="hx_preferences_title" translatable="false">Music preferences</string>
+    <string name="hx_preferences_title_hi" translatable="false">संगीत की पसंद</string>
+    <string name="hx_preferences_subtitle" translatable="false">Languages, artists and moods for home discovery</string>
+    <string name="hx_preferences_subtitle_hi" translatable="false">होम के सुझावों के लिए भाषा, कलाकार और मूड</string>
+    <string name="hx_home_title" translatable="false">Your next favourite starts here</string>
+    <string name="hx_home_title_hi" translatable="false">आपका अगला पसंदीदा गाना यहीं है</string>
+    <string name="hx_home_body" translatable="false">Discover music from your taste, plus dated recent releases when the catalogue has matches.</string>
+    <string name="hx_home_body_hi" translatable="false">अपनी पसंद के गाने खोजें। कैटलॉग में मिलने पर हाल में रिलीज़ हुए गानों के सुझाव भी देखें।</string>
+    <string name="hx_edit_taste" translatable="false">Edit music preferences</string>
+    <string name="hx_edit_taste_hi" translatable="false">संगीत की पसंद बदलें</string>
+    <string name="hx_refresh" translatable="false">Refresh suggestions</string>
+    <string name="hx_refresh_hi" translatable="false">नए सुझाव खोजें</string>
+    <string name="hx_offline" translatable="false">Discovery is paused offline. Your downloads, playlists and local music remain available below.</string>
+    <string name="hx_offline_hi" translatable="false">ऑफलाइन में नए सुझाव बंद हैं। आपके डाउनलोड, प्लेलिस्ट और फोन के गाने नीचे उपलब्ध हैं।</string>
+    <string name="hx_loading" translatable="false">Finding real catalogue matches…</string>
+    <string name="hx_loading_hi" translatable="false">कैटलॉग में गाने खोज रहे हैं…</string>
+    <string name="hx_for_you" translatable="false">Picked for your taste</string>
+    <string name="hx_for_you_hi" translatable="false">आपकी पसंद के लिए</string>
+    <string name="hx_for_you_source" translatable="false">Live YouTube Music search results, seeded by your artists, music languages and moods.</string>
+    <string name="hx_for_you_source_hi" translatable="false">आपके कलाकारों, भाषाओं और मूड के आधार पर YouTube Music के वास्तविक खोज परिणाम।</string>
+    <string name="hx_songs_failed" translatable="false">Music discovery could not connect. Try Refresh or use the existing Search tab.</string>
+    <string name="hx_songs_failed_hi" translatable="false">गाने खोजने की सेवा से कनेक्शन नहीं हुआ। फिर से खोजें या मौजूदा सर्च टैब इस्तेमाल करें।</string>
+    <string name="hx_songs_empty" translatable="false">No matching recordings found. Try different artists or music preferences.</string>
+    <string name="hx_songs_empty_hi" translatable="false">मेल खाते गाने नहीं मिले। दूसरे कलाकार या संगीत की पसंद चुनें।</string>
+    <string name="hx_recent_releases" translatable="false">Recent releases for you</string>
+    <string name="hx_recent_releases_hi" translatable="false">आपके लिए हाल की रिलीज़</string>
+    <string name="hx_releases_source" translatable="false">Release dates: Apple iTunes catalogue (India). Matches from the last 90 days, newest first; not an exhaustive global chart. Tap to find a recording on YouTube Music.</string>
+    <string name="hx_releases_source_hi" translatable="false">रिलीज़ की तारीखें: Apple iTunes कैटलॉग (भारत)। पिछले 90 दिनों के मिले परिणाम, नई तारीख पहले; यह सभी नए गानों की सूची नहीं है। YouTube Music पर रिकॉर्डिंग खोजने के लिए टैप करें।</string>
+    <string name="hx_releases_failed" translatable="false">Release-date metadata is temporarily unavailable. No invented new releases are shown.</string>
+    <string name="hx_releases_failed_hi" translatable="false">रिलीज़ की तारीखों का डेटा अभी उपलब्ध नहीं है। कोई काल्पनिक नई रिलीज़ नहीं दिखाई गई है।</string>
+    <string name="hx_releases_empty" translatable="false">No dated releases from the last 90 days matched these preferences. Add favourite artists or try again later.</string>
+    <string name="hx_releases_empty_hi" translatable="false">इन पसंद के लिए पिछले 90 दिनों की तारीख वाली रिलीज़ नहीं मिली। पसंदीदा कलाकार जोड़ें या बाद में फिर देखें।</string>
+    <string name="hx_find_recording" translatable="false">Find recording</string>
+    <string name="hx_find_recording_hi" translatable="false">रिकॉर्डिंग खोजें</string>
+    <string name="hx_choose_recording" translatable="false">Choose the recording you want. Search matches may include covers or alternate versions; playback uses the existing YouTube Music engine.</string>
+    <string name="hx_choose_recording_hi" translatable="false">मनचाही रिकॉर्डिंग चुनें। परिणामों में कवर या दूसरे संस्करण हो सकते हैं; गाना मौजूदा YouTube Music इंजन से चलेगा।</string>
+    <string name="hx_close" translatable="false">Close</string>
+    <string name="hx_close_hi" translatable="false">बंद करें</string>
+    <string name="hx_about_title" translatable="false">About HARSH MUSIC</string>
+    <string name="hx_about_title_hi" translatable="false">हर्ष म्यूज़िक के बारे में</string>
+    <string name="hx_about_subtitle" translatable="false">Meet Harsh and learn what this app does</string>
+    <string name="hx_about_subtitle_hi" translatable="false">हर्ष और इस ऐप के बारे में जानें</string>
+    <string name="hx_about_harsh" translatable="false">Meet Harsh Upadhyay</string>
+    <string name="hx_about_harsh_hi" translatable="false">हर्ष उपाध्याय से मिलिए</string>
+    <string name="hx_about_harsh_body" translatable="false">Harsh Upadhyay is a BCA student and a self-taught full-stack web developer who enjoys turning ideas into practical digital experiences. HARSH MUSIC is his branded customization of the open-source Spotifeur app, with a welcoming design and music-preference experience. The original application and playback engines remain credited to the upstream project and their respective owners.</string>
+    <string name="hx_about_harsh_body_hi" translatable="false">हर्ष उपाध्याय BCA के छात्र और स्व-अध्ययन से सीखने वाले फुल-स्टैक वेब डेवलपर हैं। उन्हें विचारों को उपयोगी डिजिटल अनुभवों में बदलना पसंद है। HARSH MUSIC मूल ओपन-सोर्स Spotifeur ऐप का उनका ब्रांडेड कस्टमाइज़ेशन है, जिसमें स्वागत स्क्रीन और संगीत की पसंद का अनुभव जोड़ा गया है। मूल ऐप व प्लेबैक इंजन का श्रेय मूल प्रोजेक्ट और उनके संबंधित स्वामियों को जाता है।</string>
+    <string name="hx_about_app" translatable="false">What does this app do?</string>
+    <string name="hx_about_app_hi" translatable="false">यह ऐप क्या करती है?</string>
+    <string name="hx_about_app_body" translatable="false">HARSH MUSIC brings Spotify, YouTube Music and music stored on your phone into one Android player. Search for songs, build playlists, read lyrics, use downloads and listen with background media controls. The new home uses optional music preferences for discovery and displays recent releases only when real release-date metadata is available. Account requirements and third-party service availability still apply; discovery is not a guarantee that every song or service is available.</string>
+    <string name="hx_about_app_body_hi" translatable="false">HARSH MUSIC में Spotify, YouTube Music और फोन में सेव संगीत को एक Android प्लेयर में इस्तेमाल कर सकते हैं। गाने खोजें, प्लेलिस्ट बनाएं, बोल पढ़ें, डाउनलोड इस्तेमाल करें और बैकग्राउंड मीडिया कंट्रोल से सुनें। नया होम आपकी वैकल्पिक पसंद से सुझाव देता है और वास्तविक तारीख वाला डेटा मिलने पर ही हाल की रिलीज़ दिखाता है। अकाउंट की जरूरतें और बाहरी सेवाओं की उपलब्धता लागू रहती हैं; हर गाने या सेवा की उपलब्धता की गारंटी नहीं है।</string>
+    <string name="hx_show_popup" translatable="false">Show welcome message on fresh launches</string>
+    <string name="hx_show_popup_hi" translatable="false">ऐप नए सिरे से खोलने पर स्वागत संदेश दिखाएं</string>
+    <string name="hx_show_popup_description" translatable="false">Controls the popup, not the short animated startup screen. Your choice applies on the next fresh launch.</string>
+    <string name="hx_show_popup_description_hi" translatable="false">यह विकल्प पॉपअप के लिए है, छोटी एनिमेटेड शुरुआत के लिए नहीं। बदलाव अगली नई शुरुआत पर लागू होगा।</string>
+</resources>

@@ -1,14 +1,14 @@
 name: Capture real Android screenshots
 
 on:
-  push:
+  workflow_run:
+    workflows: [Build]
+    types: [completed]
     branches: [main]
-    paths: [".github/workflows/screenshots.yml", "scripts/capture_screenshots.py"]
   workflow_dispatch:
     inputs:
       build_run_id:
-        description: Successful engine-free Build run ID whose APK should be captured
-        default: "47280774391"
+        description: Successful engine-free Build run ID for this source revision
         required: true
 
 permissions:
@@ -17,23 +17,26 @@ permissions:
 
 jobs:
   capture:
+    if: github.event_name == 'workflow_dispatch' || (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'push' && github.event.workflow_run.head_repository.full_name == github.repository)
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
-      - name: Download the already-built, tested engine-free UI APK
+        with:
+          ref: ${{ github.event.workflow_run.head_sha || github.sha }}
+      - name: Download the already-tested engine-free UI APK
         uses: actions/download-artifact@v4
         with:
           name: harsh-music-debug-no-engine
           path: screenshot-apk
-          run-id: ${{ inputs.build_run_id || '47280774391' }}
+          run-id: ${{ github.event.workflow_run.id || inputs.build_run_id }}
           github-token: ${{ github.token }}
-      - name: Enable hardware virtualization for Android
+      - name: Enable hardware virtualization
         run: |
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
           sudo udevadm control --reload-rules
           sudo udevadm trigger --name-match=kvm
-      - name: Capture the actual application framebuffer
+      - name: Capture and smoke-test the actual application
         uses: reactivecircus/android-emulator-runner@v2
         with:
           api-level: 30
@@ -44,19 +47,20 @@ jobs:
           disable-animations: false
           emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none -camera-front none -no-metrics
           script: python3 scripts/capture_screenshots.py
-      - name: Upload real UI captures
+      - name: Upload real captures and smoke results
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: harsh-music-real-screenshots
           path: docs/harsh/screenshots/
-      - name: Store the captured PNGs in the repository
+      - name: Store the real PNGs and smoke results
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git add docs/harsh/screenshots
           if ! git diff --cached --quiet; then
-            git commit -m 'docs: capture real HARSH MUSIC emulator screenshots [skip ci]'
-            git pull --rebase origin main
+            git commit -m 'docs: capture actual welcome, preferences and About UI [skip ci]'
+            git fetch origin main
+            git rebase origin/main
             git push origin HEAD:main
           fi

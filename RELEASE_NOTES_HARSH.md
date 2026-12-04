@@ -1,27 +1,23 @@
-# HARSH MUSIC · Premium Welcome Edition
+# HARSH MUSIC · Personal Welcome & Discovery
 
-A customization of Spotifeur v1.7.1, not a separate demo app.
+## New in v1.7.2 / harsh.2
 
-- Black/deep-purple welcome with custom music emblem, soft particles, animated waves, fade/scale entrance and crossfade into the existing app.
-- English/Hindi welcome toggle and “Made by Harsh” credit.
-- 2.5-second foreground countdown with saved launch state across configuration changes; no welcome during internal navigation.
-- Settings → Developer with Harsh's portfolio and original project/service attribution.
-- HARSH MUSIC app label, matching launcher icon, and appropriate in-app branding.
+- A premium welcome popup after the animated launch screen, with **Don't show again** and **Get started**. The checkbox is stored on the phone; About can re-enable it for a future fresh launch.
+- Explicit **English | हिन्दी** chips: each button selects its own language and highlights the active choice. The selection is remembered for HARSH MUSIC's welcome, setup, discovery and About text.
+- Skippable first-run music-language, favourite-artist and mood setup; editable through **Settings → Music preferences**.
+- Home shows live preference-seeded YouTube Music results. Existing playlists, pins, downloads, local files, lyrics and playback code remain in place.
+- Recent-release metadata from the **Apple iTunes India catalogue**, filtered to real dated entries within the last 90 days and sorted newest first. This is a catalogue subset, not an exhaustive/global latest-song chart. Empty/offline/service-error states are honest.
+- Tapping release metadata finds existing YouTube Music recordings; the user chooses a result. Metadata is never passed to playback as a fabricated URI.
+- **Settings → About HARSH MUSIC** introduces Harsh Upadhyay, explains the app and retains upstream/service attribution.
 
-## APK
+## Build and installation
 
-Signed **debug-variant** APK for **ARM64 Android 8.0+**. The original native Spotify runtime is included unchanged, extracted from the checksum-verified Spotifeur v1.7.1 APK explicitly selected by the user. This is not a production-key-signed release.
+ARM64 Android 8.0+. This is a signed debug-variant APK, published only after assembly, unit tests, lint and signature verification succeed. The original native Spotify runtime remains included unchanged from the checksum-verified upstream v1.7.1 carrier.
 
-Publication is gated on successful APK assembly, JVM unit tests, Android lint and APK signature verification. These checks do not prove that streaming/account flows work on every device; physical-device playback validation is still required.
+**Important:** debug signing certificates from different GitHub runner builds may differ. If Android reports a signature conflict with your previous installation, export a backup before replacing it. Uninstalling deletes app-private data/downloads. This APK is not represented as a seamless, same-certificate production update.
 
-The original native-runtime compatibility setting makes this debug variant non-debuggable. YouTube Music, local music and existing navigation/playback source code remain in place.
+## Privacy and scope
 
-## Installation
+Optional music preferences are saved locally. Selected music-language/artist/mood terms are used in YouTube Music and Apple iTunes discovery queries. No name/email is required, and this feature does not upload listening history. Existing account/provider requirements still apply.
 
-Download the `.apk` asset, open it on your phone, and grant the installer “Install unknown apps” permission if Android asks. Verify the adjacent SHA-256 file if desired.
-
-An existing installation signed with a different certificate cannot be updated in place. Back up first; uninstalling removes app-private data/downloads. Package ID remains `fr.spotifeur`.
-
-## Attribution
-
-Based on [Spotifeur by jean-voila](https://github.com/jean-voila/Spotifeur), GPL-3.0. Original license/copyright and third-party service notices are retained. HARSH MUSIC branding and welcome customization are by Harsh. The updater still references upstream releases, which do not contain these customizations.
+Original app copyright, GPL-3.0 license and third-party service notices remain intact. This customization does not claim authorship of the original Spotifeur app or its engines. Physical-device streaming/account testing is not implied by a successful build.

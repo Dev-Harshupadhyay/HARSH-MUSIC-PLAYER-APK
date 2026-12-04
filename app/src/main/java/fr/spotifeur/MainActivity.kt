@@ -42,6 +42,10 @@ class MainActivity : ComponentActivity() {
             val welcomeRemaining by welcome.remaining.collectAsStateWithLifecycle()
             val welcomeComplete = welcomeRemaining == 0L
             val model: SpotifeurModel = viewModel()
+            val experience by model.experience.state.collectAsStateWithLifecycle()
+            val popupDismissed by welcome.popupDismissed.collectAsStateWithLifecycle()
+            val startupReady = welcomeComplete && (experience.hideWelcome || popupDismissed) && experience.setupComplete
+            LaunchedEffect(experience.language) { welcome.selectLanguage(experience.hindi) }
             val settings by model.ui.settings.collectAsStateWithLifecycle()
             val downloads by model.ui.downloadCollections.collectAsStateWithLifecycle()
             val notifications = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { }
@@ -49,8 +53,8 @@ class MainActivity : ComponentActivity() {
             val media = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
                 if (granted) model.refreshLocalTracks()
             }
-            LaunchedEffect(welcomeComplete) {
-                if (!welcomeComplete) return@LaunchedEffect
+            LaunchedEffect(startupReady) {
+                if (!startupReady) return@LaunchedEffect
                 val preferences = getSharedPreferences("first_launch", MODE_PRIVATE)
                 if (!preferences.getBoolean("media_requested", false)) {
                     preferences.edit().putBoolean("media_requested", true).apply()
@@ -60,8 +64,8 @@ class MainActivity : ComponentActivity() {
                 }
             }
             val downloading = downloads.values.any { it.isActive }
-            LaunchedEffect(downloading, welcomeComplete) {
-                if (welcomeComplete && downloading && Build.VERSION.SDK_INT >= 33 &&
+            LaunchedEffect(downloading, startupReady) {
+                if (startupReady && downloading && Build.VERSION.SDK_INT >= 33 &&
                     ContextCompat.checkSelfPermission(this@MainActivity, Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED) {
                     val preferences = getSharedPreferences("download_notifications", MODE_PRIVATE)
                     if (!preferences.getBoolean("requested", false)) {
@@ -99,9 +103,13 @@ class MainActivity : ComponentActivity() {
                     fr.spotifeur.presentation.components.LocalSourceBadges provides settings.showSourceBadges,
                     fr.spotifeur.presentation.components.LocalTrackSwipe provides swipe,
                 ) {
-                    fr.spotifeur.presentation.screens.WelcomeGate(welcome) {
-                        SpotifeurMain(model)
-                        fr.spotifeur.update.UpdatePrompt()
+                    fr.spotifeur.presentation.screens.WelcomeGate(welcome, onLanguage = { selected ->
+                        model.experience.update { it.copy(language = if (selected) "hi" else "en") }
+                    }) {
+                        fr.spotifeur.presentation.screens.StartupExperience(model, welcome) {
+                            SpotifeurMain(model)
+                            fr.spotifeur.update.UpdatePrompt()
+                        }
                     }
                 }
             }

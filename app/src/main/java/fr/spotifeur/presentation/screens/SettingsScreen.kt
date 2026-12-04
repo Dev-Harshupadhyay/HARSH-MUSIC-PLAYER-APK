@@ -160,12 +160,15 @@ private fun CategoryRow(title: String, subtitle: String, icon: ImageVector, onCl
 @Composable
 fun SettingsScreen(model: SpotifeurModel, navController: NavHostController) {
     val settings by model.ui.settings.collectAsStateWithLifecycle()
+    val experience by model.experience.state.collectAsStateWithLifecycle()
     SettingsScaffold(stringResource(R.string.common_settings), navController) {
         SwitchSettingItem(stringResource(R.string.offline_mode_title), stringResource(R.string.offline_mode_description), settings.offlineMode,
             { enabled -> model.ui.updateSettings { it.copy(offlineMode = enabled) } },
             leadingIcon = { Icon(Icons.Rounded.Download, null, tint = MaterialTheme.colorScheme.secondary) })
         fun open(id: String) = navController.navigateSafely(Screen.SettingsCategory.createRoute(id))
         CategoryRow(stringResource(R.string.settings_category_appearance_title), stringResource(R.string.settings_category_appearance_subtitle), Icons.Rounded.Palette) { open("appearance") }
+        CategoryRow(experienceString(R.string.hx_preferences_title, R.string.hx_preferences_title_hi, experience.hindi),
+            experienceString(R.string.hx_preferences_subtitle, R.string.hx_preferences_subtitle_hi, experience.hindi), Icons.Rounded.MusicNote) { open("music_preferences") }
         CategoryRow(stringResource(R.string.settings_home_title), stringResource(R.string.settings_home_subtitle), Icons.Rounded.Home) { open("home") }
         CategoryRow(stringResource(R.string.settings_pages_title), stringResource(R.string.settings_pages_subtitle), Icons.Rounded.Tune) { open("pages") }
         CategoryRow(stringResource(R.string.settings_category_playback_title), stringResource(R.string.settings_category_playback_subtitle), Icons.Rounded.MusicNote) { open("playback") }
@@ -184,6 +187,8 @@ fun SettingsScreen(model: SpotifeurModel, navController: NavHostController) {
         CategoryRow(stringResource(R.string.update_settings_title),
             stringResource(R.string.update_installed, fr.spotifeur.BuildConfig.VERSION_NAME),
             Icons.Rounded.Download) { fr.spotifeur.update.AppUpdater.get(context).check(manual = true) }
+        CategoryRow(experienceString(R.string.hx_about_title, R.string.hx_about_title_hi, experience.hindi),
+            experienceString(R.string.hx_about_subtitle, R.string.hx_about_subtitle_hi, experience.hindi), Icons.Rounded.BugReport) { open("about_harsh") }
         CategoryRow(stringResource(R.string.developer_title), stringResource(R.string.developer_subtitle),
             Icons.Rounded.BugReport) { open("developer") }
         CategoryRow(stringResource(R.string.diagnostics_title), stringResource(R.string.diagnostics_subtitle),
@@ -205,6 +210,8 @@ fun SettingsCategoryScreen(model: SpotifeurModel, navController: NavHostControll
         "pages" -> PageActionsSettings(model, navController)
         "diagnostics" -> DiagnosticsSettings(model, navController)
         "developer" -> DeveloperSettings(navController)
+        "music_preferences" -> MusicPreferencesSettings(model, navController)
+        "about_harsh" -> AboutHarshSettings(model, navController)
     }
 }
 
@@ -760,5 +767,40 @@ private fun DeveloperSettings(navController: NavHostController) {
         }
         Text(stringResource(R.string.developer_upstream_credit), Modifier.padding(16.dp),
             style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+    }
+}
+
+
+@Composable
+private fun MusicPreferencesSettings(model: SpotifeurModel, navController: NavHostController) {
+    val profile by model.experience.state.collectAsStateWithLifecycle()
+    SettingsScaffold(experienceString(R.string.hx_preferences_title, R.string.hx_preferences_title_hi, profile.hindi), navController) {
+        ExperienceLanguageSelector(profile.hindi, { hindi -> model.experience.update { it.copy(language = if (hindi) "hi" else "en") } })
+        ListeningProfileForm(profile, onSave = { saved ->
+            model.experience.update { saved.copy(setupComplete = true) }
+            navController.popBackStack()
+        })
+    }
+}
+
+@Composable
+private fun AboutHarshSettings(model: SpotifeurModel, navController: NavHostController) {
+    val profile by model.experience.state.collectAsStateWithLifecycle()
+    val hindi = profile.hindi
+    SettingsScaffold(experienceString(R.string.hx_about_title, R.string.hx_about_title_hi, hindi), navController) {
+        ExperienceLanguageSelector(hindi, { selected -> model.experience.update { it.copy(language = if (selected) "hi" else "en") } })
+        SettingsSection(title = experienceString(R.string.hx_about_harsh, R.string.hx_about_harsh_hi, hindi), icon = {}) {
+            Text(experienceString(R.string.hx_about_harsh_body, R.string.hx_about_harsh_body_hi, hindi), Modifier.padding(16.dp))
+        }
+        SettingsSection(title = experienceString(R.string.hx_about_app, R.string.hx_about_app_hi, hindi), icon = {}) {
+            Text(experienceString(R.string.hx_about_app_body, R.string.hx_about_app_body_hi, hindi), Modifier.padding(16.dp))
+        }
+        SwitchSettingItem(experienceString(R.string.hx_show_popup, R.string.hx_show_popup_hi, hindi),
+            experienceString(R.string.hx_show_popup_description, R.string.hx_show_popup_description_hi, hindi), !profile.hideWelcome,
+            { show -> model.experience.update { it.copy(hideWelcome = !show) } })
+        CategoryRow(stringResource(R.string.developer_portfolio), stringResource(R.string.developer_subtitle),
+            Icons.AutoMirrored.Rounded.ArrowForward) { navController.navigateSafely(Screen.SettingsCategory.createRoute("developer")) }
+        Text(stringResource(R.string.developer_upstream_credit), Modifier.padding(16.dp), style = MaterialTheme.typography.bodySmall,
+            color = MaterialTheme.colorScheme.onSurfaceVariant)
     }
 }

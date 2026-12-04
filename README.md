@@ -18,7 +18,15 @@
 
 **HARSH MUSIC is a customization of the existing [Spotifeur](https://github.com/jean-voila/Spotifeur) Android application.** It adds a premium launch experience and developer section without replacing the app's navigation or rewriting its playback engines. Original project attribution and third-party service notices are preserved.
 
-> **Verified release:** native-runtime debug APK built successfully on GitHub Actions. **150 JVM tests passed**; lint passed with **0 errors** (213 warnings, 16 hints). [View verification evidence](VERIFICATION.md) · [Download APK](https://github.com/Dev-Harshupadhyay/HARSH-MUSIC-PLAYER-APK/releases/download/harsh-v1.7.1.1/HARSH-MUSIC-v1.7.1-harsh.1-debug.apk). Physical-device streaming/account testing is not claimed.
+> **v1.7.2 update in verification:** persistent welcome popup, explicit English/Hindi chips, optional music-taste setup, Home discovery and About have been added. Build/test/lint and fresh UI results will be recorded in [VERIFICATION.md](VERIFICATION.md). The previous v1.7.1 release remains available until the new release passes its checks.
+
+## New: a more personal first run
+
+- A premium **Welcome to HARSH MUSIC** popup with **Don’t show again** and **Get started**.
+- Explicit **English | हिन्दी** chips: highlighted selection, remembered across launches. These control HARSH MUSIC's welcome, setup, discovery and About text; the existing app locale setting remains separate.
+- Optional music-language, favourite-artist and mood setup, editable in **Settings → Music preferences**.
+- Preference-seeded YouTube Music suggestions and real, dated recent-release metadata from the Apple iTunes India catalogue. Only matched entries from the past 90 days appear as recent releases, newest first; this is not a complete/global latest-song chart.
+- **Settings → About HARSH MUSIC** introduces Harsh and explains the app, with original project/service attribution retained.
 
 ## The welcome experience
 
@@ -46,7 +54,7 @@ The language button changes only the welcome text—not the rest of the app's la
 
 ## Screenshots
 
-**Actual Android emulator captures—not mockups or AI-generated screens.**
+**The images below currently document v1.7.1. Updated v1.7.2 captures are pending.** These are real emulator captures, not mockups or AI-generated screens.
 
 <table>
   <tr>

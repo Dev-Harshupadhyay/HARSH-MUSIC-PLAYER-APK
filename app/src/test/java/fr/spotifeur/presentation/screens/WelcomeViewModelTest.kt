@@ -34,4 +34,22 @@ class WelcomeViewModelTest {
         assertFalse(model.hindi.value)
         assertEquals(2_000L, model.remaining.value)
     }
+
+    @Test fun explicitLanguageSelectionIsNotAnOppositeToggle() {
+        val model = WelcomeViewModel(SavedStateHandle())
+        model.selectLanguage(true)
+        model.selectLanguage(true)
+        assertTrue(model.hindi.value)
+        model.selectLanguage(false)
+        model.selectLanguage(false)
+        assertFalse(model.hindi.value)
+    }
+
+    @Test fun popupDismissalSurvivesActivityRecreationButNotANewLaunch() {
+        val saved = SavedStateHandle()
+        WelcomeViewModel(saved).dismissPopup()
+        assertTrue(WelcomeViewModel(saved).popupDismissed.value)
+        assertFalse(WelcomeViewModel(SavedStateHandle()).popupDismissed.value)
+    }
+
 }

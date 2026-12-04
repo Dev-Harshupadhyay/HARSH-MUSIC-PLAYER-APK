@@ -100,6 +100,7 @@ data class LibraryUi(val content: HomeLibrary? = null, val loading: Boolean = fa
 data class DetailUi(val content: CatalogDetail? = null, val loading: Boolean = false, val error: String? = null)
 
 class SpotifeurModel(private val app: Application) : AndroidViewModel(app) {
+    val experience = fr.spotifeur.data.preferences.HarshExperienceStore.get(app)
     val player = SpotifyPlayer(app, viewModelScope)
     private val pinnedStore = PinnedStore(app)
     val pins = pinnedStore.pins
@@ -193,6 +194,40 @@ class SpotifeurModel(private val app: Application) : AndroidViewModel(app) {
     }
     private var offlineSyncJob: Job? = null
     val online = NetworkMonitor.online
+    private val homeDiscoveryRepository = fr.spotifeur.data.HomeDiscoveryRepository()
+    private val mutableHomeSuggestions = MutableStateFlow(fr.spotifeur.data.HomeSuggestions())
+    val homeSuggestions = mutableHomeSuggestions.asStateFlow()
+    private var homeSuggestionsJob: Job? = null
+    private var homeSuggestionsProfile: String? = null
+    private var homeSuggestionsFetchedAt = 0L
+
+    /** Only called by the visible home screen after optional preference setup. */
+    fun refreshHomeSuggestions(force: Boolean = false) {
+        if (!online.value || fr.spotifeur.data.preferences.SettingsStore.get(app).settings.value.offlineMode || BuildConfig.FORCE_OFFLINE) {
+            homeSuggestionsJob?.cancel()
+            homeSuggestionsFetchedAt = 0L
+            mutableHomeSuggestions.value = fr.spotifeur.data.HomeSuggestions(offline = true)
+            return
+        }
+        val profile = experience.state.value
+        val sameProfile = homeSuggestionsProfile == profile.profileKey
+        if (!fr.spotifeur.data.DiscoveryRules.needsRefresh(sameProfile, homeSuggestionsFetchedAt,
+                android.os.SystemClock.elapsedRealtime(), homeSuggestionsJob?.isActive == true, force)) return
+        homeSuggestionsJob?.cancel()
+        homeSuggestionsProfile = profile.profileKey
+        homeSuggestionsJob = viewModelScope.launch {
+            mutableHomeSuggestions.value = if (sameProfile) mutableHomeSuggestions.value.copy(loading = true, offline = false)
+                else fr.spotifeur.data.HomeSuggestions(loading = true)
+            try {
+                mutableHomeSuggestions.value = homeDiscoveryRepository.load(profile)
+                homeSuggestionsFetchedAt = android.os.SystemClock.elapsedRealtime()
+            } catch (cancelled: CancellationException) { throw cancelled }
+            catch (_: Exception) {
+                mutableHomeSuggestions.value = fr.spotifeur.data.HomeSuggestions(tracksFailed = true, releasesFailed = true)
+            }
+        }
+    }
+
     private val mutableLibrary = MutableStateFlow(LibraryUi())
     val library = mutableLibrary.asStateFlow()
     private val mutableDetails = MutableStateFlow<Map<String, DetailUi>>(emptyMap())

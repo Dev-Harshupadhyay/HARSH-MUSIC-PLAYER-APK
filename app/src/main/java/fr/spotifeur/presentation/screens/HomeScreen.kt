@@ -163,7 +163,7 @@ fun HomeScreen(model: SpotifeurModel, navController: NavHostController, paddingV
         ) { innerPadding ->
             PullToRefreshBox(
                 isRefreshing = library.loading && content != null,
-                onRefresh = model::refreshLibrary,
+                onRefresh = { model.refreshLibrary(); model.refreshHomeSuggestions(force = true) },
                 modifier = Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background),
             ) {
                 LazyColumn(
@@ -175,6 +175,9 @@ fun HomeScreen(model: SpotifeurModel, navController: NavHostController, paddingV
                     ),
                     verticalArrangement = Arrangement.spacedBy(24.dp)
                 ) {
+                    item(key = "harsh_discovery", contentType = "harsh_discovery") {
+                        HarshHomeDiscovery(model, navController, showOptions)
+                    }
                     if (content == null && library.loading) {
                         item(key = "library_loading") {
                             Box(Modifier.fillMaxWidth().padding(32.dp), contentAlignment = Alignment.Center) {
