@@ -29,7 +29,7 @@ def png_pixel(path, x, y):
         previous=row
     return list(previous[x*channels:x*channels+3])
 def shot(name):
-    p=(OUT/(name+'.png')).resolve(); adb('emu','screenrecord','screenshot',p); assert p.stat().st_size>1000; print('Captured',name,flush=True)
+    p=(OUT/(name+'.png')).resolve(); p.write_bytes(adb('exec-out','screencap','-p')); assert p.stat().st_size>1000; print('Captured',name,flush=True)
     expected={'home-anime-dark':[5,2,12],'home-green-dark':[0,8,4],'home-anime-light':[252,248,255]}.get(name)
     if expected:
         actual=png_pixel(p,2,480);results.setdefault('rendered_palette_rgb',{})[name]=actual
@@ -43,6 +43,21 @@ def artwork_pixels(path, second=None):
 def artwork_delta(a,b):
     assert len(a)==len(b) and len(a)>1000
     return sum(abs(x-y) for x,y in zip(a,b))/len(a)
+def startup_shot(appearance):
+    # am start -W may return while the OS starting window still covers Compose.
+    # Retain an unmodified actual framebuffer only after the central logo has drawn.
+    time.sleep(.60)
+    for attempt in range(3):
+        p=shot('startup-'+appearance.replace('_','-'))
+        data=artwork_pixels(p)
+        span=max(data)-min(data)
+        bright=sum(max(data[i:i+3])>100 for i in range(0,len(data),3))
+        dark=sum(min(data[i:i+3])<70 for i in range(0,len(data),3))
+        if span>100 and bright>800 and dark>800:
+            results.setdefault('startup_logo_frame_checks',{})[appearance]={'rgb_span':span,'bright_pixels':bright,'dark_pixels':dark}
+            return
+        time.sleep(.20)
+    raise AssertionError('Startup capture is a blank/system starting window, not the HARSH MUSIC logo')
 def actual_greeting():
     hour=int(adb('shell','date','+%H').decode().strip())
     return 'Good Morning' if 5<=hour<=11 else 'Good Afternoon' if 12<=hour<=16 else 'Good Evening' if 17<=hour<=20 else 'Good Night'
@@ -122,7 +137,7 @@ try:
         assert click(label,scroll=True,exact=False)
         assert profile()['appearance']==value
         shot('appearance-'+value.replace('_','-'));back();assert click('Home')
-        start();shot('startup-'+value.replace('_','-'));time.sleep(2)
+        start();startup_shot(value);time.sleep(2)
         assert profile()['appearance']==value
         labels=' '.join(n.get('text','') for n in nodes()).lower()
         assert "don't show" not in labels and 'get started' not in labels
