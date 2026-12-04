@@ -1,3 +1,71 @@
+HARSH MUSIC v1.9.1 — increment over published v1.9.0
+Android revision/tag: baf7fa4 / harsh-v1.9.1
+
+M	.github/workflows/finalize-release.yml
+M	.github/workflows/publish-harsh.yml
+M	HARSH_MUSIC.md
+M	MODIFIED_FILES.txt
+M	README.md
+M	RELEASE_NOTES_HARSH.md
+M	VERIFICATION.md
+M	app/build.gradle.kts
+M	app/src/main/java/fr/spotifeur/presentation/components/player/FullPlayerContent.kt
+M	app/src/main/java/fr/spotifeur/presentation/components/player/HarshPlayerMotion.kt
+M	app/src/main/java/fr/spotifeur/presentation/screens/HarshDesignScreens.kt
+M	app/src/main/java/fr/spotifeur/presentation/screens/HarshExperienceScreen.kt
+A	app/src/main/java/fr/spotifeur/presentation/screens/HomeGreeting.kt
+M	app/src/main/java/fr/spotifeur/presentation/screens/WelcomeScreen.kt
+A	app/src/main/res/drawable-nodpi/harsh_home_green_hd.png
+A	app/src/main/res/drawable-nodpi/harsh_home_purple_hd.png
+M	app/src/test/java/fr/spotifeur/data/preferences/HarshExperienceTest.kt
+M	app/src/test/java/fr/spotifeur/presentation/components/player/HarshMotionTest.kt
+A	app/src/test/java/fr/spotifeur/presentation/screens/HomeGreetingTest.kt
+M	app/src/test/java/fr/spotifeur/presentation/screens/WelcomeTimingTest.kt
+M	app/src/test/java/fr/spotifeur/presentation/screens/WelcomeViewModelTest.kt
+M	docs/harsh/CREDITS.md
+A	docs/harsh/VERIFICATION-v1.8.1.md
+A	docs/harsh/asset-provenance-v1.9.1.json
+M	docs/harsh/screenshots/appearance-anime-dark.png
+M	docs/harsh/screenshots/appearance-anime-light.png
+A	docs/harsh/screenshots/appearance-green-dark.png
+D	docs/harsh/screenshots/appearance-green-light.png
+M	docs/harsh/screenshots/device-log.txt
+A	docs/harsh/screenshots/first-use-green.png
+D	docs/harsh/screenshots/home-anime-dark-restored.png
+M	docs/harsh/screenshots/home-anime-dark.png
+M	docs/harsh/screenshots/home-anime-light.png
+A	docs/harsh/screenshots/home-green-dark.png
+D	docs/harsh/screenshots/home-green-light.png
+A	docs/harsh/screenshots/home-timezone-refreshed.png
+M	docs/harsh/screenshots/local-files.txt
+M	docs/harsh/screenshots/media-session-paused.txt
+M	docs/harsh/screenshots/media-session-playing.txt
+A	docs/harsh/screenshots/mini-player-motion.mp4
+A	docs/harsh/screenshots/mini-player-playing.png
+M	docs/harsh/screenshots/player-anime-dark-paused.png
+M	docs/harsh/screenshots/player-anime-dark-playing.png
+M	docs/harsh/screenshots/player-anime-light.png
+A	docs/harsh/screenshots/player-green-dark.png
+D	docs/harsh/screenshots/player-green-light.png
+M	docs/harsh/screenshots/player-motion.mp4
+M	docs/harsh/screenshots/player-next-local-artwork.png
+A	docs/harsh/screenshots/player-paused-still.png
+A	docs/harsh/screenshots/player-resumed-one.png
+A	docs/harsh/screenshots/player-resumed-two.png
+D	docs/harsh/screenshots/profile.png
+M	docs/harsh/screenshots/smoke-results.json
+A	docs/harsh/screenshots/startup-anime-dark.png
+A	docs/harsh/screenshots/startup-anime-light.png
+A	docs/harsh/screenshots/startup-green-dark.png
+M	docs/harsh/screenshots/support-qr.png
+M	docs/harsh/screenshots/support-top.png
+D	docs/harsh/screenshots/welcome-popup.png
+A	docs/harsh/verification-v1.9.0.json
+M	scripts/capture_screenshots.py
+
+Additional current verification/docs updates: README.md, HARSH_MUSIC.md, VERIFICATION.md, MODIFIED_FILES.txt, .github/workflows/finalize-release.yml, docs/harsh/IMPLEMENTATION-v1.9.1.md, docs/harsh/VERIFICATION-v1.9.0.md, docs/harsh/verification-v1.9.1.json, docs/harsh/asset-provenance-v1.9.1.json.
+
+--- Previous cumulative modification record retained ---
 HARSH MUSIC v1.9.0 — modified/added/deleted files
 Compared with original v1.7.1 source a03746699354e3d0a577ce36a085732f0d6ff537.
 

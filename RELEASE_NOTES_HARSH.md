@@ -10,3 +10,11 @@
 Verification reports and real captures will identify their source revision. Build/JVM tests/lint do not certify physical-device or live provider/native Spotify playback. Engine-free emulator playback uses clearly labelled generated LOCAL QA tones, never fake catalogue tracks in production.
 
 ARM64 Android 8+. Debug-variant distribution: CI debug signer may differ from an older APK. Back up/export first; uninstalling a signature-conflicting install removes private data. No app data reset or credential changes are part of this update. Music availability and permitted use remain subject to provider/rights-holder terms.
+
+## Observed final verification
+
+Native and engine-free builds each passed **213 tests**, zero failures/errors/skips; lint **0 errors, 259 warnings, 16 hints**. Real API 30 emulator verification passed startup-logo captures in all three themes, theme force-stop restore, actual timezone/resume greeting refresh, local playback/progress and real artwork rotation/freeze/resume/song change. Live/native provider and physical-device playback remain unverified.
+
+APK SHA-256: `c7c5024f3fe3da88b5292e451e379bd352a65358a4e6ed0215c7c3ee28f651fa`.
+
+[Exact results, screenshots and limitations](https://github.com/Dev-Harshupadhyay/HARSH-MUSIC-PLAYER-APK/blob/main/VERIFICATION.md).

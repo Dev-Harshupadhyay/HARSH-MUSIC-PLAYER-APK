@@ -1,6 +1,8 @@
-# HARSH MUSIC — v1.9.0 reference-theme implementation
+# HARSH MUSIC — v1.9.1 reference-theme implementation
 
 This is the existing Kotlin/Jetpack Compose Android application, not a separate demo. Original project and service credits are collected in [Credits](docs/harsh/CREDITS.md); source licences and copyright notices are retained.
+
+Current update details: [v1.9.1 startup, clock, HD-asset and progress implementation](docs/harsh/IMPLEMENTATION-v1.9.1.md).
 
 ## Architecture and responsibilities
 
@@ -11,7 +13,7 @@ This is the existing Kotlin/Jetpack Compose Android application, not a separate 
 - `HarshDesignScreens.kt`: appearance cards/subchoices, fixed anime Home banner, real-data Play Now, functional Profile routes, optional UPI QR/deep link/copy ID and Chrome/default-browser website fallback.
 - `HomeDiscoveryRepository` / `HomeExplore`: bounded cached preference searches, independent dated metadata, actual chart browse data and actual playlist cards when the provider returns them. A failure/empty response never invents tracks. Ordinary search results are not labelled trending or a verified popularity ranking.
 - `RecentLocalMusic.kt`: MediaStore DATE_ADDED ordering mapped to actual accessible device tracks, not an alphabetical list relabelled as recent.
-- `HarshPlayerMotion.kt`: actual current-song artwork in a circular presentation with a luminous rotating ring; mini/full saved rotation angles, playback-driven spin/deceleration and a luminous rotating full-art ring, lifecycle/visibility gating and reduced-animation handling. Waveform is a lightweight playback-state decoration, not measured audio frequencies. Frame state is consumed in graphics/draw phases rather than invalidating the whole application.
+- `HarshPlayerMotion.kt`: actual current-song artwork in a circular presentation with a luminous actual-position/duration progress ring; mini/full saved rotation angles and playback-driven spin/deceleration, lifecycle/visibility gating and reduced-animation handling. Waveform is a lightweight playback-state decoration, not measured audio frequencies. Frame state is consumed in graphics/draw phases rather than invalidating the whole application.
 - `FullPlayerContent` / `AnimatedPlaybackControls`: retain existing callbacks for position, duration, seek, queue, shuffle, repeat, favourites, lyrics and menu actions. Default transport uses a circular touch-spring play/pause control; the original carousel presentation remains selectable.
 - `Screen`, `AppNavigation`, `MainRootRoutes`, `SpotifeurMain`: add a real Profile destination to existing navigation; the persistent mini-player remains owned by the existing root scaffold.
 
@@ -19,7 +21,7 @@ This is the existing Kotlin/Jetpack Compose Android application, not a separate 
 
 Fresh profiles default to Green Dark. Exactly three entries are offered in the existing Appearance selector: Green, Anime Dark and Light. The last selected appearance persists on restart. Existing standalone whole-app locale preferences remain separate from the custom English/Hindi experience.
 
-The three Home banners are unchanged pixel crops from the user-supplied original reference images, independent of current song art. Source files, hashes and crop coordinates are retained in docs/harsh/references. It intentionally remains the same banner when another song plays. Track cards, mini-player and full player use actual source/local artwork.
+The Purple and Green Home banners use byte-exact original HD uploads; Light retains its unchanged original composite crop. Source hashes and native greeting-overlay details are retained in docs/harsh/asset-provenance-v1.9.1.json. Banner art is independent of current song art. It intentionally remains the same banner when another song plays. Track cards, mini-player and full player use actual source/local artwork.
 
 ## Onboarding behavior
 

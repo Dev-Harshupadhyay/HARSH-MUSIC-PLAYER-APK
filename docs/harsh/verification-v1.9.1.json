@@ -1,0 +1,137 @@
+{
+  "version": "1.9.1",
+  "version_code": 34,
+  "date": "2026-12-04",
+  "package": "fr.spotifeur",
+  "android_revision": "baf7fa48b97a6296d3f0acc012b752806ca4d7b2",
+  "tag": "harsh-v1.9.1",
+  "capture_revision": "821e4b5e970d9042016f7937c1a33f40300889b6",
+  "engine_free_run": 47330569924,
+  "native_run": 47330574284,
+  "ui_run": 47333129928,
+  "jvm_tests_per_variant": 213,
+  "jvm_suites_per_variant": 33,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "lint_per_variant": {
+    "errors": 0,
+    "warnings": 259,
+    "hints": 16
+  },
+  "apk": {
+    "file": "HARSH-MUSIC-v1.9.1-debug.apk",
+    "size": 85177746,
+    "sha256": "c7c5024f3fe3da88b5292e451e379bd352a65358a4e6ed0215c7c3ee28f651fa",
+    "signature_scheme": "v2",
+    "signer_sha256": "1865707625027b7464f93c20f00b0a2c60fa7d68faa0641d03ace9eb8181a1b4",
+    "debug_certificate": true,
+    "abi": "arm64-v8a",
+    "min_sdk": 26,
+    "target_sdk": 36
+  },
+  "observed_ui": {
+    "capture_revision": "821e4b5e970d9042016f7937c1a33f40300889b6",
+    "apk_mode": "engine-free UI and real local-playback verification; not native Spotify validation",
+    "rendered_palette_rgb": {
+      "home-green-dark": [
+        0,
+        8,
+        4
+      ],
+      "home-anime-light": [
+        252,
+        248,
+        255
+      ],
+      "home-anime-dark": [
+        5,
+        2,
+        12
+      ]
+    },
+    "fresh_install_defaults_green_without_dont_show_popup": true,
+    "startup_logo_frame_checks": {
+      "green_dark": {
+        "rgb_span": 255,
+        "bright_pixels": 13120,
+        "dark_pixels": 48256
+      },
+      "anime_light": {
+        "rgb_span": 255,
+        "bright_pixels": 19360,
+        "dark_pixels": 42048
+      },
+      "anime_dark": {
+        "rgb_span": 255,
+        "bright_pixels": 13120,
+        "dark_pixels": 48290
+      }
+    },
+    "local_time_greetings_observed": [
+      "Good Afternoon",
+      "Good Afternoon",
+      "Good Afternoon",
+      "Good Night",
+      "Good Afternoon",
+      "Good Afternoon"
+    ],
+    "all_three_themes_restore_after_force_stop": true,
+    "no_repeated_onboarding_or_dont_show_checkbox": true,
+    "foreground_timezone_broadcast_refreshed_greeting": true,
+    "foreground_resume_refreshed_greeting": true,
+    "support_qr_and_copy_button_reachable": true,
+    "waveform_visible_bounds": [
+      [
+        36,
+        927,
+        444,
+        960
+      ],
+      [
+        36,
+        927,
+        444,
+        960
+      ],
+      [
+        36,
+        927,
+        444,
+        960
+      ]
+    ],
+    "actual_playback_progress_advanced_ms": 1550.0,
+    "paused_playback_position_frozen": true,
+    "artwork_frame_delta": {
+      "playing": 24.54546875,
+      "paused": 0.0,
+      "resumed": 11.222424768518518
+    },
+    "actual_artwork_rotation_freezes_and_resumes": true,
+    "real_local_audio_play_pause_and_media_session": true,
+    "player_background_independent_of_song_artwork": true,
+    "actual_song_artwork_changed_delta": 63.19754050925926,
+    "local_queue_changed_to_second_track": true,
+    "playback_continues_across_navigation_and_all_three_player_appearances": true,
+    "physical_device_playback_tested": false,
+    "native_spotify_playback_tested": false,
+    "catalogue_data_fabricated": false,
+    "waveform_kind": "playback-state decorative animation, not audio frequency measurement"
+  },
+  "screenshots_format": "Unaltered adb exec-out screencap -p, 480x960 PNGs",
+  "local_attempt": "Stopped after producing no usable Gradle output. No local emulator/device attached; /dev/kvm absent. Successful build/test/lint and real emulator checks executed in CI.",
+  "unverified": [
+    "physical device playback",
+    "live YouTube audio streaming",
+    "native Spotify/account streaming",
+    "Bluetooth/headphones/audio focus/lockscreen device scenarios",
+    "exhaustive seek/download/lyrics/playlist/account flows",
+    "battery/GPU/accessibility/large-font/landscape profiling"
+  ],
+  "initial_failures_fixed": {
+    "37c7760": "Nested Compose scope maxWidth access failed compile; fixed in 3e6892d.",
+    "3e6892d": "Same-instant timezone test expected evening at 16:00 PST; expectation corrected to afternoon in baf7fa4.",
+    "47331841075": "General smoke passed but startup screenshots caught the system starting window; discarded as startup proof and superseded by capture 47333129928 with blank-frame rejection."
+  }
+}
