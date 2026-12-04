@@ -60,6 +60,13 @@ def click_text(part, scroll=False, exact=False):
     return False
 
 
+def click_visible_switch():
+    switches = [n for n in nodes() if n.get('checkable') == 'true' and center(n)]
+    assert len(switches) == 1, 'Expected the single About preference switch'
+    adb('shell', 'input', 'tap', *map(str, center(switches[0])))
+    time.sleep(.8)
+
+
 def profile():
     xml = adb('shell', 'run-as', PKG, 'cat', 'shared_prefs/harsh_experience.xml')
     root = ET.fromstring(xml)
@@ -133,9 +140,11 @@ try:
     assert profile()['language'] == 'en', 'English chip did not select English'
     shot('about-harsh')
     assert click_text('Show welcome message on fresh launches', scroll=True)
+    click_visible_switch()
     assert profile()['hideWelcome'] is False
     assert not any('Get started' == n.get('text', '') for n in nodes()), 'Popup interrupted internal navigation'
     assert click_text('Show welcome message on fresh launches')
+    click_visible_switch()
     assert profile()['hideWelcome'] is True
     results['re_enabling_popup_applies_only_on_next_fresh_launch'] = True
     for _ in range(3):
