@@ -82,6 +82,8 @@ try:
     shot('player-anime-dark-playing')
     sessions=adb('shell','dumpsys','media_session').decode(errors='replace');(OUT/'media-session-playing.txt').write_text(sessions)
     assert re.search(r'state=3\b',sessions), 'Android media session did not report actual playing state'
+    adb('shell','screenrecord','--time-limit','6','--bit-rate','1500000','/sdcard/harsh-player-motion.mp4')
+    adb('pull','/sdcard/harsh-player-motion.mp4',str(OUT/'player-motion.mp4'))
     assert click('Pause');time.sleep(1);shot('player-anime-dark-paused')
     sessions=adb('shell','dumpsys','media_session').decode(errors='replace');(OUT/'media-session-paused.txt').write_text(sessions)
     assert re.search(r'state=2\b',sessions),'Pause did not reach Android media session'

@@ -39,7 +39,9 @@ jobs:
       # The Spotify engine comes from a user-supplied APKM and is never available in CI.
       # This build compiles everything else, runs the JVM tests and lint.
       - name: Build, test and lint
-        run: ./gradlew --no-daemon -PnativeRuntime=false :app:assembleDebug :app:testDebugUnitTest :app:lintDebug
+        run: |
+          set -o pipefail
+          ./gradlew --no-daemon -PnativeRuntime=false :app:assembleDebug :app:testDebugUnitTest :app:lintDebug 2>&1 | tee verification.log
 
       - name: Upload test and lint reports
         if: always()
@@ -47,8 +49,10 @@ jobs:
         with:
           name: reports
           path: |
+            verification.log
+            app/build/test-results/
             app/build/reports/tests/
-            app/build/reports/lint-results-debug.html
+            app/build/reports/lint-results-debug.*
           if-no-files-found: ignore
 
       - name: Upload APK (without the native engine)
