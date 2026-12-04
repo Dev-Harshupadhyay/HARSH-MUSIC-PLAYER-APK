@@ -8,6 +8,8 @@ import android.net.Uri
 import android.widget.Toast
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.animateColorAsState
+import androidx.compose.animation.core.Animatable
+import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -32,6 +34,10 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.lifecycle.compose.LocalLifecycleOwner
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.repeatOnLifecycle
+import kotlinx.coroutines.delay
 import androidx.navigation.NavHostController
 import fr.spotifeur.BuildConfig
 import fr.spotifeur.R
@@ -89,14 +95,48 @@ import fr.spotifeur.ui.theme.LocalHarshAppearance
         val banner = when (LocalHarshAppearance.current.appearance) {
             "green_dark" -> R.drawable.harsh_reference_banner_green
             "anime_light" -> R.drawable.harsh_reference_banner_light
-            else -> R.drawable.harsh_reference_banner_dark
+            else -> R.drawable.harsh_reference_banner_dark_hd
         }
-        // Exact crop from the user's original reference, including its fixed banner copy.
-        // Only the CTA is interactive; this never becomes the current song's artwork.
+        // The repository artwork preserves the reference identity. Replace only its baked-in
+        // greeting with a live local-time greeting, and add a restrained animated CTA halo.
+        val lifecycle = LocalLifecycleOwner.current.lifecycle
+        var greeting by remember { mutableStateOf(currentHomeGreeting()) }
+        LaunchedEffect(lifecycle) {
+            lifecycle.repeatOnLifecycle(Lifecycle.State.RESUMED) {
+                while (true) {
+                    greeting = currentHomeGreeting()
+                    delay(60_000L)
+                }
+            }
+        }
+        val glow = remember { Animatable(0.28f) }
+        LaunchedEffect(lifecycle) {
+            lifecycle.repeatOnLifecycle(Lifecycle.State.RESUMED) {
+                while (true) {
+                    glow.animateTo(0.72f, tween(900))
+                    glow.animateTo(0.28f, tween(900))
+                }
+            }
+        }
+        val bannerAccent = MaterialTheme.colorScheme.primary
         Box(Modifier.fillMaxWidth().aspectRatio(1.94f).clip(RoundedCornerShape(22.dp))) {
-            Image(painterResource(banner), "Keep Listening. Music makes life better.", Modifier.fillMaxSize(), contentScale = ContentScale.FillBounds)
-            Box(Modifier.align(Alignment.BottomStart).padding(start = 18.dp, bottom = 16.dp)
-                .width(112.dp).height(40.dp).clip(RoundedCornerShape(24.dp))
+            Image(painterResource(banner), "Keep Listening. Music makes life better.", Modifier.fillMaxSize(), contentScale = ContentScale.Crop)
+            Row(
+                Modifier.align(Alignment.TopStart).padding(start = 18.dp, top = 23.dp)
+                    .width(144.dp).height(31.dp).clip(RoundedCornerShape(20.dp))
+                    .background(if (LocalHarshAppearance.current.green) Color(0xFF00140A) else Color(0xFF120424))
+                    .border(1.dp, bannerAccent.copy(alpha = .9f), RoundedCornerShape(20.dp))
+                    .padding(horizontal = 11.dp),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.Center,
+            ) {
+                Text(greeting.text, color = Color.White, style = MaterialTheme.typography.labelMedium,
+                    fontWeight = FontWeight.SemiBold, maxLines = 1, softWrap = false)
+                Text(" ${greeting.emoji}", style = MaterialTheme.typography.labelMedium, maxLines = 1, softWrap = false)
+            }
+            Box(Modifier.align(Alignment.BottomStart).padding(start = 18.dp, bottom = 27.dp)
+                .width(158.dp).height(40.dp)
+                .border(1.dp, bannerAccent.copy(alpha = glow.value), RoundedCornerShape(24.dp))
                 .clickable(enabled = canPlay, role = androidx.compose.ui.semantics.Role.Button,
                     onClickLabel = "Play Now") {
                     when {
@@ -106,7 +146,7 @@ import fr.spotifeur.ui.theme.LocalHarshAppearance
                             tracks.firstOrNull()?.let { model.ui.playSongs(tracks.map { it.toSong() }, it.toSong(), "Keep Listening") }
                         }
                     }
-                }.then(Modifier.semantics { contentDescription = "Play Now" }))
+                }.semantics { contentDescription = "Play Now" })
         }
     }
 }

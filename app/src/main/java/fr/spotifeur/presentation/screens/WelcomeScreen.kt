@@ -66,7 +66,7 @@ class WelcomeViewModel(private val saved: SavedStateHandle) : ViewModel() {
 }
 
 internal object WelcomeTiming {
-    const val DURATION_MS = 900L
+    const val DURATION_MS = 1_800L
     fun remaining(currentMs: Long, elapsedMs: Long): Long =
         (currentMs - elapsedMs.coerceAtLeast(0L)).coerceAtLeast(0L)
 }

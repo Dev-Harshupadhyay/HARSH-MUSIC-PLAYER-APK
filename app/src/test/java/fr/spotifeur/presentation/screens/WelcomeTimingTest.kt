@@ -5,7 +5,7 @@ import org.junit.Test
 
 class WelcomeTimingTest {
     @Test fun launchHasShortAutomaticThemeStartupBudget() {
-        assertEquals(900L, WelcomeTiming.DURATION_MS)
+        assertEquals(1_800L, WelcomeTiming.DURATION_MS)
     }
 
     @Test fun foregroundTimeConsumesOnlyRemainingBudget() {

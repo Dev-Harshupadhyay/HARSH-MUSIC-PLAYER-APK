@@ -2,6 +2,7 @@ package fr.spotifeur.presentation.components.player
 
 import androidx.compose.animation.Crossfade
 import androidx.compose.animation.core.Animatable
+import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.interaction.collectIsPressedAsState
 import androidx.compose.material.icons.rounded.SkipPrevious
@@ -44,6 +45,7 @@ import fr.spotifeur.data.model.Song
 import fr.spotifeur.presentation.components.OptimizedAlbumArt
 import fr.spotifeur.presentation.components.LocalMaterialTheme
 import kotlinx.coroutines.currentCoroutineContext
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.isActive
 import kotlin.math.sin
 
@@ -51,6 +53,10 @@ import kotlin.math.sin
 internal object HarshMotion {
     fun advance(angle: Float, elapsedMs: Long, velocity: Float): Float =
         (angle + elapsedMs.coerceIn(0L, 64L) * .018f * velocity.coerceIn(0f, 1f)) % 360f
+
+    fun progress(positionMs: Long, durationMs: Long): Float =
+        if (durationMs <= 0L) 0f else (positionMs.coerceAtLeast(0L).toDouble() / durationMs.toDouble()).toFloat().coerceIn(0f, 1f)
+
     fun bar(index: Int, phase: Float): Float = (.16f + .84f * kotlin.math.abs(sin(index * 1.81f + phase) * sin(index * .31f - phase * .67f))).coerceIn(.12f, 1f)
 }
 
@@ -92,9 +98,27 @@ private fun rememberPlaybackAngle(playing: Boolean, visible: Boolean): State<Flo
 
 /** Reference-style circular art and luminous moving ring, keeping original album/swipe actions. */
 @Composable internal fun VinylArtwork(song: Song, playing: Boolean, visible: Boolean,
+    positionProvider: () -> Long, durationProvider: () -> Long,
     onOpenAlbum: () -> Unit, onSwipe: (Boolean) -> Unit, modifier: Modifier = Modifier) {
     val angle = rememberPlaybackAngle(playing, visible)
     val accent = LocalMaterialTheme.current.primary
+    val lifecycle by LocalLifecycleOwner.current.lifecycle.currentStateAsState()
+    val active = visible && lifecycle.isAtLeast(Lifecycle.State.RESUMED)
+    var progressTarget by remember(song.id) {
+        mutableFloatStateOf(HarshMotion.progress(positionProvider(), durationProvider().takeIf { it > 0L } ?: song.duration))
+    }
+    LaunchedEffect(song.id, playing, active) {
+        fun sampleProgress() {
+            val duration = durationProvider().takeIf { it > 0L } ?: song.duration
+            progressTarget = HarshMotion.progress(positionProvider(), duration)
+        }
+        sampleProgress()
+        if (active) while (isActive) {
+            delay(if (playing) 300L else 800L)
+            sampleProgress()
+        }
+    }
+    val progress by animateFloatAsState(progressTarget, animationSpec = tween(240), label = "Vinyl playback progress")
     var drag by remember { mutableFloatStateOf(0f) }
     Box(modifier.fillMaxWidth().aspectRatio(1f).padding(12.dp), contentAlignment = Alignment.Center) {
         Box(Modifier.fillMaxSize().shadow(if (playing) 18.dp else 5.dp, CircleShape, ambientColor = accent, spotColor = accent)
@@ -111,9 +135,13 @@ private fun rememberPlaybackAngle(playing: Boolean, visible: Boolean): State<Flo
         }
         Canvas(Modifier.fillMaxSize()) {
             val stroke=4.dp.toPx(); val inset=stroke*1.2f
-            drawArc(accent.copy(alpha=.16f),0f,360f,false,topLeft=Offset(inset,inset),size=Size(size.width-inset*2,size.height-inset*2),style=Stroke(1.dp.toPx()))
-            drawArc(Brush.sweepGradient(listOf(accent.copy(alpha=.04f),accent,Color.White,accent)),angle.value-90f,258f,false,
-                topLeft=Offset(inset,inset),size=Size(size.width-inset*2,size.height-inset*2),style=Stroke(stroke,cap=StrokeCap.Round))
+            drawArc(accent.copy(alpha=.18f),-90f,360f,false,topLeft=Offset(inset,inset),size=Size(size.width-inset*2,size.height-inset*2),style=Stroke(1.dp.toPx()))
+            if (progress > 0f) {
+                drawArc(accent.copy(alpha=.28f),-90f,360f*progress,false,
+                    topLeft=Offset(inset,inset),size=Size(size.width-inset*2,size.height-inset*2),style=Stroke(stroke*2,cap=StrokeCap.Round))
+                drawArc(Brush.sweepGradient(listOf(accent.copy(alpha=.18f),accent,Color.White,accent)), -90f,360f*progress,false,
+                    topLeft=Offset(inset,inset),size=Size(size.width-inset*2,size.height-inset*2),style=Stroke(stroke,cap=StrokeCap.Round))
+            }
         }
     }
 }
