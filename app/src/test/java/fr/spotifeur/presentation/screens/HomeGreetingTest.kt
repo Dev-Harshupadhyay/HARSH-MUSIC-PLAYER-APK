@@ -22,7 +22,8 @@ class HomeGreetingTest {
         val instant = Instant.parse("2026-12-04T00:00:00Z")
         assertEquals(HomeGreeting.NIGHT, HomeGreeting.now(Clock.fixed(instant, ZoneId.of("UTC"))))
         assertEquals(HomeGreeting.MORNING, HomeGreeting.now(Clock.fixed(instant, ZoneId.of("Asia/Kolkata"))))
-        assertEquals(HomeGreeting.EVENING, HomeGreeting.now(Clock.fixed(instant, ZoneId.of("America/Los_Angeles"))))
+        // Midnight UTC is 16:00 on the previous day in Los Angeles (PST).
+        assertEquals(HomeGreeting.AFTERNOON, HomeGreeting.now(Clock.fixed(instant, ZoneId.of("America/Los_Angeles"))))
     }
     @Test fun refreshAtBoundaryChangesGreeting() {
         val zone = ZoneId.of("Asia/Kolkata")
