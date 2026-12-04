@@ -1,5 +1,5 @@
 {
-  "capture_revision": "5a1895e821a4119ba5d193d9b85e5fcdc00a80f0",
+  "capture_revision": "7b48d7329915bc995a92e979f9756a32ab04a865",
   "apk_mode": "engine-free UI and real local-playback verification; not native Spotify validation",
   "rendered_palette_rgb": {
     "home-anime-dark": [
@@ -28,6 +28,26 @@
   "green_light_selection_and_restart_persistence": true,
   "all_three_requested_appearances_are_selectable": true,
   "support_qr_and_copy_button_reachable": true,
+  "waveform_visible_bounds": [
+    [
+      36,
+      927,
+      444,
+      960
+    ],
+    [
+      36,
+      927,
+      444,
+      960
+    ],
+    [
+      36,
+      927,
+      444,
+      960
+    ]
+  ],
   "real_local_audio_play_pause_and_media_session": true,
   "local_queue_changed_to_second_track": true,
   "playback_continues_across_navigation_and_all_three_player_appearances": true,
