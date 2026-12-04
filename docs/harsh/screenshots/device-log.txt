@@ -1,253 +1,253 @@
 --------- beginning of kernel
-12-04 12:16:45.637     0     0 W x86/PAT : oid.mp3.decoder:4051 map pfn RAM range req write-combining for [mem 0x6fe65000-0x6fe65fff], got write-back
-12-04 12:16:45.641     0     0 W x86/PAT : MediaCodec_loop:4046 map pfn RAM range req write-combining for [mem 0x6fe65000-0x6fe65fff], got write-back
-12-04 12:16:45.645     0     0 W x86/PAT : oid.mp3.decoder:4051 map pfn RAM range req write-combining for [mem 0x6fde5000-0x6fde5fff], got write-back
-12-04 12:16:45.648     0     0 W x86/PAT : oid.mp3.decoder:4051 map pfn RAM range req write-combining for [mem 0x6fe65000-0x6fe65fff], got write-back
-12-04 12:16:45.653     0     0 W x86/PAT : oid.mp3.decoder:4051 map pfn RAM range req write-combining for [mem 0x6a55b000-0x6a55bfff], got write-back
-12-04 12:16:45.657     0     0 W x86/PAT : MediaCodec_loop:4046 map pfn RAM range req write-combining for [mem 0x6fe65000-0x6fe65fff], got write-back
-12-04 12:16:45.658     0     0 W x86/PAT : oid.mp3.decoder:4051 map pfn RAM range req write-combining for [mem 0x6fea5000-0x6fea5fff], got write-back
-12-04 12:16:45.665     0     0 W x86/PAT : oid.mp3.decoder:4051 map pfn RAM range req write-combining for [mem 0x73739000-0x73739fff], got write-back
-12-04 12:16:45.669     0     0 W x86/PAT : oid.mp3.decoder:4051 map pfn RAM range req write-combining for [mem 0x6fe65000-0x6fe65fff], got write-back
-12-04 12:16:45.674     0     0 W x86/PAT : oid.mp3.decoder:4051 map pfn RAM range req write-combining for [mem 0x6fde5000-0x6fde5fff], got write-back
-12-04 12:16:45.677     0     0 W x86/PAT : MediaCodec_loop:4046 map pfn RAM range req write-combining for [mem 0x6fea5000-0x6fea5fff], got write-back
-12-04 12:16:45.679     0     0 W x86/PAT : oid.mp3.decoder:4051 map pfn RAM range req write-combining for [mem 0x6fb27000-0x6fb27fff], got write-back
-12-04 12:16:45.682     0     0 W x86/PAT : MediaCodec_loop:4046 map pfn RAM range req write-combining for [mem 0x6fe65000-0x6fe65fff], got write-back
-12-04 12:16:45.685     0     0 W x86/PAT : oid.mp3.decoder:4051 map pfn RAM range req write-combining for [mem 0x72822000-0x72822fff], got write-back
-12-04 12:16:45.692     0     0 W x86/PAT : oid.mp3.decoder:4051 map pfn RAM range req write-combining for [mem 0x6fea5000-0x6fea5fff], got write-back
-12-04 12:16:45.697     0     0 W x86/PAT : MediaCodec_loop:4046 map pfn RAM range req write-combining for [mem 0x6fb27000-0x6fb27fff], got write-back
-12-04 12:16:45.702     0     0 W x86/PAT : MediaCodec_loop:4046 map pfn RAM range req write-combining for [mem 0x6fea5000-0x6fea5fff], got write-back
-12-04 12:16:45.707     0     0 W x86/PAT : oid.mp3.decoder:4051 map pfn RAM range req write-combining for [mem 0x6a55b000-0x6a55bfff], got write-back
-12-04 12:16:45.710     0     0 W x86/PAT : oid.mp3.decoder:4051 map pfn RAM range req write-combining for [mem 0x6fe65000-0x6fe65fff], got write-back
-12-04 12:16:45.722     0     0 W x86/PAT : oid.mp3.decoder:4051 map pfn RAM range req write-combining for [mem 0x73739000-0x73739fff], got write-back
-12-04 12:16:45.726     0     0 W x86/PAT : MediaCodec_loop:4046 map pfn RAM range req write-combining for [mem 0x6fe65000-0x6fe65fff], got write-back
-12-04 12:16:45.731     0     0 W x86/PAT : oid.mp3.decoder:4051 map pfn RAM range req write-combining for [mem 0x6fea5000-0x6fea5fff], got write-back
-12-04 12:16:45.738     0     0 W x86/PAT : oid.mp3.decoder:4051 map pfn RAM range req write-combining for [mem 0x6fde5000-0x6fde5fff], got write-back
-12-04 12:16:45.739     0     0 W x86/PAT : MediaCodec_loop:4046 map pfn RAM range req write-combining for [mem 0x6fea5000-0x6fea5fff], got write-back
-12-04 12:16:45.741     0     0 W x86/PAT : oid.mp3.decoder:4051 map pfn RAM range req write-combining for [mem 0x6fe65000-0x6fe65fff], got write-back
-12-04 12:16:45.750     0     0 W x86/PAT : oid.mp3.decoder:4051 map pfn RAM range req write-combining for [mem 0x72822000-0x72822fff], got write-back
-12-04 12:16:45.752     0     0 W x86/PAT : MediaCodec_loop:4046 map pfn RAM range req write-combining for [mem 0x6fe65000-0x6fe65fff], got write-back
-12-04 12:16:45.755     0     0 W x86/PAT : oid.mp3.decoder:4051 map pfn RAM range req write-combining for [mem 0x6fea5000-0x6fea5fff], got write-back
+12-04 12:24:54.513     0     0 W x86/PAT : MediaCodec_loop:4068 map pfn RAM range req write-combining for [mem 0x6b6de000-0x6b6defff], got write-back
+12-04 12:24:54.513     0     0 W x86/PAT : oid.mp3.decoder:4073 map pfn RAM range req write-combining for [mem 0x71f6d000-0x71f6dfff], got write-back
+12-04 12:24:54.521     0     0 W x86/PAT : oid.mp3.decoder:4073 map pfn RAM range req write-combining for [mem 0x6b6de000-0x6b6defff], got write-back
+12-04 12:24:54.525     0     0 W x86/PAT : oid.mp3.decoder:4073 map pfn RAM range req write-combining for [mem 0x611cd000-0x611cdfff], got write-back
+12-04 12:24:54.526     0     0 W x86/PAT : MediaCodec_loop:4068 map pfn RAM range req write-combining for [mem 0x6b6de000-0x6b6defff], got write-back
+12-04 12:24:54.530     0     0 W x86/PAT : oid.mp3.decoder:4073 map pfn RAM range req write-combining for [mem 0x6c9b7000-0x6c9b7fff], got write-back
+12-04 12:24:54.545     0     0 W x86/PAT : oid.mp3.decoder:4073 map pfn RAM range req write-combining for [mem 0x71fad000-0x71fadfff], got write-back
+12-04 12:24:54.545     0     0 W x86/PAT : MediaCodec_loop:4068 map pfn RAM range req write-combining for [mem 0x6c9b7000-0x6c9b7fff], got write-back
+12-04 12:24:54.549     0     0 W x86/PAT : oid.mp3.decoder:4073 map pfn RAM range req write-combining for [mem 0x6b6de000-0x6b6defff], got write-back
 --------- beginning of main
-12-04 12:16:45.587  5068  5068 D app_process: Time zone APEX ICU file found: /apex/com.android.tzdata/etc/icu/icu_tzdata.dat
-12-04 12:16:45.587  5068  5068 D app_process: I18n APEX ICU file found: /apex/com.android.i18n/etc/icu/icudt66l.dat
-12-04 12:16:45.769     0     0 W x86/PAT : MediaCodec_loop:4046 map pfn RAM range req write-combining for [mem 0x6fea5000-0x6fea5fff], got write-back
-12-04 12:16:45.769     0     0 W x86/PAT : oid.mp3.decoder:4051 map pfn RAM range req write-combining for [mem 0x6a55b000-0x6a55bfff], got write-back
-12-04 12:16:45.591  5068  5068 W app_process: Unexpected CPU variant for X86 using defaults: x86_64
-12-04 12:16:45.591  5068  5068 I app_process: The ClassLoaderContext is a special shared library.
-12-04 12:16:45.777     0     0 W x86/PAT : oid.mp3.decoder:4051 map pfn RAM range req write-combining for [mem 0x6fe65000-0x6fe65fff], got write-back
-12-04 12:16:45.782     0     0 W x86/PAT : oid.mp3.decoder:4051 map pfn RAM range req write-combining for [mem 0x73739000-0x73739fff], got write-back
-12-04 12:16:45.782     0     0 W x86/PAT : MediaCodec_loop:4046 map pfn RAM range req write-combining for [mem 0x6fe65000-0x6fe65fff], got write-back
-12-04 12:16:45.786     0     0 W x86/PAT : oid.mp3.decoder:4051 map pfn RAM range req write-combining for [mem 0x6fea5000-0x6fea5fff], got write-back
-12-04 12:16:45.803     0     0 W x86/PAT : oid.mp3.decoder:4051 map pfn RAM range req write-combining for [mem 0x6fde5000-0x6fde5fff], got write-back
-12-04 12:16:45.803     0     0 W x86/PAT : MediaCodec_loop:4046 map pfn RAM range req write-combining for [mem 0x6fea5000-0x6fea5fff], got write-back
-12-04 12:16:45.808     0     0 W x86/PAT : oid.mp3.decoder:4051 map pfn RAM range req write-combining for [mem 0x6fe65000-0x6fe65fff], got write-back
-12-04 12:16:45.592  5068  5068 I app_process: The ClassLoaderContext is a special shared library.
-12-04 12:16:45.630  5068  5068 W app_process: JNI RegisterNativeMethods: attempt to register 0 native methods for android.media.AudioAttributes
-12-04 12:16:45.633  5068  5068 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
-12-04 12:16:45.372  5068  5068 W app_process: type=1400 audit(0.0:505): avc: denied { read } for name="u:object_r:device_config_runtime_native_boot_prop:s0" dev="tmpfs" ino=1520 scontext=u:r:shell:s0 tcontext=u:object_r:device_config_runtime_native_boot_prop:s0 tclass=file permissive=0
-12-04 12:16:45.826     0     0 W x86/PAT : oid.mp3.decoder:4051 map pfn RAM range req write-combining for [mem 0x72822000-0x72822fff], got write-back
-12-04 12:16:45.646  5068  5081 V UiAutomation: Init UiAutomation@2966c8c[id=56, flags=0]
-12-04 12:16:45.384  5068  5068 W app_process: type=1400 audit(0.0:506): avc: denied { read } for name="u:object_r:device_config_runtime_native_boot_prop:s0" dev="tmpfs" ino=1520 scontext=u:r:shell:s0 tcontext=u:object_r:device_config_runtime_native_boot_prop:s0 tclass=file permissive=0
-12-04 12:16:45.842     0     0 W x86/PAT : MediaCodec_loop:4046 map pfn RAM range req write-combining for [mem 0x6fe65000-0x6fe65fff], got write-back
-12-04 12:16:45.855     0     0 W x86/PAT : oid.mp3.decoder:4051 map pfn RAM range req write-combining for [mem 0x6fe65000-0x6fe65fff], got write-back
-12-04 12:16:45.863     0     0 W x86/PAT : oid.mp3.decoder:4051 map pfn RAM range req write-combining for [mem 0x6a55b000-0x6a55bfff], got write-back
-12-04 12:16:45.863     0     0 W x86/PAT : MediaCodec_loop:4046 map pfn RAM range req write-combining for [mem 0x6fe65000-0x6fe65fff], got write-back
-12-04 12:16:45.867     0     0 W x86/PAT : oid.mp3.decoder:4051 map pfn RAM range req write-combining for [mem 0x6fea5000-0x6fea5fff], got write-back
-12-04 12:16:45.872     0     0 W x86/PAT : oid.mp3.decoder:4051 map pfn RAM range req write-combining for [mem 0x73739000-0x73739fff], got write-back
-12-04 12:16:45.872     0     0 W x86/PAT : MediaCodec_loop:4046 map pfn RAM range req write-combining for [mem 0x6fea5000-0x6fea5fff], got write-back
-12-04 12:16:45.875     0     0 W x86/PAT : oid.mp3.decoder:4051 map pfn RAM range req write-combining for [mem 0x6fe65000-0x6fe65fff], got write-back
-12-04 12:16:45.886     0     0 W x86/PAT : oid.mp3.decoder:4051 map pfn RAM range req write-combining for [mem 0x6fde5000-0x6fde5fff], got write-back
-12-04 12:16:45.887     0     0 W x86/PAT : MediaCodec_loop:4046 map pfn RAM range req write-combining for [mem 0x6fe65000-0x6fe65fff], got write-back
-12-04 12:16:45.384  5068  5068 I chatty  : uid=2000(shell) app_process identical 1 line
-12-04 12:16:45.384  5068  5068 W app_process: type=1400 audit(0.0:508): avc: denied { read } for name="u:object_r:device_config_runtime_native_boot_prop:s0" dev="tmpfs" ino=1520 scontext=u:r:shell:s0 tcontext=u:object_r:device_config_runtime_native_boot_prop:s0 tclass=file permissive=0
-12-04 12:16:45.704   691   691 E AvrcpMediaPlayerWrapper: Timeout while waiting for metadata to sync for fr.spotifeur
-12-04 12:16:45.704   691   691 E AvrcpMediaPlayerWrapper:   └ Current Metadata: { mediaId="currsong" title="UI test tone B" artist="HARSH MUSIC local QA" album="UI test album B" duration=239999 trackPosition=1/1 }
-12-04 12:16:45.705   691   691 E AvrcpMediaPlayerWrapper:   └ Current Playstate: PlaybackState {state=3, position=53359, buffered position=130768, speed=1.0, updated=268048, actions=7339995, custom actions=[], active item id=1, error=null}
-12-04 12:16:45.705   691   691 E AvrcpMediaPlayerWrapper:   └ QueueItem(0): { mediaId="NowPlayingId0" title="UI test tone A" artist="HARSH MUSIC local QA" album="" duration=0 trackPosition=1/2 }
-12-04 12:16:45.705   691   691 E AvrcpMediaPlayerWrapper:   └ QueueItem(1): { mediaId="NowPlayingId1" title="UI test tone B" artist="HARSH MUSIC local QA" album="" duration=0 trackPosition=2/2 }
-12-04 12:16:45.705   691   691 V AvrcpMediaPlayerWrapper: trySendMediaUpdate(): Metadata has been updated for fr.spotifeur
-12-04 12:16:45.705   691   691 D AvrcpMediaPlayerList: sendMediaUpdate
-12-04 12:16:45.705   691   691 D AvrcpMediaPlayerList: sendMediaUpdate state=PlaybackState {state=3, position=53360, buffered position=130768, speed=1.0, updated=268049, actions=7339995, custom actions=[], active item id=1, error=null}
-12-04 12:16:45.705   691   691 D AvrcpTargetService: onMediaUpdated: track_changed=false state=true queue=false
-12-04 12:16:45.705   691   691 D AvrcpNativeInterface: sendMediaUpdate: metadata=false playStatus=true queue=false
-12-04 12:16:45.705   691   691 D AvrcpTargetJni: sendMediaUpdateNative
-12-04 12:16:45.705   691   691 I bt_stack: [INFO:avrcp_service.cc(346)] virtual void bluetooth::avrcp::AvrcpService::SendMediaUpdate(bool, bool, bool) track_changed=0 :  play_state=1 :  queue=0
-12-04 12:16:45.889     0     0 W x86/PAT : oid.mp3.decoder:4051 map pfn RAM range req write-combining for [mem 0x6fea5000-0x6fea5fff], got write-back
-12-04 12:16:46.110     0     0 W x86/PAT : MediaCodec_loop:4046 map pfn RAM range req write-combining for [mem 0x6fea5000-0x6fea5fff], got write-back
-12-04 12:16:46.115     0     0 W x86/PAT : oid.mp3.decoder:4051 map pfn RAM range req write-combining for [mem 0x72822000-0x72822fff], got write-back
-12-04 12:16:46.123     0     0 W x86/PAT : oid.mp3.decoder:4051 map pfn RAM range req write-combining for [mem 0x6fe65000-0x6fe65fff], got write-back
-12-04 12:16:46.128     0     0 W x86/PAT : MediaCodec_loop:4046 map pfn RAM range req write-combining for [mem 0x6fe65000-0x6fe65fff], got write-back
-12-04 12:16:46.130     0     0 W x86/PAT : oid.mp3.decoder:4051 map pfn RAM range req write-combining for [mem 0x6a55b000-0x6a55bfff], got write-back
-12-04 12:16:46.139     0     0 W x86/PAT : oid.mp3.decoder:4051 map pfn RAM range req write-combining for [mem 0x6fe65000-0x6fe65fff], got write-back
-12-04 12:16:46.148     0     0 W x86/PAT : MediaCodec_loop:4046 map pfn RAM range req write-combining for [mem 0x6fe65000-0x6fe65fff], got write-back
-12-04 12:16:46.150     0     0 W x86/PAT : oid.mp3.decoder:4051 map pfn RAM range req write-combining for [mem 0x6fde5000-0x6fde5fff], got write-back
-12-04 12:16:46.156     0     0 W x86/PAT : oid.mp3.decoder:4051 map pfn RAM range req write-combining for [mem 0x6fe65000-0x6fe65fff], got write-back
-12-04 12:16:46.162     0     0 W x86/PAT : MediaCodec_loop:4046 map pfn RAM range req write-combining for [mem 0x6fe65000-0x6fe65fff], got write-back
-12-04 12:16:46.166     0     0 W x86/PAT : oid.mp3.decoder:4051 map pfn RAM range req write-combining for [mem 0x73739000-0x73739fff], got write-back
-12-04 12:16:46.170     0     0 W x86/PAT : oid.mp3.decoder:4051 map pfn RAM range req write-combining for [mem 0x6fe65000-0x6fe65fff], got write-back
-12-04 12:16:46.175     0     0 W x86/PAT : oid.mp3.decoder:4051 map pfn RAM range req write-combining for [mem 0x72822000-0x72822fff], got write-back
-12-04 12:16:46.175     0     0 W x86/PAT : MediaCodec_loop:4046 map pfn RAM range req write-combining for [mem 0x6fe65000-0x6fe65fff], got write-back
-12-04 12:16:46.179     0     0 W x86/PAT : oid.mp3.decoder:4051 map pfn RAM range req write-combining for [mem 0x6fea5000-0x6fea5fff], got write-back
-12-04 12:16:46.187     0     0 W x86/PAT : oid.mp3.decoder:4051 map pfn RAM range req write-combining for [mem 0x6a55b000-0x6a55bfff], got write-back
-12-04 12:16:46.189     0     0 W x86/PAT : MediaCodec_loop:4046 map pfn RAM range req write-combining for [mem 0x6fea5000-0x6fea5fff], got write-back
-12-04 12:16:46.191     0     0 W x86/PAT : oid.mp3.decoder:4051 map pfn RAM range req write-combining for [mem 0x6fe65000-0x6fe65fff], got write-back
-12-04 12:16:46.202     0     0 W x86/PAT : MediaCodec_loop:4046 map pfn RAM range req write-combining for [mem 0x6fe65000-0x6fe65fff], got write-back
-12-04 12:16:46.206     0     0 W x86/PAT : oid.mp3.decoder:4051 map pfn RAM range req write-combining for [mem 0x6fde5000-0x6fde5fff], got write-back
-12-04 12:16:46.212     0     0 W x86/PAT : oid.mp3.decoder:4051 map pfn RAM range req write-combining for [mem 0x6fe65000-0x6fe65fff], got write-back
-12-04 12:16:46.220     0     0 W x86/PAT : oid.mp3.decoder:4051 map pfn RAM range req write-combining for [mem 0x73739000-0x73739fff], got write-back
-12-04 12:16:46.220     0     0 W x86/PAT : MediaCodec_loop:4046 map pfn RAM range req write-combining for [mem 0x6fe65000-0x6fe65fff], got write-back
-12-04 12:16:46.224     0     0 W x86/PAT : oid.mp3.decoder:4051 map pfn RAM range req write-combining for [mem 0x6fea5000-0x6fea5fff], got write-back
-12-04 12:16:46.233     0     0 W x86/PAT : oid.mp3.decoder:4051 map pfn RAM range req write-combining for [mem 0x72822000-0x72822fff], got write-back
-12-04 12:16:46.238     0     0 W x86/PAT : oid.mp3.decoder:4051 map pfn RAM range req write-combining for [mem 0x6fe65000-0x6fe65fff], got write-back
-12-04 12:16:46.242     0     0 W x86/PAT : MediaCodec_loop:4046 map pfn RAM range req write-combining for [mem 0x6fea5000-0x6fea5fff], got write-back
-12-04 12:16:46.242     0     0 W x86/PAT : oid.mp3.decoder:4051 map pfn RAM range req write-combining for [mem 0x6a55b000-0x6a55bfff], got write-back
-12-04 12:16:46.246     0     0 W x86/PAT : MediaCodec_loop:4046 map pfn RAM range req write-combining for [mem 0x6fe65000-0x6fe65fff], got write-back
-12-04 12:16:46.250     0     0 W x86/PAT : oid.mp3.decoder:4051 map pfn RAM range req write-combining for [mem 0x6fea5000-0x6fea5fff], got write-back
-12-04 12:16:46.257     0     0 W x86/PAT : oid.mp3.decoder:4051 map pfn RAM range req write-combining for [mem 0x6fde5000-0x6fde5fff], got write-back
-12-04 12:16:46.258     0     0 W x86/PAT : MediaCodec_loop:4046 map pfn RAM range req write-combining for [mem 0x6fea5000-0x6fea5fff], got write-back
-12-04 12:16:46.261     0     0 W x86/PAT : oid.mp3.decoder:4051 map pfn RAM range req write-combining for [mem 0x6fe65000-0x6fe65fff], got write-back
-12-04 12:16:46.271     0     0 W x86/PAT : oid.mp3.decoder:4051 map pfn RAM range req write-combining for [mem 0x73739000-0x73739fff], got write-back
-12-04 12:16:46.272     0     0 W x86/PAT : MediaCodec_loop:4046 map pfn RAM range req write-combining for [mem 0x6fe65000-0x6fe65fff], got write-back
-12-04 12:16:46.274     0     0 W x86/PAT : oid.mp3.decoder:4051 map pfn RAM range req write-combining for [mem 0x6fea5000-0x6fea5fff], got write-back
-12-04 12:16:46.281     0     0 W x86/PAT : oid.mp3.decoder:4051 map pfn RAM range req write-combining for [mem 0x72822000-0x72822fff], got write-back
-12-04 12:16:46.282     0     0 W x86/PAT : MediaCodec_loop:4046 map pfn RAM range req write-combining for [mem 0x6fea5000-0x6fea5fff], got write-back
-12-04 12:16:46.285     0     0 W x86/PAT : oid.mp3.decoder:4051 map pfn RAM range req write-combining for [mem 0x6fe65000-0x6fe65fff], got write-back
-12-04 12:16:46.300     0     0 W x86/PAT : oid.mp3.decoder:4051 map pfn RAM range req write-combining for [mem 0x6a55b000-0x6a55bfff], got write-back
-12-04 12:16:46.300     0     0 W x86/PAT : MediaCodec_loop:4046 map pfn RAM range req write-combining for [mem 0x6fe65000-0x6fe65fff], got write-back
-12-04 12:16:46.303     0     0 W x86/PAT : oid.mp3.decoder:4051 map pfn RAM range req write-combining for [mem 0x6fea5000-0x6fea5fff], got write-back
-12-04 12:16:46.303     0     0 W x86/PAT : oid.mp3.decoder:4051 map pfn RAM range req write-combining for [mem 0x6fde5000-0x6fde5fff], got write-back
-12-04 12:16:46.306     0     0 W x86/PAT : MediaCodec_loop:4046 map pfn RAM range req write-combining for [mem 0x6fea5000-0x6fea5fff], got write-back
-12-04 12:16:46.309     0     0 W x86/PAT : oid.mp3.decoder:4051 map pfn RAM range req write-combining for [mem 0x6fe65000-0x6fe65fff], got write-back
-12-04 12:16:46.324     0     0 W x86/PAT : oid.mp3.decoder:4051 map pfn RAM range req write-combining for [mem 0x73739000-0x73739fff], got write-back
-12-04 12:16:46.325     0     0 W x86/PAT : MediaCodec_loop:4046 map pfn RAM range req write-combining for [mem 0x6fe65000-0x6fe65fff], got write-back
-12-04 12:16:46.333     0     0 W x86/PAT : oid.mp3.decoder:4051 map pfn RAM range req write-combining for [mem 0x6fe65000-0x6fe65fff], got write-back
-12-04 12:16:46.339     0     0 W x86/PAT : MediaCodec_loop:4046 map pfn RAM range req write-combining for [mem 0x6fe65000-0x6fe65fff], got write-back
-12-04 12:16:46.340     0     0 W x86/PAT : oid.mp3.decoder:4051 map pfn RAM range req write-combining for [mem 0x72822000-0x72822fff], got write-back
-12-04 12:16:46.346     0     0 W x86/PAT : oid.mp3.decoder:4051 map pfn RAM range req write-combining for [mem 0x6fe65000-0x6fe65fff], got write-back
-12-04 12:16:46.349     0     0 W x86/PAT : oid.mp3.decoder:4051 map pfn RAM range req write-combining for [mem 0x6a55b000-0x6a55bfff], got write-back
-12-04 12:16:46.351     0     0 W x86/PAT : MediaCodec_loop:4046 map pfn RAM range req write-combining for [mem 0x6fe65000-0x6fe65fff], got write-back
-12-04 12:16:46.353     0     0 W x86/PAT : oid.mp3.decoder:4051 map pfn RAM range req write-combining for [mem 0x6fea5000-0x6fea5fff], got write-back
-12-04 12:16:46.563     0     0 W x86/PAT : MediaCodec_loop:4046 map pfn RAM range req write-combining for [mem 0x6fea5000-0x6fea5fff], got write-back
-12-04 12:16:46.567     0     0 W x86/PAT : oid.mp3.decoder:4051 map pfn RAM range req write-combining for [mem 0x6fde5000-0x6fde5fff], got write-back
-12-04 12:16:46.575     0     0 W x86/PAT : oid.mp3.decoder:4051 map pfn RAM range req write-combining for [mem 0x6fe65000-0x6fe65fff], got write-back
-12-04 12:16:46.579     0     0 W x86/PAT : oid.mp3.decoder:4051 map pfn RAM range req write-combining for [mem 0x73739000-0x73739fff], got write-back
-12-04 12:16:46.579     0     0 W x86/PAT : MediaCodec_loop:4046 map pfn RAM range req write-combining for [mem 0x6fe65000-0x6fe65fff], got write-back
-12-04 12:16:46.582     0     0 W x86/PAT : oid.mp3.decoder:4051 map pfn RAM range req write-combining for [mem 0x6fea5000-0x6fea5fff], got write-back
-12-04 12:16:46.589     0     0 W x86/PAT : oid.mp3.decoder:4051 map pfn RAM range req write-combining for [mem 0x6a55b000-0x6a55bfff], got write-back
-12-04 12:16:46.589     0     0 W x86/PAT : MediaCodec_loop:4046 map pfn RAM range req write-combining for [mem 0x6fea5000-0x6fea5fff], got write-back
-12-04 12:16:46.593     0     0 W x86/PAT : oid.mp3.decoder:4051 map pfn RAM range req write-combining for [mem 0x6fe65000-0x6fe65fff], got write-back
-12-04 12:16:46.600     0     0 W x86/PAT : oid.mp3.decoder:4051 map pfn RAM range req write-combining for [mem 0x72822000-0x72822fff], got write-back
-12-04 12:16:46.602     0     0 W x86/PAT : MediaCodec_loop:4046 map pfn RAM range req write-combining for [mem 0x6fe65000-0x6fe65fff], got write-back
-12-04 12:16:46.605     0     0 W x86/PAT : oid.mp3.decoder:4051 map pfn RAM range req write-combining for [mem 0x6fea5000-0x6fea5fff], got write-back
-12-04 12:16:46.619     0     0 W x86/PAT : oid.mp3.decoder:4051 map pfn RAM range req write-combining for [mem 0x6fde5000-0x6fde5fff], got write-back
-12-04 12:16:46.620     0     0 W x86/PAT : MediaCodec_loop:4046 map pfn RAM range req write-combining for [mem 0x6fea5000-0x6fea5fff], got write-back
-12-04 12:16:46.623     0     0 W x86/PAT : oid.mp3.decoder:4051 map pfn RAM range req write-combining for [mem 0x6fe65000-0x6fe65fff], got write-back
-12-04 12:16:46.631     0     0 W x86/PAT : oid.mp3.decoder:4051 map pfn RAM range req write-combining for [mem 0x73739000-0x73739fff], got write-back
-12-04 12:16:46.636     0     0 W x86/PAT : oid.mp3.decoder:4051 map pfn RAM range req write-combining for [mem 0x6fea5000-0x6fea5fff], got write-back
-12-04 12:16:46.637     0     0 W x86/PAT : MediaCodec_loop:4046 map pfn RAM range req write-combining for [mem 0x6fe65000-0x6fe65fff], got write-back
-12-04 12:16:46.639     0     0 W x86/PAT : oid.mp3.decoder:4051 map pfn RAM range req write-combining for [mem 0x6a55b000-0x6a55bfff], got write-back
-12-04 12:16:46.643     0     0 W x86/PAT : MediaCodec_loop:4046 map pfn RAM range req write-combining for [mem 0x6fea5000-0x6fea5fff], got write-back
-12-04 12:16:46.646     0     0 W x86/PAT : oid.mp3.decoder:4051 map pfn RAM range req write-combining for [mem 0x6fe65000-0x6fe65fff], got write-back
-12-04 12:16:46.653     0     0 W x86/PAT : oid.mp3.decoder:4051 map pfn RAM range req write-combining for [mem 0x72822000-0x72822fff], got write-back
-12-04 12:16:46.653     0     0 W x86/PAT : MediaCodec_loop:4046 map pfn RAM range req write-combining for [mem 0x6fe65000-0x6fe65fff], got write-back
-12-04 12:16:46.656     0     0 W x86/PAT : oid.mp3.decoder:4051 map pfn RAM range req write-combining for [mem 0x6fea5000-0x6fea5fff], got write-back
-12-04 12:16:46.664     0     0 W x86/PAT : oid.mp3.decoder:4051 map pfn RAM range req write-combining for [mem 0x6fde5000-0x6fde5fff], got write-back
-12-04 12:16:46.668     0     0 W x86/PAT : MediaCodec_loop:4046 map pfn RAM range req write-combining for [mem 0x6fea5000-0x6fea5fff], got write-back
-12-04 12:16:46.669     0     0 W x86/PAT : oid.mp3.decoder:4051 map pfn RAM range req write-combining for [mem 0x6fe65000-0x6fe65fff], got write-back
-12-04 12:16:46.680     0     0 W x86/PAT : oid.mp3.decoder:4051 map pfn RAM range req write-combining for [mem 0x73739000-0x73739fff], got write-back
-12-04 12:16:46.680     0     0 W x86/PAT : MediaCodec_loop:4046 map pfn RAM range req write-combining for [mem 0x6fe65000-0x6fe65fff], got write-back
-12-04 12:16:46.683     0     0 W x86/PAT : oid.mp3.decoder:4051 map pfn RAM range req write-combining for [mem 0x6fea5000-0x6fea5fff], got write-back
-12-04 12:16:46.690     0     0 W x86/PAT : oid.mp3.decoder:4051 map pfn RAM range req write-combining for [mem 0x6a55b000-0x6a55bfff], got write-back
-12-04 12:16:46.690     0     0 W x86/PAT : MediaCodec_loop:4046 map pfn RAM range req write-combining for [mem 0x6fea5000-0x6fea5fff], got write-back
-12-04 12:16:46.694     0     0 W x86/PAT : oid.mp3.decoder:4051 map pfn RAM range req write-combining for [mem 0x6fe65000-0x6fe65fff], got write-back
-12-04 12:16:46.700     0     0 W x86/PAT : oid.mp3.decoder:4051 map pfn RAM range req write-combining for [mem 0x72822000-0x72822fff], got write-back
-12-04 12:16:46.702     0     0 W x86/PAT : MediaCodec_loop:4046 map pfn RAM range req write-combining for [mem 0x6fe65000-0x6fe65fff], got write-back
-12-04 12:16:46.704     0     0 W x86/PAT : oid.mp3.decoder:4051 map pfn RAM range req write-combining for [mem 0x6fea5000-0x6fea5fff], got write-back
-12-04 12:16:46.719     0     0 W x86/PAT : oid.mp3.decoder:4051 map pfn RAM range req write-combining for [mem 0x6fde5000-0x6fde5fff], got write-back
-12-04 12:16:46.719     0     0 W x86/PAT : MediaCodec_loop:4046 map pfn RAM range req write-combining for [mem 0x6fea5000-0x6fea5fff], got write-back
-12-04 12:16:46.722     0     0 W x86/PAT : oid.mp3.decoder:4051 map pfn RAM range req write-combining for [mem 0x6fe65000-0x6fe65fff], got write-back
-12-04 12:16:46.730     0     0 W x86/PAT : oid.mp3.decoder:4051 map pfn RAM range req write-combining for [mem 0x73739000-0x73739fff], got write-back
-12-04 12:16:46.733     0     0 W x86/PAT : MediaCodec_loop:4046 map pfn RAM range req write-combining for [mem 0x6fe65000-0x6fe65fff], got write-back
-12-04 12:16:46.736     0     0 W x86/PAT : oid.mp3.decoder:4051 map pfn RAM range req write-combining for [mem 0x6fea5000-0x6fea5fff], got write-back
-12-04 12:16:46.743     0     0 W x86/PAT : oid.mp3.decoder:4051 map pfn RAM range req write-combining for [mem 0x6a55b000-0x6a55bfff], got write-back
-12-04 12:16:46.748     0     0 W x86/PAT : oid.mp3.decoder:4051 map pfn RAM range req write-combining for [mem 0x6fe65000-0x6fe65fff], got write-back
-12-04 12:16:46.751     0     0 W x86/PAT : MediaCodec_loop:4046 map pfn RAM range req write-combining for [mem 0x6fea5000-0x6fea5fff], got write-back
-12-04 12:16:46.759     0     0 W x86/PAT : oid.mp3.decoder:4051 map pfn RAM range req write-combining for [mem 0x72822000-0x72822fff], got write-back
-12-04 12:16:46.766     0     0 W x86/PAT : oid.mp3.decoder:4051 map pfn RAM range req write-combining for [mem 0x6fb27000-0x6fb27fff], got write-back
-12-04 12:16:46.769     0     0 W x86/PAT : oid.mp3.decoder:4051 map pfn RAM range req write-combining for [mem 0x6fde5000-0x6fde5fff], got write-back
-12-04 12:16:46.770     0     0 W x86/PAT : MediaCodec_loop:4046 map pfn RAM range req write-combining for [mem 0x6fe65000-0x6fe65fff], got write-back
-12-04 12:16:46.774     0     0 W x86/PAT : oid.mp3.decoder:4051 map pfn RAM range req write-combining for [mem 0x6fea5000-0x6fea5fff], got write-back
-12-04 12:16:46.716   691   691 V AvrcpMediaPlayerWrapper: onPlaybackStateChanged(): fr.spotifeur : PlaybackState {state=3, position=54210, buffered position=130768, speed=1.0, updated=269058, actions=7339995, custom actions=[], active item id=1, error=null}
-12-04 12:16:46.716   712   712 V MediaTimeout: processState: PlaybackState {state=3, position=54210, buffered position=130768, speed=1.0, updated=269058, actions=7339995, custom actions=[], active item id=1, error=null}
-12-04 12:16:46.740  5068  5068 W AccessibilityNodeInfoDumper: Fetch time: 23ms
+12-04 12:24:54.351  3389  4072 D BufferPoolAccessor2.0: bufferpool2 0x761f2cd628f8 : 4(32768 size) total buffers - 4(32768 size) used buffers - 0/5 (recycle/alloc) - 9/6495 (fetch/transfer)
+12-04 12:24:54.557     0     0 W x86/PAT : oid.mp3.decoder:4073 map pfn RAM range req write-combining for [mem 0x6d628000-0x6d628fff], got write-back
+12-04 12:24:54.561     0     0 W x86/PAT : MediaCodec_loop:4068 map pfn RAM range req write-combining for [mem 0x6b6de000-0x6b6defff], got write-back
+12-04 12:24:54.566     0     0 W x86/PAT : oid.mp3.decoder:4073 map pfn RAM range req write-combining for [mem 0x6c9b7000-0x6c9b7fff], got write-back
+12-04 12:24:54.571     0     0 W x86/PAT : MediaCodec_loop:4068 map pfn RAM range req write-combining for [mem 0x6c9b7000-0x6c9b7fff], got write-back
+12-04 12:24:54.571     0     0 W x86/PAT : oid.mp3.decoder:4073 map pfn RAM range req write-combining for [mem 0x71f6d000-0x71f6dfff], got write-back
+12-04 12:24:54.581     0     0 W x86/PAT : oid.mp3.decoder:4073 map pfn RAM range req write-combining for [mem 0x6b6de000-0x6b6defff], got write-back
+12-04 12:24:54.585     0     0 W x86/PAT : MediaCodec_loop:4068 map pfn RAM range req write-combining for [mem 0x6b6de000-0x6b6defff], got write-back
+12-04 12:24:54.588     0     0 W x86/PAT : oid.mp3.decoder:4073 map pfn RAM range req write-combining for [mem 0x611cd000-0x611cdfff], got write-back
+12-04 12:24:54.593     0     0 W x86/PAT : oid.mp3.decoder:4073 map pfn RAM range req write-combining for [mem 0x6c9b7000-0x6c9b7fff], got write-back
+12-04 12:24:54.600     0     0 W x86/PAT : oid.mp3.decoder:4073 map pfn RAM range req write-combining for [mem 0x71fad000-0x71fadfff], got write-back
+12-04 12:24:54.600     0     0 W x86/PAT : MediaCodec_loop:4068 map pfn RAM range req write-combining for [mem 0x6c9b7000-0x6c9b7fff], got write-back
+12-04 12:24:54.606     0     0 W x86/PAT : oid.mp3.decoder:4073 map pfn RAM range req write-combining for [mem 0x6b6de000-0x6b6defff], got write-back
+12-04 12:24:54.420  5191  5191 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-04 12:24:54.421  5191  5191 E libc    : Access denied finding property "persist.device_config.runtime_native_boot.profilebootclasspath"
+12-04 12:24:54.421  5191  5191 E libc    : Access denied finding property "persist.device_config.runtime_native_boot.enable_apex_image"
+12-04 12:24:54.421  5191  5191 I AndroidRuntime: Using default boot image
+12-04 12:24:54.421  5191  5191 E libc    : Access denied finding property "persist.device_config.runtime_native_boot.disable_lock_profiling"
+12-04 12:24:54.421  5191  5191 I AndroidRuntime: Leaving lock profiling enabled
+12-04 12:24:54.421  5191  5191 E libc    : Access denied finding property "persist.device_config.runtime_native_boot.enable_generational_cc"
+12-04 12:24:54.423  5191  5191 I app_process: Core platform API reporting enabled, enforcing=false
+12-04 12:24:54.416  5191  5191 W app_process: type=1400 audit(0.0:505): avc: denied { read } for name="u:object_r:device_config_runtime_native_boot_prop:s0" dev="tmpfs" ino=590 scontext=u:r:shell:s0 tcontext=u:object_r:device_config_runtime_native_boot_prop:s0 tclass=file permissive=0
+12-04 12:24:54.472  5191  5191 D app_process: Time zone APEX ICU file found: /apex/com.android.tzdata/etc/icu/icu_tzdata.dat
+12-04 12:24:54.472  5191  5191 D app_process: I18n APEX ICU file found: /apex/com.android.i18n/etc/icu/icudt66l.dat
+12-04 12:24:54.474  5191  5191 W app_process: Unexpected CPU variant for X86 using defaults: x86_64
+12-04 12:24:54.475  5191  5191 I app_process: The ClassLoaderContext is a special shared library.
+12-04 12:24:54.475  5191  5191 I app_process: The ClassLoaderContext is a special shared library.
+12-04 12:24:54.416  5191  5191 W app_process: type=1400 audit(0.0:506): avc: denied { read } for name="u:object_r:device_config_runtime_native_boot_prop:s0" dev="tmpfs" ino=590 scontext=u:r:shell:s0 tcontext=u:object_r:device_config_runtime_native_boot_prop:s0 tclass=file permissive=0
+12-04 12:24:54.482  5191  5191 W app_process: JNI RegisterNativeMethods: attempt to register 0 native methods for android.media.AudioAttributes
+12-04 12:24:54.486  5191  5191 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-04 12:24:54.416  5191  5191 W app_process: type=1400 audit(0.0:507): avc: denied { read } for name="u:object_r:device_config_runtime_native_boot_prop:s0" dev="tmpfs" ino=590 scontext=u:r:shell:s0 tcontext=u:object_r:device_config_runtime_native_boot_prop:s0 tclass=file permissive=0
+12-04 12:24:54.492  5191  5204 V UiAutomation: Init UiAutomation@f948592[id=56, flags=0]
+12-04 12:24:54.416  5191  5191 W app_process: type=1400 audit(0.0:508): avc: denied { read } for name="u:object_r:device_config_runtime_native_boot_prop:s0" dev="tmpfs" ino=590 scontext=u:r:shell:s0 tcontext=u:object_r:device_config_runtime_native_boot_prop:s0 tclass=file permissive=0
+12-04 12:24:54.819     0     0 W x86/PAT : MediaCodec_loop:4068 map pfn RAM range req write-combining for [mem 0x6b6de000-0x6b6defff], got write-back
+12-04 12:24:54.827     0     0 W x86/PAT : oid.mp3.decoder:4073 map pfn RAM range req write-combining for [mem 0x6d628000-0x6d628fff], got write-back
+12-04 12:24:54.830     0     0 W x86/PAT : oid.mp3.decoder:4073 map pfn RAM range req write-combining for [mem 0x6b6de000-0x6b6defff], got write-back
+12-04 12:24:54.834     0     0 W x86/PAT : oid.mp3.decoder:4073 map pfn RAM range req write-combining for [mem 0x71f6d000-0x71f6dfff], got write-back
+12-04 12:24:54.835     0     0 W x86/PAT : MediaCodec_loop:4068 map pfn RAM range req write-combining for [mem 0x6b6de000-0x6b6defff], got write-back
+12-04 12:24:54.839     0     0 W x86/PAT : oid.mp3.decoder:4073 map pfn RAM range req write-combining for [mem 0x6c9b7000-0x6c9b7fff], got write-back
+12-04 12:24:54.847     0     0 W x86/PAT : oid.mp3.decoder:4073 map pfn RAM range req write-combining for [mem 0x71fad000-0x71fadfff], got write-back
+12-04 12:24:54.847     0     0 W x86/PAT : MediaCodec_loop:4068 map pfn RAM range req write-combining for [mem 0x6c9b7000-0x6c9b7fff], got write-back
+12-04 12:24:54.850     0     0 W x86/PAT : oid.mp3.decoder:4073 map pfn RAM range req write-combining for [mem 0x6b6de000-0x6b6defff], got write-back
+12-04 12:24:54.851     0     0 W x86/PAT : oid.mp3.decoder:4073 map pfn RAM range req write-combining for [mem 0x611cd000-0x611cdfff], got write-back
+12-04 12:24:54.855     0     0 W x86/PAT : MediaCodec_loop:4068 map pfn RAM range req write-combining for [mem 0x6b6de000-0x6b6defff], got write-back
+12-04 12:24:54.858     0     0 W x86/PAT : oid.mp3.decoder:4073 map pfn RAM range req write-combining for [mem 0x6c9b7000-0x6c9b7fff], got write-back
+12-04 12:24:54.872     0     0 W x86/PAT : oid.mp3.decoder:4073 map pfn RAM range req write-combining for [mem 0x6d628000-0x6d628fff], got write-back
+12-04 12:24:54.872     0     0 W x86/PAT : MediaCodec_loop:4068 map pfn RAM range req write-combining for [mem 0x6c9b7000-0x6c9b7fff], got write-back
+12-04 12:24:54.876     0     0 W x86/PAT : oid.mp3.decoder:4073 map pfn RAM range req write-combining for [mem 0x6b6de000-0x6b6defff], got write-back
+12-04 12:24:54.889     0     0 W x86/PAT : MediaCodec_loop:4068 map pfn RAM range req write-combining for [mem 0x6b6de000-0x6b6defff], got write-back
+12-04 12:24:54.898     0     0 W x86/PAT : oid.mp3.decoder:4073 map pfn RAM range req write-combining for [mem 0x71f6d000-0x71f6dfff], got write-back
+12-04 12:24:54.903     0     0 W x86/PAT : oid.mp3.decoder:4073 map pfn RAM range req write-combining for [mem 0x6b6de000-0x6b6defff], got write-back
+12-04 12:24:54.906     0     0 W x86/PAT : oid.mp3.decoder:4073 map pfn RAM range req write-combining for [mem 0x71fad000-0x71fadfff], got write-back
+12-04 12:24:54.906     0     0 W x86/PAT : MediaCodec_loop:4068 map pfn RAM range req write-combining for [mem 0x6b6de000-0x6b6defff], got write-back
+12-04 12:24:54.909     0     0 W x86/PAT : oid.mp3.decoder:4073 map pfn RAM range req write-combining for [mem 0x6c9b7000-0x6c9b7fff], got write-back
+12-04 12:24:54.909     0     0 W x86/PAT : oid.mp3.decoder:4073 map pfn RAM range req write-combining for [mem 0x611cd000-0x611cdfff], got write-back
+12-04 12:24:54.909     0     0 W x86/PAT : oid.mp3.decoder:4073 map pfn RAM range req write-combining for [mem 0x6ebb7000-0x6ebb7fff], got write-back
+12-04 12:24:54.909     0     0 W x86/PAT : oid.mp3.decoder:4073 map pfn RAM range req write-combining for [mem 0x6d628000-0x6d628fff], got write-back
+12-04 12:24:54.909     0     0 W x86/PAT : oid.mp3.decoder:4073 map pfn RAM range req write-combining for [mem 0x6eb56000-0x6eb56fff], got write-back
+12-04 12:24:54.912     0     0 W x86/PAT : MediaCodec_loop:4068 map pfn RAM range req write-combining for [mem 0x6c9b7000-0x6c9b7fff], got write-back
+12-04 12:24:54.932     0     0 W x86/PAT : MediaCodec_loop:4068 map pfn RAM range req write-combining for [mem 0x6ebb7000-0x6ebb7fff], got write-back
+12-04 12:24:54.939     0     0 W x86/PAT : MediaCodec_loop:4068 map pfn RAM range req write-combining for [mem 0x6eb56000-0x6eb56fff], got write-back
+12-04 12:24:54.946     0     0 W x86/PAT : oid.mp3.decoder:4073 map pfn RAM range req write-combining for [mem 0x71f6d000-0x71f6dfff], got write-back
+12-04 12:24:54.954     0     0 W x86/PAT : oid.mp3.decoder:4073 map pfn RAM range req write-combining for [mem 0x6b6de000-0x6b6defff], got write-back
+12-04 12:24:54.957     0     0 W x86/PAT : oid.mp3.decoder:4073 map pfn RAM range req write-combining for [mem 0x71fad000-0x71fadfff], got write-back
+12-04 12:24:54.958     0     0 W x86/PAT : MediaCodec_loop:4068 map pfn RAM range req write-combining for [mem 0x6b6de000-0x6b6defff], got write-back
+12-04 12:24:54.961     0     0 W x86/PAT : oid.mp3.decoder:4073 map pfn RAM range req write-combining for [mem 0x6c9b7000-0x6c9b7fff], got write-back
+12-04 12:24:54.974     0     0 W x86/PAT : oid.mp3.decoder:4073 map pfn RAM range req write-combining for [mem 0x611cd000-0x611cdfff], got write-back
+12-04 12:24:54.975     0     0 W x86/PAT : MediaCodec_loop:4068 map pfn RAM range req write-combining for [mem 0x6c9b7000-0x6c9b7fff], got write-back
+12-04 12:24:54.978     0     0 W x86/PAT : oid.mp3.decoder:4073 map pfn RAM range req write-combining for [mem 0x6b6de000-0x6b6defff], got write-back
+12-04 12:24:54.985     0     0 W x86/PAT : oid.mp3.decoder:4073 map pfn RAM range req write-combining for [mem 0x6d628000-0x6d628fff], got write-back
+12-04 12:24:54.987     0     0 W x86/PAT : MediaCodec_loop:4068 map pfn RAM range req write-combining for [mem 0x6b6de000-0x6b6defff], got write-back
+12-04 12:24:54.989     0     0 W x86/PAT : oid.mp3.decoder:4073 map pfn RAM range req write-combining for [mem 0x6c9b7000-0x6c9b7fff], got write-back
+12-04 12:24:54.998     0     0 W x86/PAT : oid.mp3.decoder:4073 map pfn RAM range req write-combining for [mem 0x71f6d000-0x71f6dfff], got write-back
+12-04 12:24:54.998     0     0 W x86/PAT : MediaCodec_loop:4068 map pfn RAM range req write-combining for [mem 0x6c9b7000-0x6c9b7fff], got write-back
+12-04 12:24:55.001     0     0 W x86/PAT : oid.mp3.decoder:4073 map pfn RAM range req write-combining for [mem 0x6b6de000-0x6b6defff], got write-back
+12-04 12:24:55.001     0     0 W x86/PAT : oid.mp3.decoder:4073 map pfn RAM range req write-combining for [mem 0x71fad000-0x71fadfff], got write-back
+12-04 12:24:55.004     0     0 W x86/PAT : MediaCodec_loop:4068 map pfn RAM range req write-combining for [mem 0x6b6de000-0x6b6defff], got write-back
+12-04 12:24:55.007     0     0 W x86/PAT : oid.mp3.decoder:4073 map pfn RAM range req write-combining for [mem 0x6c9b7000-0x6c9b7fff], got write-back
+12-04 12:24:55.018     0     0 W x86/PAT : oid.mp3.decoder:4073 map pfn RAM range req write-combining for [mem 0x611cd000-0x611cdfff], got write-back
+12-04 12:24:55.018     0     0 W x86/PAT : MediaCodec_loop:4068 map pfn RAM range req write-combining for [mem 0x6c9b7000-0x6c9b7fff], got write-back
+12-04 12:24:55.022     0     0 W x86/PAT : oid.mp3.decoder:4073 map pfn RAM range req write-combining for [mem 0x6b6de000-0x6b6defff], got write-back
+12-04 12:24:55.244     0     0 W x86/PAT : MediaCodec_loop:4068 map pfn RAM range req write-combining for [mem 0x6b6de000-0x6b6defff], got write-back
+12-04 12:24:55.248     0     0 W x86/PAT : oid.mp3.decoder:4073 map pfn RAM range req write-combining for [mem 0x6d628000-0x6d628fff], got write-back
+12-04 12:24:55.252     0     0 W x86/PAT : oid.mp3.decoder:4073 map pfn RAM range req write-combining for [mem 0x6b6de000-0x6b6defff], got write-back
+12-04 12:24:55.257     0     0 W x86/PAT : oid.mp3.decoder:4073 map pfn RAM range req write-combining for [mem 0x71f6d000-0x71f6dfff], got write-back
+12-04 12:24:55.260     0     0 W x86/PAT : MediaCodec_loop:4068 map pfn RAM range req write-combining for [mem 0x6b6de000-0x6b6defff], got write-back
+12-04 12:24:55.266     0     0 W x86/PAT : oid.mp3.decoder:4073 map pfn RAM range req write-combining for [mem 0x6b6de000-0x6b6defff], got write-back
+12-04 12:24:55.270     0     0 W x86/PAT : oid.mp3.decoder:4073 map pfn RAM range req write-combining for [mem 0x71fad000-0x71fadfff], got write-back
+12-04 12:24:55.277     0     0 W x86/PAT : MediaCodec_loop:4068 map pfn RAM range req write-combining for [mem 0x6b6de000-0x6b6defff], got write-back
+12-04 12:24:55.278     0     0 W x86/PAT : oid.mp3.decoder:4073 map pfn RAM range req write-combining for [mem 0x6c9b7000-0x6c9b7fff], got write-back
+12-04 12:24:55.286     0     0 W x86/PAT : oid.mp3.decoder:4073 map pfn RAM range req write-combining for [mem 0x611cd000-0x611cdfff], got write-back
+12-04 12:24:55.293     0     0 W x86/PAT : MediaCodec_loop:4068 map pfn RAM range req write-combining for [mem 0x6c9b7000-0x6c9b7fff], got write-back
+12-04 12:24:55.295     0     0 W x86/PAT : oid.mp3.decoder:4073 map pfn RAM range req write-combining for [mem 0x6b6de000-0x6b6defff], got write-back
+12-04 12:24:55.302     0     0 W x86/PAT : MediaCodec_loop:4068 map pfn RAM range req write-combining for [mem 0x6b6de000-0x6b6defff], got write-back
+12-04 12:24:55.303     0     0 W x86/PAT : oid.mp3.decoder:4073 map pfn RAM range req write-combining for [mem 0x6d628000-0x6d628fff], got write-back
+12-04 12:24:55.310     0     0 W x86/PAT : oid.mp3.decoder:4073 map pfn RAM range req write-combining for [mem 0x6b6de000-0x6b6defff], got write-back
+12-04 12:24:55.316     0     0 W x86/PAT : oid.mp3.decoder:4073 map pfn RAM range req write-combining for [mem 0x71f6d000-0x71f6dfff], got write-back
+12-04 12:24:55.320     0     0 W x86/PAT : MediaCodec_loop:4068 map pfn RAM range req write-combining for [mem 0x6b6de000-0x6b6defff], got write-back
+12-04 12:24:55.323     0     0 W x86/PAT : oid.mp3.decoder:4073 map pfn RAM range req write-combining for [mem 0x6b6de000-0x6b6defff], got write-back
+12-04 12:24:55.327     0     0 W x86/PAT : oid.mp3.decoder:4073 map pfn RAM range req write-combining for [mem 0x71fad000-0x71fadfff], got write-back
+12-04 12:24:55.327     0     0 W x86/PAT : MediaCodec_loop:4068 map pfn RAM range req write-combining for [mem 0x6b6de000-0x6b6defff], got write-back
+12-04 12:24:55.331     0     0 W x86/PAT : oid.mp3.decoder:4073 map pfn RAM range req write-combining for [mem 0x6c9b7000-0x6c9b7fff], got write-back
+12-04 12:24:55.338     0     0 W x86/PAT : oid.mp3.decoder:4073 map pfn RAM range req write-combining for [mem 0x611cd000-0x611cdfff], got write-back
+12-04 12:24:55.340     0     0 W x86/PAT : MediaCodec_loop:4068 map pfn RAM range req write-combining for [mem 0x6c9b7000-0x6c9b7fff], got write-back
+12-04 12:24:55.342     0     0 W x86/PAT : oid.mp3.decoder:4073 map pfn RAM range req write-combining for [mem 0x6b6de000-0x6b6defff], got write-back
+12-04 12:24:55.142   696   696 V AvrcpMediaPlayerWrapper: onPlaybackStateChanged(): fr.spotifeur : PlaybackState {state=3, position=51100, buffered position=130768, speed=1.0, updated=266423, actions=7339995, custom actions=[], active item id=1, error=null}
+12-04 12:24:55.150   705   705 V MediaTimeout: processState: PlaybackState {state=3, position=51100, buffered position=130768, speed=1.0, updated=266423, actions=7339995, custom actions=[], active item id=1, error=null}
+12-04 12:24:55.354     0     0 W x86/PAT : oid.mp3.decoder:4073 map pfn RAM range req write-combining for [mem 0x6d628000-0x6d628fff], got write-back
+12-04 12:24:55.357     0     0 W x86/PAT : MediaCodec_loop:4068 map pfn RAM range req write-combining for [mem 0x6b6de000-0x6b6defff], got write-back
+12-04 12:24:55.365     0     0 W x86/PAT : oid.mp3.decoder:4073 map pfn RAM range req write-combining for [mem 0x6c9b7000-0x6c9b7fff], got write-back
+12-04 12:24:55.370     0     0 W x86/PAT : oid.mp3.decoder:4073 map pfn RAM range req write-combining for [mem 0x71f6d000-0x71f6dfff], got write-back
+12-04 12:24:55.372     0     0 W x86/PAT : MediaCodec_loop:4068 map pfn RAM range req write-combining for [mem 0x6c9b7000-0x6c9b7fff], got write-back
+12-04 12:24:55.374     0     0 W x86/PAT : oid.mp3.decoder:4073 map pfn RAM range req write-combining for [mem 0x6b6de000-0x6b6defff], got write-back
+12-04 12:24:55.388     0     0 W x86/PAT : oid.mp3.decoder:4073 map pfn RAM range req write-combining for [mem 0x71fad000-0x71fadfff], got write-back
+12-04 12:24:55.390     0     0 W x86/PAT : MediaCodec_loop:4068 map pfn RAM range req write-combining for [mem 0x6b6de000-0x6b6defff], got write-back
+12-04 12:24:55.396     0     0 W x86/PAT : oid.mp3.decoder:4073 map pfn RAM range req write-combining for [mem 0x6b6de000-0x6b6defff], got write-back
+12-04 12:24:55.402     0     0 W x86/PAT : oid.mp3.decoder:4073 map pfn RAM range req write-combining for [mem 0x611cd000-0x611cdfff], got write-back
+12-04 12:24:55.404     0     0 W x86/PAT : MediaCodec_loop:4068 map pfn RAM range req write-combining for [mem 0x6b6de000-0x6b6defff], got write-back
+12-04 12:24:55.406     0     0 W x86/PAT : oid.mp3.decoder:4073 map pfn RAM range req write-combining for [mem 0x6c9b7000-0x6c9b7fff], got write-back
+12-04 12:24:55.413     0     0 W x86/PAT : oid.mp3.decoder:4073 map pfn RAM range req write-combining for [mem 0x6d628000-0x6d628fff], got write-back
+12-04 12:24:55.413     0     0 W x86/PAT : MediaCodec_loop:4068 map pfn RAM range req write-combining for [mem 0x6c9b7000-0x6c9b7fff], got write-back
+12-04 12:24:55.416     0     0 W x86/PAT : oid.mp3.decoder:4073 map pfn RAM range req write-combining for [mem 0x6b6de000-0x6b6defff], got write-back
+12-04 12:24:55.424     0     0 W x86/PAT : oid.mp3.decoder:4073 map pfn RAM range req write-combining for [mem 0x71f6d000-0x71f6dfff], got write-back
+12-04 12:24:55.424     0     0 W x86/PAT : MediaCodec_loop:4068 map pfn RAM range req write-combining for [mem 0x6b6de000-0x6b6defff], got write-back
+12-04 12:24:55.428     0     0 W x86/PAT : oid.mp3.decoder:4073 map pfn RAM range req write-combining for [mem 0x6c9b7000-0x6c9b7fff], got write-back
+12-04 12:24:55.428     0     0 W x86/PAT : oid.mp3.decoder:4073 map pfn RAM range req write-combining for [mem 0x71fad000-0x71fadfff], got write-back
+12-04 12:24:55.428     0     0 W x86/PAT : oid.mp3.decoder:4073 map pfn RAM range req write-combining for [mem 0x6ebb7000-0x6ebb7fff], got write-back
+12-04 12:24:55.428     0     0 W x86/PAT : oid.mp3.decoder:4073 map pfn RAM range req write-combining for [mem 0x611cd000-0x611cdfff], got write-back
+12-04 12:24:55.428     0     0 W x86/PAT : oid.mp3.decoder:4073 map pfn RAM range req write-combining for [mem 0x6eb56000-0x6eb56fff], got write-back
+12-04 12:24:55.453     0     0 W x86/PAT : MediaCodec_loop:4068 map pfn RAM range req write-combining for [mem 0x6c9b7000-0x6c9b7fff], got write-back
+12-04 12:24:55.457     0     0 W x86/PAT : MediaCodec_loop:4068 map pfn RAM range req write-combining for [mem 0x6ebb7000-0x6ebb7fff], got write-back
+12-04 12:24:55.671     0     0 W x86/PAT : MediaCodec_loop:4068 map pfn RAM range req write-combining for [mem 0x6eb56000-0x6eb56fff], got write-back
+12-04 12:24:55.676     0     0 W x86/PAT : oid.mp3.decoder:4073 map pfn RAM range req write-combining for [mem 0x6d628000-0x6d628fff], got write-back
+12-04 12:24:55.679     0     0 W x86/PAT : oid.mp3.decoder:4073 map pfn RAM range req write-combining for [mem 0x6b6de000-0x6b6defff], got write-back
+12-04 12:24:55.682     0     0 W x86/PAT : oid.mp3.decoder:4073 map pfn RAM range req write-combining for [mem 0x71f6d000-0x71f6dfff], got write-back
+12-04 12:24:55.685     0     0 W x86/PAT : MediaCodec_loop:4068 map pfn RAM range req write-combining for [mem 0x6b6de000-0x6b6defff], got write-back
+12-04 12:24:55.685     0     0 W x86/PAT : oid.mp3.decoder:4073 map pfn RAM range req write-combining for [mem 0x6c9b7000-0x6c9b7fff], got write-back
+12-04 12:24:55.694     0     0 W x86/PAT : MediaCodec_loop:4068 map pfn RAM range req write-combining for [mem 0x6c9b7000-0x6c9b7fff], got write-back
+12-04 12:24:55.694     0     0 W x86/PAT : oid.mp3.decoder:4073 map pfn RAM range req write-combining for [mem 0x71fad000-0x71fadfff], got write-back
+12-04 12:24:55.701     0     0 W x86/PAT : oid.mp3.decoder:4073 map pfn RAM range req write-combining for [mem 0x6b6de000-0x6b6defff], got write-back
+12-04 12:24:55.704     0     0 W x86/PAT : oid.mp3.decoder:4073 map pfn RAM range req write-combining for [mem 0x611cd000-0x611cdfff], got write-back
+12-04 12:24:55.706     0     0 W x86/PAT : MediaCodec_loop:4068 map pfn RAM range req write-combining for [mem 0x6b6de000-0x6b6defff], got write-back
+12-04 12:24:55.707     0     0 W x86/PAT : oid.mp3.decoder:4073 map pfn RAM range req write-combining for [mem 0x6c9b7000-0x6c9b7fff], got write-back
+12-04 12:24:55.717     0     0 W x86/PAT : oid.mp3.decoder:4073 map pfn RAM range req write-combining for [mem 0x6d628000-0x6d628fff], got write-back
+12-04 12:24:55.720     0     0 W x86/PAT : MediaCodec_loop:4068 map pfn RAM range req write-combining for [mem 0x6c9b7000-0x6c9b7fff], got write-back
+12-04 12:24:55.721     0     0 W x86/PAT : oid.mp3.decoder:4073 map pfn RAM range req write-combining for [mem 0x6b6de000-0x6b6defff], got write-back
+12-04 12:24:55.727     0     0 W x86/PAT : oid.mp3.decoder:4073 map pfn RAM range req write-combining for [mem 0x71f6d000-0x71f6dfff], got write-back
+12-04 12:24:55.729     0     0 W x86/PAT : oid.mp3.decoder:4073 map pfn RAM range req write-combining for [mem 0x6c9b7000-0x6c9b7fff], got write-back
+12-04 12:24:55.730     0     0 W x86/PAT : MediaCodec_loop:4068 map pfn RAM range req write-combining for [mem 0x6b6de000-0x6b6defff], got write-back
+12-04 12:24:55.737     0     0 W x86/PAT : oid.mp3.decoder:4073 map pfn RAM range req write-combining for [mem 0x71fad000-0x71fadfff], got write-back
+12-04 12:24:55.738     0     0 W x86/PAT : MediaCodec_loop:4068 map pfn RAM range req write-combining for [mem 0x6c9b7000-0x6c9b7fff], got write-back
+12-04 12:24:55.740     0     0 W x86/PAT : oid.mp3.decoder:4073 map pfn RAM range req write-combining for [mem 0x6b6de000-0x6b6defff], got write-back
+12-04 12:24:55.556  5191  5191 W AccessibilityNodeInfoDumper: Fetch time: 27ms
 --------- beginning of system
-12-04 12:16:46.741   506  1704 W WindowManager: removeWindowToken: Attempted to remove non-existing token: android.os.Binder@7210248
-12-04 12:16:46.741  5068  5081 V UiAutomation: Init UiAutomation@2966c8c[id=-1, flags=0]
-12-04 12:16:46.749  5068  5068 D AndroidRuntime: Shutting down VM
-12-04 12:16:46.991     0     0 W x86/PAT : MediaCodec_loop:4046 map pfn RAM range req write-combining for [mem 0x6fb27000-0x6fb27fff], got write-back
-12-04 12:16:46.995     0     0 W x86/PAT : MediaCodec_loop:4046 map pfn RAM range req write-combining for [mem 0x6fea5000-0x6fea5fff], got write-back
-12-04 12:16:47.004     0     0 W x86/PAT : oid.mp3.decoder:4051 map pfn RAM range req write-combining for [mem 0x73739000-0x73739fff], got write-back
-12-04 12:16:47.008     0     0 W x86/PAT : oid.mp3.decoder:4051 map pfn RAM range req write-combining for [mem 0x6fe65000-0x6fe65fff], got write-back
-12-04 12:16:47.011     0     0 W x86/PAT : oid.mp3.decoder:4051 map pfn RAM range req write-combining for [mem 0x6fde5000-0x6fde5fff], got write-back
-12-04 12:16:47.013     0     0 W x86/PAT : MediaCodec_loop:4046 map pfn RAM range req write-combining for [mem 0x6fe65000-0x6fe65fff], got write-back
-12-04 12:16:47.018     0     0 W x86/PAT : oid.mp3.decoder:4051 map pfn RAM range req write-combining for [mem 0x6fea5000-0x6fea5fff], got write-back
-12-04 12:16:47.021     0     0 W x86/PAT : oid.mp3.decoder:4051 map pfn RAM range req write-combining for [mem 0x6a55b000-0x6a55bfff], got write-back
-12-04 12:16:47.021     0     0 W x86/PAT : MediaCodec_loop:4046 map pfn RAM range req write-combining for [mem 0x6fea5000-0x6fea5fff], got write-back
-12-04 12:16:47.024     0     0 W x86/PAT : oid.mp3.decoder:4051 map pfn RAM range req write-combining for [mem 0x6fe65000-0x6fe65fff], got write-back
-12-04 12:16:47.032     0     0 W x86/PAT : oid.mp3.decoder:4051 map pfn RAM range req write-combining for [mem 0x72822000-0x72822fff], got write-back
-12-04 12:16:47.037     0     0 W x86/PAT : oid.mp3.decoder:4051 map pfn RAM range req write-combining for [mem 0x6fea5000-0x6fea5fff], got write-back
-12-04 12:16:47.038     0     0 W x86/PAT : MediaCodec_loop:4046 map pfn RAM range req write-combining for [mem 0x6fe65000-0x6fe65fff], got write-back
-12-04 12:16:47.041     0     0 W x86/PAT : oid.mp3.decoder:4051 map pfn RAM range req write-combining for [mem 0x73739000-0x73739fff], got write-back
-12-04 12:16:47.050     0     0 W x86/PAT : oid.mp3.decoder:4051 map pfn RAM range req write-combining for [mem 0x6fb27000-0x6fb27fff], got write-back
-12-04 12:16:47.051     0     0 W x86/PAT : MediaCodec_loop:4046 map pfn RAM range req write-combining for [mem 0x6fea5000-0x6fea5fff], got write-back
-12-04 12:16:47.057     0     0 W x86/PAT : MediaCodec_loop:4046 map pfn RAM range req write-combining for [mem 0x6fb27000-0x6fb27fff], got write-back
-12-04 12:16:47.065     0     0 W x86/PAT : oid.mp3.decoder:4051 map pfn RAM range req write-combining for [mem 0x6fde5000-0x6fde5fff], got write-back
-12-04 12:16:47.069     0     0 W x86/PAT : oid.mp3.decoder:4051 map pfn RAM range req write-combining for [mem 0x6fe65000-0x6fe65fff], got write-back
-12-04 12:16:47.074     0     0 W x86/PAT : MediaCodec_loop:4046 map pfn RAM range req write-combining for [mem 0x6fe65000-0x6fe65fff], got write-back
-12-04 12:16:47.079     0     0 W x86/PAT : oid.mp3.decoder:4051 map pfn RAM range req write-combining for [mem 0x6a55b000-0x6a55bfff], got write-back
-12-04 12:16:47.082     0     0 W x86/PAT : oid.mp3.decoder:4051 map pfn RAM range req write-combining for [mem 0x6fe65000-0x6fe65fff], got write-back
-12-04 12:16:47.087     0     0 W x86/PAT : oid.mp3.decoder:4051 map pfn RAM range req write-combining for [mem 0x72822000-0x72822fff], got write-back
-12-04 12:16:47.087     0     0 W x86/PAT : MediaCodec_loop:4046 map pfn RAM range req write-combining for [mem 0x6fe65000-0x6fe65fff], got write-back
-12-04 12:16:47.091     0     0 W x86/PAT : oid.mp3.decoder:4051 map pfn RAM range req write-combining for [mem 0x6fea5000-0x6fea5fff], got write-back
-12-04 12:16:47.105     0     0 W x86/PAT : oid.mp3.decoder:4051 map pfn RAM range req write-combining for [mem 0x73739000-0x73739fff], got write-back
-12-04 12:16:47.106     0     0 W x86/PAT : MediaCodec_loop:4046 map pfn RAM range req write-combining for [mem 0x6fea5000-0x6fea5fff], got write-back
-12-04 12:16:47.118     0     0 W x86/PAT : oid.mp3.decoder:4051 map pfn RAM range req write-combining for [mem 0x6fe65000-0x6fe65fff], got write-back
-12-04 12:16:47.122     0     0 W x86/PAT : oid.mp3.decoder:4051 map pfn RAM range req write-combining for [mem 0x6fde5000-0x6fde5fff], got write-back
-12-04 12:16:47.123     0     0 W x86/PAT : MediaCodec_loop:4046 map pfn RAM range req write-combining for [mem 0x6fe65000-0x6fe65fff], got write-back
-12-04 12:16:47.136     0     0 W x86/PAT : oid.mp3.decoder:4051 map pfn RAM range req write-combining for [mem 0x6fe65000-0x6fe65fff], got write-back
-12-04 12:16:47.144     0     0 W x86/PAT : MediaCodec_loop:4046 map pfn RAM range req write-combining for [mem 0x6fe65000-0x6fe65fff], got write-back
-12-04 12:16:47.149     0     0 W x86/PAT : oid.mp3.decoder:4051 map pfn RAM range req write-combining for [mem 0x6a55b000-0x6a55bfff], got write-back
-12-04 12:16:47.152     0     0 W x86/PAT : oid.mp3.decoder:4051 map pfn RAM range req write-combining for [mem 0x6fe65000-0x6fe65fff], got write-back
-12-04 12:16:47.156     0     0 W x86/PAT : MediaCodec_loop:4046 map pfn RAM range req write-combining for [mem 0x6fe65000-0x6fe65fff], got write-back
-12-04 12:16:47.159     0     0 W x86/PAT : oid.mp3.decoder:4051 map pfn RAM range req write-combining for [mem 0x72822000-0x72822fff], got write-back
-12-04 12:16:47.162     0     0 W x86/PAT : oid.mp3.decoder:4051 map pfn RAM range req write-combining for [mem 0x6fe65000-0x6fe65fff], got write-back
-12-04 12:16:47.165     0     0 W x86/PAT : oid.mp3.decoder:4051 map pfn RAM range req write-combining for [mem 0x73739000-0x73739fff], got write-back
-12-04 12:16:47.168     0     0 W x86/PAT : MediaCodec_loop:4046 map pfn RAM range req write-combining for [mem 0x6fe65000-0x6fe65fff], got write-back
-12-04 12:16:47.170     0     0 W x86/PAT : oid.mp3.decoder:4051 map pfn RAM range req write-combining for [mem 0x6fea5000-0x6fea5fff], got write-back
-12-04 12:16:47.176     0     0 W x86/PAT : oid.mp3.decoder:4051 map pfn RAM range req write-combining for [mem 0x6fde5000-0x6fde5fff], got write-back
-12-04 12:16:47.176     0     0 W x86/PAT : MediaCodec_loop:4046 map pfn RAM range req write-combining for [mem 0x6fea5000-0x6fea5fff], got write-back
-12-04 12:16:47.179     0     0 W x86/PAT : oid.mp3.decoder:4051 map pfn RAM range req write-combining for [mem 0x6fe65000-0x6fe65fff], got write-back
-12-04 12:16:47.191     0     0 W x86/PAT : oid.mp3.decoder:4051 map pfn RAM range req write-combining for [mem 0x6a55b000-0x6a55bfff], got write-back
-12-04 12:16:47.192     0     0 W x86/PAT : MediaCodec_loop:4046 map pfn RAM range req write-combining for [mem 0x6fe65000-0x6fe65fff], got write-back
-12-04 12:16:47.200     0     0 W x86/PAT : oid.mp3.decoder:4051 map pfn RAM range req write-combining for [mem 0x6fea5000-0x6fea5fff], got write-back
-12-04 12:16:47.406     0     0 W x86/PAT : MediaCodec_loop:4046 map pfn RAM range req write-combining for [mem 0x6fea5000-0x6fea5fff], got write-back
-12-04 12:16:47.413     0     0 W x86/PAT : oid.mp3.decoder:4051 map pfn RAM range req write-combining for [mem 0x72822000-0x72822fff], got write-back
-12-04 12:16:47.417     0     0 W x86/PAT : oid.mp3.decoder:4051 map pfn RAM range req write-combining for [mem 0x6fe65000-0x6fe65fff], got write-back
-12-04 12:16:47.423     0     0 W x86/PAT : oid.mp3.decoder:4051 map pfn RAM range req write-combining for [mem 0x73739000-0x73739fff], got write-back
-12-04 12:16:47.423     0     0 W x86/PAT : MediaCodec_loop:4046 map pfn RAM range req write-combining for [mem 0x6fe65000-0x6fe65fff], got write-back
-12-04 12:16:47.427     0     0 W x86/PAT : oid.mp3.decoder:4051 map pfn RAM range req write-combining for [mem 0x6fea5000-0x6fea5fff], got write-back
-12-04 12:16:47.434     0     0 W x86/PAT : oid.mp3.decoder:4051 map pfn RAM range req write-combining for [mem 0x6fde5000-0x6fde5fff], got write-back
-12-04 12:16:47.436     0     0 W x86/PAT : MediaCodec_loop:4046 map pfn RAM range req write-combining for [mem 0x6fea5000-0x6fea5fff], got write-back
-12-04 12:16:47.438     0     0 W x86/PAT : oid.mp3.decoder:4051 map pfn RAM range req write-combining for [mem 0x6fe65000-0x6fe65fff], got write-back
-12-04 12:16:47.448     0     0 W x86/PAT : oid.mp3.decoder:4051 map pfn RAM range req write-combining for [mem 0x6a55b000-0x6a55bfff], got write-back
-12-04 12:16:47.450     0     0 W x86/PAT : MediaCodec_loop:4046 map pfn RAM range req write-combining for [mem 0x6fe65000-0x6fe65fff], got write-back
-12-04 12:16:47.452     0     0 W x86/PAT : oid.mp3.decoder:4051 map pfn RAM range req write-combining for [mem 0x6fea5000-0x6fea5fff], got write-back
-12-04 12:16:47.458     0     0 W x86/PAT : oid.mp3.decoder:4051 map pfn RAM range req write-combining for [mem 0x72822000-0x72822fff], got write-back
-12-04 12:16:47.458     0     0 W x86/PAT : MediaCodec_loop:4046 map pfn RAM range req write-combining for [mem 0x6fea5000-0x6fea5fff], got write-back
-12-04 12:16:47.462     0     0 W x86/PAT : oid.mp3.decoder:4051 map pfn RAM range req write-combining for [mem 0x6fe65000-0x6fe65fff], got write-back
-12-04 12:16:47.477     0     0 W x86/PAT : oid.mp3.decoder:4051 map pfn RAM range req write-combining for [mem 0x73739000-0x73739fff], got write-back
-12-04 12:16:47.480     0     0 W x86/PAT : MediaCodec_loop:4046 map pfn RAM range req write-combining for [mem 0x6fe65000-0x6fe65fff], got write-back
-12-04 12:16:47.483     0     0 W x86/PAT : oid.mp3.decoder:4051 map pfn RAM range req write-combining for [mem 0x6fe65000-0x6fe65fff], got write-back
-12-04 12:16:47.488     0     0 W x86/PAT : oid.mp3.decoder:4051 map pfn RAM range req write-combining for [mem 0x6fde5000-0x6fde5fff], got write-back
-12-04 12:16:47.489     0     0 W x86/PAT : MediaCodec_loop:4046 map pfn RAM range req write-combining for [mem 0x6fe65000-0x6fe65fff], got write-back
-12-04 12:16:47.496     0     0 W x86/PAT : oid.mp3.decoder:4051 map pfn RAM range req write-combining for [mem 0x6fea5000-0x6fea5fff], got write-back
+12-04 12:24:55.556   508   988 W WindowManager: removeWindowToken: Attempted to remove non-existing token: android.os.Binder@9416ae
+12-04 12:24:55.557  5191  5204 V UiAutomation: Init UiAutomation@f948592[id=-1, flags=0]
+12-04 12:24:55.749     0     0 W x86/PAT : MediaCodec_loop:4068 map pfn RAM range req write-combining for [mem 0x6b6de000-0x6b6defff], got write-back
+12-04 12:24:55.749     0     0 W x86/PAT : oid.mp3.decoder:4073 map pfn RAM range req write-combining for [mem 0x611cd000-0x611cdfff], got write-back
+12-04 12:24:55.749     0     0 W x86/PAT : oid.mp3.decoder:4073 map pfn RAM range req write-combining for [mem 0x6c9b7000-0x6c9b7fff], got write-back
+12-04 12:24:55.768     0     0 W x86/PAT : oid.mp3.decoder:4073 map pfn RAM range req write-combining for [mem 0x6d628000-0x6d628fff], got write-back
+12-04 12:24:55.769     0     0 W x86/PAT : MediaCodec_loop:4068 map pfn RAM range req write-combining for [mem 0x6c9b7000-0x6c9b7fff], got write-back
+12-04 12:24:55.774     0     0 W x86/PAT : oid.mp3.decoder:4073 map pfn RAM range req write-combining for [mem 0x6b6de000-0x6b6defff], got write-back
+12-04 12:24:55.783     0     0 W x86/PAT : oid.mp3.decoder:4073 map pfn RAM range req write-combining for [mem 0x71f6d000-0x71f6dfff], got write-back
+12-04 12:24:55.786     0     0 W x86/PAT : MediaCodec_loop:4068 map pfn RAM range req write-combining for [mem 0x6b6de000-0x6b6defff], got write-back
+12-04 12:24:55.788     0     0 W x86/PAT : oid.mp3.decoder:4073 map pfn RAM range req write-combining for [mem 0x6c9b7000-0x6c9b7fff], got write-back
+12-04 12:24:55.590  5191  5191 D AndroidRuntime: Shutting down VM
+12-04 12:24:55.800     0     0 W x86/PAT : oid.mp3.decoder:4073 map pfn RAM range req write-combining for [mem 0x71fad000-0x71fadfff], got write-back
+12-04 12:24:55.801     0     0 W x86/PAT : MediaCodec_loop:4068 map pfn RAM range req write-combining for [mem 0x6c9b7000-0x6c9b7fff], got write-back
+12-04 12:24:55.803     0     0 W x86/PAT : oid.mp3.decoder:4073 map pfn RAM range req write-combining for [mem 0x6b6de000-0x6b6defff], got write-back
+12-04 12:24:55.812     0     0 W x86/PAT : oid.mp3.decoder:4073 map pfn RAM range req write-combining for [mem 0x611cd000-0x611cdfff], got write-back
+12-04 12:24:55.815     0     0 W x86/PAT : MediaCodec_loop:4068 map pfn RAM range req write-combining for [mem 0x6b6de000-0x6b6defff], got write-back
+12-04 12:24:55.816     0     0 W x86/PAT : oid.mp3.decoder:4073 map pfn RAM range req write-combining for [mem 0x6c9b7000-0x6c9b7fff], got write-back
+12-04 12:24:55.823     0     0 W x86/PAT : oid.mp3.decoder:4073 map pfn RAM range req write-combining for [mem 0x6d628000-0x6d628fff], got write-back
+12-04 12:24:55.825     0     0 W x86/PAT : MediaCodec_loop:4068 map pfn RAM range req write-combining for [mem 0x6c9b7000-0x6c9b7fff], got write-back
+12-04 12:24:55.827     0     0 W x86/PAT : oid.mp3.decoder:4073 map pfn RAM range req write-combining for [mem 0x6b6de000-0x6b6defff], got write-back
+12-04 12:24:55.833     0     0 W x86/PAT : oid.mp3.decoder:4073 map pfn RAM range req write-combining for [mem 0x71f6d000-0x71f6dfff], got write-back
+12-04 12:24:55.837     0     0 W x86/PAT : MediaCodec_loop:4068 map pfn RAM range req write-combining for [mem 0x6b6de000-0x6b6defff], got write-back
+12-04 12:24:55.837     0     0 W x86/PAT : oid.mp3.decoder:4073 map pfn RAM range req write-combining for [mem 0x6c9b7000-0x6c9b7fff], got write-back
+12-04 12:24:55.845     0     0 W x86/PAT : MediaCodec_loop:4068 map pfn RAM range req write-combining for [mem 0x6c9b7000-0x6c9b7fff], got write-back
+12-04 12:24:55.845     0     0 W x86/PAT : oid.mp3.decoder:4073 map pfn RAM range req write-combining for [mem 0x71fad000-0x71fadfff], got write-back
+12-04 12:24:55.853     0     0 W x86/PAT : oid.mp3.decoder:4073 map pfn RAM range req write-combining for [mem 0x6b6de000-0x6b6defff], got write-back
+12-04 12:24:55.858     0     0 W x86/PAT : oid.mp3.decoder:4073 map pfn RAM range req write-combining for [mem 0x611cd000-0x611cdfff], got write-back
+12-04 12:24:55.859     0     0 W x86/PAT : MediaCodec_loop:4068 map pfn RAM range req write-combining for [mem 0x6b6de000-0x6b6defff], got write-back
+12-04 12:24:55.861     0     0 W x86/PAT : oid.mp3.decoder:4073 map pfn RAM range req write-combining for [mem 0x6c9b7000-0x6c9b7fff], got write-back
+12-04 12:24:56.081     0     0 W x86/PAT : MediaCodec_loop:4068 map pfn RAM range req write-combining for [mem 0x6c9b7000-0x6c9b7fff], got write-back
+12-04 12:24:56.090     0     0 W x86/PAT : oid.mp3.decoder:4073 map pfn RAM range req write-combining for [mem 0x6d628000-0x6d628fff], got write-back
+12-04 12:24:56.094     0     0 W x86/PAT : oid.mp3.decoder:4073 map pfn RAM range req write-combining for [mem 0x6b6de000-0x6b6defff], got write-back
+12-04 12:24:56.098     0     0 W x86/PAT : oid.mp3.decoder:4073 map pfn RAM range req write-combining for [mem 0x71f6d000-0x71f6dfff], got write-back
+12-04 12:24:56.098     0     0 W x86/PAT : MediaCodec_loop:4068 map pfn RAM range req write-combining for [mem 0x6b6de000-0x6b6defff], got write-back
+12-04 12:24:56.104     0     0 W x86/PAT : oid.mp3.decoder:4073 map pfn RAM range req write-combining for [mem 0x6b6de000-0x6b6defff], got write-back
+12-04 12:24:56.107     0     0 W x86/PAT : oid.mp3.decoder:4073 map pfn RAM range req write-combining for [mem 0x71fad000-0x71fadfff], got write-back
+12-04 12:24:56.108     0     0 W x86/PAT : MediaCodec_loop:4068 map pfn RAM range req write-combining for [mem 0x6b6de000-0x6b6defff], got write-back
+12-04 12:24:56.110     0     0 W x86/PAT : oid.mp3.decoder:4073 map pfn RAM range req write-combining for [mem 0x6c9b7000-0x6c9b7fff], got write-back
+12-04 12:24:56.118     0     0 W x86/PAT : oid.mp3.decoder:4073 map pfn RAM range req write-combining for [mem 0x611cd000-0x611cdfff], got write-back
+12-04 12:24:56.122     0     0 W x86/PAT : oid.mp3.decoder:4073 map pfn RAM range req write-combining for [mem 0x6b6de000-0x6b6defff], got write-back
+12-04 12:24:56.122     0     0 W x86/PAT : MediaCodec_loop:4068 map pfn RAM range req write-combining for [mem 0x6c9b7000-0x6c9b7fff], got write-back
+12-04 12:24:56.125     0     0 W x86/PAT : oid.mp3.decoder:4073 map pfn RAM range req write-combining for [mem 0x6d628000-0x6d628fff], got write-back
+12-04 12:24:56.128     0     0 W x86/PAT : MediaCodec_loop:4068 map pfn RAM range req write-combining for [mem 0x6b6de000-0x6b6defff], got write-back
+12-04 12:24:56.130     0     0 W x86/PAT : oid.mp3.decoder:4073 map pfn RAM range req write-combining for [mem 0x6c9b7000-0x6c9b7fff], got write-back
+12-04 12:24:56.141     0     0 W x86/PAT : MediaCodec_loop:4068 map pfn RAM range req write-combining for [mem 0x6c9b7000-0x6c9b7fff], got write-back
+12-04 12:24:56.141     0     0 W x86/PAT : oid.mp3.decoder:4073 map pfn RAM range req write-combining for [mem 0x71f6d000-0x71f6dfff], got write-back
+12-04 12:24:56.149     0     0 W x86/PAT : oid.mp3.decoder:4073 map pfn RAM range req write-combining for [mem 0x6b6de000-0x6b6defff], got write-back
+12-04 12:24:56.152     0     0 W x86/PAT : MediaCodec_loop:4068 map pfn RAM range req write-combining for [mem 0x6b6de000-0x6b6defff], got write-back
+12-04 12:24:56.155     0     0 W x86/PAT : oid.mp3.decoder:4073 map pfn RAM range req write-combining for [mem 0x71fad000-0x71fadfff], got write-back
+12-04 12:24:56.167     0     0 W x86/PAT : oid.mp3.decoder:4073 map pfn RAM range req write-combining for [mem 0x6b6de000-0x6b6defff], got write-back
+12-04 12:24:56.173     0     0 W x86/PAT : MediaCodec_loop:4068 map pfn RAM range req write-combining for [mem 0x6b6de000-0x6b6defff], got write-back
+12-04 12:24:56.173     0     0 W x86/PAT : oid.mp3.decoder:4073 map pfn RAM range req write-combining for [mem 0x611cd000-0x611cdfff], got write-back
+12-04 12:24:56.184     0     0 W x86/PAT : oid.mp3.decoder:4073 map pfn RAM range req write-combining for [mem 0x6b6de000-0x6b6defff], got write-back
+12-04 12:24:56.189     0     0 W x86/PAT : oid.mp3.decoder:4073 map pfn RAM range req write-combining for [mem 0x6d628000-0x6d628fff], got write-back
+12-04 12:24:56.189     0     0 W x86/PAT : MediaCodec_loop:4068 map pfn RAM range req write-combining for [mem 0x6b6de000-0x6b6defff], got write-back
+12-04 12:24:56.192     0     0 W x86/PAT : oid.mp3.decoder:4073 map pfn RAM range req write-combining for [mem 0x6c9b7000-0x6c9b7fff], got write-back
+12-04 12:24:56.204     0     0 W x86/PAT : oid.mp3.decoder:4073 map pfn RAM range req write-combining for [mem 0x71f6d000-0x71f6dfff], got write-back
+12-04 12:24:56.204     0     0 W x86/PAT : MediaCodec_loop:4068 map pfn RAM range req write-combining for [mem 0x6c9b7000-0x6c9b7fff], got write-back
+12-04 12:24:56.208     0     0 W x86/PAT : oid.mp3.decoder:4073 map pfn RAM range req write-combining for [mem 0x6b6de000-0x6b6defff], got write-back
+12-04 12:24:56.215     0     0 W x86/PAT : MediaCodec_loop:4068 map pfn RAM range req write-combining for [mem 0x6b6de000-0x6b6defff], got write-back
+12-04 12:24:56.216     0     0 W x86/PAT : oid.mp3.decoder:4073 map pfn RAM range req write-combining for [mem 0x71fad000-0x71fadfff], got write-back
+12-04 12:24:56.224     0     0 W x86/PAT : oid.mp3.decoder:4073 map pfn RAM range req write-combining for [mem 0x6b6de000-0x6b6defff], got write-back
+12-04 12:24:56.229     0     0 W x86/PAT : oid.mp3.decoder:4073 map pfn RAM range req write-combining for [mem 0x611cd000-0x611cdfff], got write-back
+12-04 12:24:56.229     0     0 W x86/PAT : MediaCodec_loop:4068 map pfn RAM range req write-combining for [mem 0x6b6de000-0x6b6defff], got write-back
+12-04 12:24:56.233     0     0 W x86/PAT : oid.mp3.decoder:4073 map pfn RAM range req write-combining for [mem 0x6c9b7000-0x6c9b7fff], got write-back
+12-04 12:24:56.244     0     0 W x86/PAT : oid.mp3.decoder:4073 map pfn RAM range req write-combining for [mem 0x6d628000-0x6d628fff], got write-back
+12-04 12:24:56.244     0     0 W x86/PAT : MediaCodec_loop:4068 map pfn RAM range req write-combining for [mem 0x6c9b7000-0x6c9b7fff], got write-back
+12-04 12:24:56.248     0     0 W x86/PAT : oid.mp3.decoder:4073 map pfn RAM range req write-combining for [mem 0x6b6de000-0x6b6defff], got write-back
+12-04 12:24:56.257     0     0 W x86/PAT : MediaCodec_loop:4068 map pfn RAM range req write-combining for [mem 0x6b6de000-0x6b6defff], got write-back
+12-04 12:24:56.257     0     0 W x86/PAT : oid.mp3.decoder:4073 map pfn RAM range req write-combining for [mem 0x71f6d000-0x71f6dfff], got write-back
+12-04 12:24:56.257     0     0 W x86/PAT : oid.mp3.decoder:4073 map pfn RAM range req write-combining for [mem 0x6c9b7000-0x6c9b7fff], got write-back
+12-04 12:24:56.268     0     0 W x86/PAT : oid.mp3.decoder:4073 map pfn RAM range req write-combining for [mem 0x71fad000-0x71fadfff], got write-back
+12-04 12:24:56.271     0     0 W x86/PAT : MediaCodec_loop:4068 map pfn RAM range req write-combining for [mem 0x6c9b7000-0x6c9b7fff], got write-back
+12-04 12:24:56.273     0     0 W x86/PAT : oid.mp3.decoder:4073 map pfn RAM range req write-combining for [mem 0x6b6de000-0x6b6defff], got write-back
+12-04 12:24:56.284     0     0 W x86/PAT : oid.mp3.decoder:4073 map pfn RAM range req write-combining for [mem 0x611cd000-0x611cdfff], got write-back
+12-04 12:24:56.288     0     0 W x86/PAT : MediaCodec_loop:4068 map pfn RAM range req write-combining for [mem 0x6b6de000-0x6b6defff], got write-back
+12-04 12:24:56.300     0     0 W x86/PAT : oid.mp3.decoder:4073 map pfn RAM range req write-combining for [mem 0x6b6de000-0x6b6defff], got write-back
+12-04 12:24:56.307     0     0 W x86/PAT : oid.mp3.decoder:4073 map pfn RAM range req write-combining for [mem 0x6d628000-0x6d628fff], got write-back
+12-04 12:24:56.313     0     0 W x86/PAT : oid.mp3.decoder:4073 map pfn RAM range req write-combining for [mem 0x6c9b7000-0x6c9b7fff], got write-back
+12-04 12:24:56.146   298   298 D goldfish-address-space: claimShared: Ask to claim region [0x3ffc96000 0x3ffe58000]
+12-04 12:24:56.154   162   162 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device manifest.
+12-04 12:24:56.155  5211  5211 I Gralloc4: mapper 4.x is not supported
+12-04 12:24:56.157  5211  5211 D HostConnection: createUnique: call
+12-04 12:24:56.158  5211  5211 D HostConnection: HostConnection::get() New Host Connection established 0x74d5aedb1990, tid 5211
+12-04 12:24:56.158  5211  5211 D goldfish-address-space: allocate: Ask for block of size 0x100
+12-04 12:24:56.158  5211  5211 D goldfish-address-space: allocate: ioctl allocate returned offset 0x3fbffe000 size 0x2000
+12-04 12:24:56.166  5211  5211 D HostConnection: HostComposition ext ANDROID_EMU_CHECKSUM_HELPER_v1 ANDROID_EMU_native_sync_v2 ANDROID_EMU_dma_v1 ANDROID_EMU_direct_mem ANDROID_EMU_host_composition_v1 ANDROID_EMU_host_composition_v2 ANDROID_EMU_vulkan ANDROID_EMU_deferred_vulkan_commands ANDROID_EMU_vulkan_null_optional_strings ANDROID_EMU_vulkan_create_resources_with_requirements ANDROID_EMU_YUV_Cache ANDROID_EMU_vulkan_ignored_handles ANDROID_EMU_has_shared_slots_host_memory_allocator ANDROID_EMU_vulkan_free_memory_sync ANDROID_EMU_vulkan_shader_float16_int8 ANDROID_EMU_vulkan_async_queue_submit ANDROID_EMU_sync_buffer_data ANDROID_EMU_vulkan_async_qsri ANDROID_EMU_read_color_buffer_dma ANDROID_EMU_hwc_color_transform ANDROID_EMU_hwc_display_power_mode GL_OES_EGL_image_external_essl3 GL_OES_vertex_array_object GL_KHR_texture_compression_astc_ldr ANDROID_EMU_host_side_tracing ANDROID_EMU_gles_max_version_3_0 
