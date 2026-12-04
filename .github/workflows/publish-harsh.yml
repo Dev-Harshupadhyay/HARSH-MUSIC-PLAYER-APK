@@ -28,6 +28,7 @@ jobs:
           echo "a06ebb501a1a2783c972e75f3d1aebce7ab6571c96c7cc2a70cd9e146c92e1a3  $RUNNER_TEMP/upstream.apk" | sha256sum -c -
       - name: Build, unit tests and lint (native runtime included)
         run: |
+          set -o pipefail
           ./gradlew --no-daemon --max-workers=2 \
             -Dorg.gradle.jvmargs="-Xmx3g -Dfile.encoding=UTF-8" \
             -Pkotlin.compiler.execution.strategy=in-process \
