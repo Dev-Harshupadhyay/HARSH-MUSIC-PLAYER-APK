@@ -66,7 +66,7 @@ class WelcomeViewModel(private val saved: SavedStateHandle) : ViewModel() {
 }
 
 internal object WelcomeTiming {
-    const val DURATION_MS = 900L
+    const val DURATION_MS = 1_800L
     fun remaining(currentMs: Long, elapsedMs: Long): Long =
         (currentMs - elapsedMs.coerceAtLeast(0L)).coerceAtLeast(0L)
 }
@@ -89,7 +89,7 @@ fun WelcomeGate(model: WelcomeViewModel, onLanguage: (Boolean) -> Unit, content:
             }
         }
     }
-    Crossfade(targetState = remaining == 0L, animationSpec = tween(350), label = "Welcome to music") { complete ->
+    Crossfade(targetState = remaining == 0L, animationSpec = tween(200), label = "Welcome to music") { complete ->
         if (complete) content() else {
             BackHandler { /* Do not navigate the home stack during startup. */ }
             WelcomeScreen(hindi) { selected -> model.selectLanguage(selected); onLanguage(selected) }

@@ -86,17 +86,40 @@ import fr.spotifeur.ui.theme.LocalHarshAppearance
                 Text(hr("Search songs, artists, albums…", "गाने, कलाकार, एल्बम खोजें…"), Modifier.padding(start = 12.dp), color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
         }
-        val banner = when (LocalHarshAppearance.current.appearance) {
-            "green_dark" -> R.drawable.harsh_reference_banner_green
-            "anime_light" -> R.drawable.harsh_reference_banner_light
-            else -> R.drawable.harsh_reference_banner_dark
+        val appearance = LocalHarshAppearance.current.appearance
+        val greeting = rememberHomeGreeting()
+        val green = appearance == "green_dark"
+        val light = appearance == "anime_light"
+        val banner = when {
+            green -> R.drawable.harsh_home_green_hd
+            light -> R.drawable.harsh_reference_banner_light
+            else -> R.drawable.harsh_home_purple_hd
         }
-        // Exact crop from the user's original reference, including its fixed banner copy.
-        // Only the CTA is interactive; this never becomes the current song's artwork.
-        Box(Modifier.fillMaxWidth().aspectRatio(1.94f).clip(RoundedCornerShape(22.dp))) {
-            Image(painterResource(banner), "Keep Listening. Music makes life better.", Modifier.fillMaxSize(), contentScale = ContentScale.FillBounds)
-            Box(Modifier.align(Alignment.BottomStart).padding(start = 18.dp, bottom = 16.dp)
-                .width(112.dp).height(40.dp).clip(RoundedCornerShape(24.dp))
+        // Original full-resolution images, never a phone-screen collage or recreated substitute.
+        // Green is portrait: retain its proportions rather than stretching/cropping away the art.
+        BoxWithConstraints(Modifier.fillMaxWidth().aspectRatio(if (green) 1024f / 1536f else if (light) 430f / 226f else 1672f / 941f)
+            .clip(RoundedCornerShape(22.dp))) {
+            Image(painterResource(banner), null, Modifier.fillMaxSize(), contentScale = ContentScale.Fit)
+            val badgeX = if (green) .052f else if (light) .05f else .108f
+            val badgeY = if (green) .208f else if (light) .115f else .100f
+            val badgeW = if (green) .465f else if (light) .365f else .360f
+            val badgeH = if (green) .070f else if (light) .17f else .133f
+            // Opaque native pill occludes ONLY the baked-in greeting. Source image stays byte-exact.
+            // Text scales to the original badge bounds; system font scaling remains supported.
+            val badgeAccent = if (green) Color(0xFF20F076) else Color(0xFFCC39FF)
+            Box(Modifier.offset(x = maxWidth * badgeX, y = maxHeight * badgeY)
+                .width(maxWidth * badgeW).height(maxHeight * badgeH)
+                .clip(RoundedCornerShape(50)).background(if (green) Color(0xFF001A0B) else Color(0xFF1E003B))
+                .border(1.dp, badgeAccent, RoundedCornerShape(50)), contentAlignment = Alignment.Center) {
+                Text(greeting.label, color = Color.White, fontWeight = FontWeight.SemiBold,
+                    fontSize = with(androidx.compose.ui.platform.LocalDensity.current) { (maxWidth * badgeW * .068f).toSp() },
+                    maxLines = 1, modifier = Modifier.padding(horizontal = 3.dp))
+            }
+            Box(Modifier.offset(x = maxWidth * (if (green) .06f else if (light) .05f else .108f),
+                    y = maxHeight * (if (green) .560f else if (light) .66f else .730f))
+                .width(maxWidth * (if (green) .49f else if (light) .37f else .395f))
+                .height(maxHeight * (if (green) .10f else if (light) .23f else .16f))
+                .clip(RoundedCornerShape(24.dp))
                 .clickable(enabled = canPlay, role = androidx.compose.ui.semantics.Role.Button,
                     onClickLabel = "Play Now") {
                     when {

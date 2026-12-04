@@ -60,7 +60,7 @@ fun StartupExperience(model: SpotifeurModel, launch: WelcomeViewModel, content: 
 internal fun ReferenceStartupContent(firstUse: Boolean, onContinue: () -> Unit, hindi: Boolean, onLanguage: (Boolean) -> Unit) {
     var entered by remember { mutableStateOf(false) }
     LaunchedEffect(Unit) { entered = true }
-    val entrance by androidx.compose.animation.core.animateFloatAsState(if (entered) 1f else .92f,
+    val entrance by androidx.compose.animation.core.animateFloatAsState(if (entered) 1f else 0f,
         androidx.compose.animation.core.tween(400), label = "Theme startup entrance")
     val profile = fr.spotifeur.ui.theme.LocalHarshAppearance.current
     val colors = MaterialTheme.colorScheme
@@ -71,7 +71,7 @@ internal fun ReferenceStartupContent(firstUse: Boolean, onContinue: () -> Unit, 
             if (firstUse) ExperienceLanguageSelector(hindi, onLanguage)
             Spacer(Modifier.height(if (firstUse) 32.dp else 72.dp))
             androidx.compose.foundation.Image(painterResource(if (profile.green) R.drawable.harsh_approved_logo_green else R.drawable.harsh_approved_logo),
-                "HARSH MUSIC logo", Modifier.size(160.dp).graphicsLayer { scaleX = entrance; scaleY = entrance; alpha = entrance })
+                "HARSH MUSIC logo", Modifier.size(160.dp).graphicsLayer { scaleX = .92f + .08f * entrance; scaleY = .92f + .08f * entrance; alpha = entrance })
             Spacer(Modifier.height(28.dp))
             Text("HARSH MUSIC", style = MaterialTheme.typography.headlineLarge, fontWeight = FontWeight.Bold, color = colors.primary)
             Text("Your Music. Your World.", style = MaterialTheme.typography.titleMedium, color = colors.onBackground)

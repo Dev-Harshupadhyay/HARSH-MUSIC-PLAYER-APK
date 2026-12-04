@@ -43,6 +43,20 @@ def artwork_pixels(path, second=None):
 def artwork_delta(a,b):
     assert len(a)==len(b) and len(a)>1000
     return sum(abs(x-y) for x,y in zip(a,b))/len(a)
+def actual_greeting():
+    hour=int(adb('shell','date','+%H').decode().strip())
+    return 'Good Morning' if 5<=hour<=11 else 'Good Afternoon' if 12<=hour<=16 else 'Good Evening' if 17<=hour<=20 else 'Good Night'
+def assert_local_greeting():
+    expected=actual_greeting()
+    assert any(expected in n.get('text','') for n in nodes()), f'Expected real local greeting: {expected}'
+    results.setdefault('local_time_greetings_observed',[]).append(expected)
+def effective_position():
+    session=adb('shell','dumpsys','media_session').decode(errors='replace')
+    m=re.search(r'PlaybackState \{state=(\d+), position=(\d+), buffered position=\d+, speed=([\d.]+), updated=(\d+)',session)
+    assert m, 'No actual Android playback state'
+    state,position,speed,updated=int(m[1]),int(m[2]),float(m[3]),int(m[4])
+    now=float(adb('shell','cat','/proc/uptime').split()[0])*1000
+    return position+(max(0,now-updated)*speed if state==3 else 0)
 def start():
     adb('shell','am','force-stop',PKG);adb('shell','am','start','-W','-n',PKG+'/.MainActivity')
 def nodes():
@@ -112,9 +126,22 @@ try:
         assert profile()['appearance']==value
         labels=' '.join(n.get('text','') for n in nodes()).lower()
         assert "don't show" not in labels and 'get started' not in labels
-        shot('home-'+value.replace('_','-'))
+        shot('home-'+value.replace('_','-'));assert_local_greeting()
     results['all_three_themes_restore_after_force_stop']=True
     results['no_repeated_onboarding_or_dont_show_checkbox']=True
+    # A real timezone change while foreground must refresh the native badge without relaunching.
+    original_zone=adb('shell','getprop','persist.sys.timezone').decode().strip() or 'Etc/UTC'
+    zone_result=adb('shell','cmd','alarm','set-timezone','Pacific/Honolulu').decode(errors='replace')
+    time.sleep(1)
+    if adb('shell','getprop','persist.sys.timezone').decode().strip()=='Pacific/Honolulu':
+        assert_local_greeting();shot('home-timezone-refreshed')
+        adb('shell','cmd','alarm','set-timezone',original_zone);time.sleep(1);assert_local_greeting()
+        results['foreground_timezone_broadcast_refreshed_greeting']=True
+    else:
+        results['foreground_timezone_broadcast_refreshed_greeting']='not verified; emulator rejected cmd alarm set-timezone: '+zone_result
+    adb('shell','input','keyevent',3);time.sleep(.5)
+    adb('shell','am','start','-W','-n',PKG+'/.MainActivity');time.sleep(.5);assert_local_greeting()
+    results['foreground_resume_refreshed_greeting']=True
     assert click('Profile');assert click('Support Harsh',scroll=True)
     shot('support-top');assert click('Copy UPI ID',scroll=True);adb('shell','input','swipe',240,350,240,550,300);shot('support-qr')
     assert 'pmharsh@fam' in ' '.join(n.get('text','') for n in nodes())
@@ -131,6 +158,10 @@ try:
     assert_waveform_visible();p=shot('player-anime-dark-playing');backgroundA=png_pixel(p,2,700)
     sessions=adb('shell','dumpsys','media_session').decode(errors='replace');(OUT/'media-session-playing.txt').write_text(sessions)
     assert re.search(r'state=3\b',sessions), 'Android media session did not report actual playing state'
+    assert any(n.get('content-desc')=='Song playback progress' for n in nodes()), 'Progress ring semantics missing'
+    before=effective_position();time.sleep(1.5);after=effective_position()
+    assert after-before>1000, f'Playback progress did not advance: {before}, {after}'
+    results['actual_playback_progress_advanced_ms']=after-before
     adb('shell','screenrecord','--time-limit','6','--bit-rate','1500000','/sdcard/harsh-player-motion.mp4')
     adb('pull','/sdcard/harsh-player-motion.mp4',str(OUT/'player-motion.mp4'))
     video=OUT/'player-motion.mp4'
@@ -142,6 +173,9 @@ try:
     assert frozen<.02, f'Artwork did not freeze after smooth pause: {frozen}'
     sessions=adb('shell','dumpsys','media_session').decode(errors='replace');(OUT/'media-session-paused.txt').write_text(sessions)
     assert re.search(r'state=2\b',sessions),'Pause did not reach Android media session'
+    before=effective_position();time.sleep(.7);after=effective_position()
+    assert abs(after-before)<100, 'Paused playback position kept advancing'
+    results['paused_playback_position_frozen']=True
     assert click('Play');time.sleep(1);resumed1=shot('player-resumed-one')
     time.sleep(1.3);resumed2=shot('player-resumed-two')
     resumed=artwork_delta(artwork_pixels(resumed1),artwork_pixels(resumed2))
@@ -156,6 +190,9 @@ try:
         click('Previous');time.sleep(1)
     p=shot('player-next-local-artwork');assert png_pixel(p,2,700)==backgroundA, 'Song change recoloured the fixed player background'
     results['player_background_independent_of_song_artwork']=True
+    cover_delta=artwork_delta(artwork_pixels(resumed2),artwork_pixels(p))
+    assert cover_delta>10, f'Actual local song artwork did not change: {cover_delta}'
+    results['actual_song_artwork_changed_delta']=cover_delta
     results['local_queue_changed_to_second_track']=any(n.get('text')=='UI test tone B' for n in nodes())
     assert results['local_queue_changed_to_second_track'], 'Next/previous did not reach second actual local file'
     for appearance in ['green_dark', 'anime_light']:

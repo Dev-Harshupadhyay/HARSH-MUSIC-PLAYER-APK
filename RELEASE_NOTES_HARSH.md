@@ -1,20 +1,12 @@
-# HARSH MUSIC v1.9.0 · Three reference-based themes
+# HARSH MUSIC v1.9.1 · Local-time greeting & playback-synced vinyl
 
-- Exactly three identities: Green/Spotify-style (black + neon green) as the fresh-install default, Anime Dark (black + neon purple), and Light (white/lavender + purple). Existing explicit Anime/Light choices survive updates; old Green Light migrates to the requested black/green design.
-- Theme selection is stored using the existing preferences and loaded before app composition. Song art no longer controls the player background, including classic artwork mode.
-- Home uses unchanged original pixel crops from the three user-uploaded references. No AI replacement banner artwork. The approved HARSH MUSIC monogram replaces the former logo; the green logo is a deterministic hue conversion of that same geometry, not a different identity. No Spotify logo is used.
-- Existing Home shelves, data sources, navigation and player actions remain. Live title/artist/progress/artwork are actual song data; reference sample songs and counts are not fabricated.
-- Circular mini-player artwork rotates only during actual playback, decelerates on pause and resumes its angle. Full artwork has a rotating luminous outer ring and a playback-state decorative waveform. Frame work is visibility/lifecycle gated and honours disabled animations.
-- The old welcome popup and “Don’t show again” checkbox are removed. A short automatic theme-matched startup uses the saved theme; first-use Get Started remains, without forced taste setup. Taste preferences remain editable in Settings.
+- Existing Kotlin/Compose app updated in place; same navigation, playback engine, libraries, search and download architecture.
+- Selected-theme HARSH MUSIC logo on cold launch: 1,800 ms foreground budget plus 200 ms fade; existing first-use Get Started and user settings preserved.
+- Home greeting uses current phone clock/timezone: Morning 05:00–11:59, Afternoon 12:00–16:59, Evening 17:00–20:59, Night 21:00–04:59. Foreground resume and minute/date/time/timezone broadcasts refresh the native badge. No polling/frame animation for the clock.
+- Purple anime Home uses the original uploaded 1672×941 PNG byte-for-byte, not an upscale or AI recreation. Green uses the original 1024×1536 PNG without stretching; portrait art stays portrait in the existing scrollable header. Existing Light artwork is preserved; its original reference only provides a 430×226 banner crop, and no standalone HD Light image was supplied. It is not represented as new HD art.
+- Only circular song artwork rotates, ~20 seconds per revolution, with smooth stop/resume and 420 ms actual-artwork crossfade. The outer ring now reads real playback position/duration, including seek; it no longer spins independently as fake progress.
+- Exactly the existing Green, Anime Dark and Light themes remain. Saved selection is restored, never replaced by Hindi/artist preferences. Frame animation is visibility/lifecycle-gated; disabled system animations are respected.
 
-The supplied references are composite mockups; only their fixed Home banner regions are used as image assets, not screenshots pretending to be live controls. Background gradients and controls are native Compose. The retained functional Android layout is not claimed to be pixel-identical to the iOS-shaped reference montage.
+Verification reports and real captures will identify their source revision. Build/JVM tests/lint do not certify physical-device or live provider/native Spotify playback. Engine-free emulator playback uses clearly labelled generated LOCAL QA tones, never fake catalogue tracks in production.
 
-ARM64 Android 8+. Debug-variant distribution: signer can differ from older builds. Back up/export before uninstalling a signature-conflicting APK; uninstall removes private data. Physical-phone/native Spotify/account/Bluetooth/headphone/audio-focus/performance and donation settlement scenarios must not be assumed verified from build or engine-free emulator checks.
-
-## Observed verification
-
-Both native and engine-free builds passed **192 tests** with zero failures/errors/skips. Lint: **zero errors**, 257 warnings/16 hints in each variant. Actual API 30 emulator smoke passed all three theme force-stop/reopen checks, real local playback/track changes, background independence and measured artwork rotation/freeze/resume (paused artwork pixel delta 0). Source, original runtime captures/videos and exact machine results are attached to this release.
-
-APK SHA-256: `fd62e151521338105d644bea24617ffa72f00a70c87b7702c823f6841b8684c2`.
-
-[Full observed verification and remaining physical-device limits](https://github.com/Dev-Harshupadhyay/HARSH-MUSIC-PLAYER-APK/blob/main/VERIFICATION.md).
+ARM64 Android 8+. Debug-variant distribution: CI debug signer may differ from an older APK. Back up/export first; uninstalling a signature-conflicting install removes private data. No app data reset or credential changes are part of this update. Music availability and permitted use remain subject to provider/rights-holder terms.

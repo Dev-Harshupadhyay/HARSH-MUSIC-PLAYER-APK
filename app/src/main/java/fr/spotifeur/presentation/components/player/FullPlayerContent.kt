@@ -439,6 +439,8 @@ fun FullPlayerContent(
             currentSheetState = currentSheetState,
             isPlayingProvider = isPlayingProvider,
             playWhenReadyProvider = playWhenReadyProvider,
+            currentPositionProvider = currentPositionProvider,
+            totalDurationProvider = totalDurationProvider,
             placeholderColor = placeholderColor,
             placeholderOnColor = placeholderOnColor,
             albumArtQuality = albumArtQuality,
@@ -828,6 +830,8 @@ private fun FullPlayerAlbumCoverSection(
     currentSheetState: PlayerSheetState,
     isPlayingProvider: () -> Boolean,
     playWhenReadyProvider: () -> Boolean,
+    currentPositionProvider: () -> Long,
+    totalDurationProvider: () -> Long,
     placeholderColor: Color,
     placeholderOnColor: Color,
     albumArtQuality: AlbumArtQuality,
@@ -838,6 +842,7 @@ private fun FullPlayerAlbumCoverSection(
 ) {
     if (!fr.spotifeur.ui.theme.LocalHarshAppearance.current.classicArtwork) {
         VinylArtwork(song, isPlayingProvider(), currentSheetState == PlayerSheetState.EXPANDED && expansionFractionProvider() > .9f,
+            positionMs = currentPositionProvider, durationMs = totalDurationProvider,
             onOpenAlbum = { onAlbumClick(song) }, onSwipe = { next ->
                 val target = currentMediaItemIndex + if (next) 1 else -1
                 currentPlaybackQueue.getOrNull(target)?.let { onSongSelected(it, target) }

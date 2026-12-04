@@ -37,6 +37,8 @@ import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.progressBarRangeInfo
+import androidx.compose.ui.semantics.ProgressBarRangeInfo
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.compose.currentStateAsState
@@ -50,7 +52,11 @@ import kotlin.math.sin
 /** Pure motion rules: independent of playback implementation and reproducible in JVM tests. */
 internal object HarshMotion {
     fun advance(angle: Float, elapsedMs: Long, velocity: Float): Float =
-        (angle + elapsedMs.coerceIn(0L, 64L) * .018f * velocity.coerceIn(0f, 1f)) % 360f
+        (angle + elapsedMs.coerceIn(0L, 64L) * (360f / REVOLUTION_MS) * velocity.coerceIn(0f, 1f)) % 360f
+    const val REVOLUTION_MS = 20_000L
+    fun progress(positionMs: Long, durationMs: Long): Float =
+        if (durationMs <= 0L) 0f else (positionMs.coerceAtLeast(0L).toDouble() / durationMs).coerceIn(0.0, 1.0).toFloat()
+    fun artworkKey(id: String, uri: String?): Pair<String, String?> = id to uri
     fun bar(index: Int, phase: Float): Float = (.16f + .84f * kotlin.math.abs(sin(index * 1.81f + phase) * sin(index * .31f - phase * .67f))).coerceIn(.12f, 1f)
 }
 
@@ -62,7 +68,10 @@ private fun rememberPlaybackAngle(playing: Boolean, visible: Boolean): State<Flo
     val angle = rememberSaveable { mutableFloatStateOf(0f) }
     val velocity = remember { Animatable(0f) }
     val latestPlaying by rememberUpdatedState(playing)
-    LaunchedEffect(playing, active) { velocity.animateTo(if (playing && active) 1f else 0f, tween(380)) }
+    LaunchedEffect(playing, active) {
+        if (!active) velocity.snapTo(0f)
+        else velocity.animateTo(if (playing) 1f else 0f, tween(380))
+    }
     LaunchedEffect(active, playing) {
         if (!active) return@LaunchedEffect
         var previous = withFrameNanos { it }
@@ -83,15 +92,18 @@ private fun rememberPlaybackAngle(playing: Boolean, visible: Boolean): State<Flo
     Box(modifier.shadow(if (playing) 7.dp else 2.dp, CircleShape, ambientColor = accent, spotColor = accent)
         .border(1.dp, accent.copy(alpha=.65f), CircleShape).padding(2.dp).clip(CircleShape)
         .graphicsLayer { rotationZ = angle.value }) {
-        fr.spotifeur.presentation.components.SmartImage(
-            model = song.albumArtUriString,
-            contentDescription = "Cover of ${song.title}", shape = CircleShape,
-            targetSize = coil.size.Size(150,150), modifier = Modifier.fillMaxSize())
+        Crossfade(HarshMotion.artworkKey(song.id, song.albumArtUriString), animationSpec = tween(420),
+            label = "Mini song artwork") { (_, uri) ->
+            fr.spotifeur.presentation.components.SmartImage(
+                model = uri, contentDescription = "Cover of ${song.title}", shape = CircleShape,
+                targetSize = coil.size.Size(150,150), modifier = Modifier.fillMaxSize())
+        }
     }
 }
 
 /** Reference-style circular art and luminous moving ring, keeping original album/swipe actions. */
 @Composable internal fun VinylArtwork(song: Song, playing: Boolean, visible: Boolean,
+    positionMs: () -> Long, durationMs: () -> Long,
     onOpenAlbum: () -> Unit, onSwipe: (Boolean) -> Unit, modifier: Modifier = Modifier) {
     val angle = rememberPlaybackAngle(playing, visible)
     val accent = LocalMaterialTheme.current.primary
@@ -102,17 +114,21 @@ private fun rememberPlaybackAngle(playing: Boolean, visible: Boolean): State<Flo
             .pointerInput(song.id) {
                 detectHorizontalDragGestures(onDragStart={drag=0f}, onHorizontalDrag={change,amount->change.consume();drag+=amount}, onDragEnd={if(kotlin.math.abs(drag)>60.dp.toPx())onSwipe(drag<0f)})
             }.clip(CircleShape).clickable(onClickLabel="Open album",onClick=onOpenAlbum)) {
-            Crossfade(song.albumArtUriString, animationSpec=tween(420), modifier=Modifier.fillMaxSize().clip(CircleShape)
-                .graphicsLayer { rotationZ = angle.value }, label="Actual song artwork") { uri ->
+            Crossfade(HarshMotion.artworkKey(song.id, song.albumArtUriString), animationSpec=tween(420), modifier=Modifier.fillMaxSize().clip(CircleShape)
+                .graphicsLayer { rotationZ = angle.value }, label="Actual song artwork") { (_, uri) ->
                 if (uri.isNullOrBlank()) Box(Modifier.fillMaxSize().background(LocalMaterialTheme.current.surfaceContainerHigh),contentAlignment=Alignment.Center) {
                     Icon(Icons.Rounded.MusicNote,song.title,Modifier.size(64.dp),tint=accent)
                 } else OptimizedAlbumArt(uri,song.title,Modifier.fillMaxSize())
             }
         }
-        Canvas(Modifier.fillMaxSize()) {
+        Canvas(Modifier.fillMaxSize().semantics {
+            contentDescription = "Song playback progress"
+            progressBarRangeInfo = ProgressBarRangeInfo(HarshMotion.progress(positionMs(), durationMs()), 0f..1f)
+        }) {
+            val progress = HarshMotion.progress(positionMs(), durationMs())
             val stroke=4.dp.toPx(); val inset=stroke*1.2f
             drawArc(accent.copy(alpha=.16f),0f,360f,false,topLeft=Offset(inset,inset),size=Size(size.width-inset*2,size.height-inset*2),style=Stroke(1.dp.toPx()))
-            drawArc(Brush.sweepGradient(listOf(accent.copy(alpha=.04f),accent,Color.White,accent)),angle.value-90f,258f,false,
+            drawArc(Brush.sweepGradient(listOf(accent.copy(alpha=.4f),accent,Color.White,accent)), -90f, progress * 360f, false,
                 topLeft=Offset(inset,inset),size=Size(size.width-inset*2,size.height-inset*2),style=Stroke(stroke,cap=StrokeCap.Round))
         }
     }
