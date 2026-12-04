@@ -10,7 +10,7 @@ internal data class GitHubRelease(
     val apk: ReleaseApk?,
 ) {
     companion object {
-        const val REPOSITORY = "jean-voila/Spotifeur"
+        const val REPOSITORY = "Dev-Harshupadhyay/HARSH-MUSIC-PLAYER-APK"
         const val LATEST_PAGE = "https://github.com/$REPOSITORY/releases/latest"
         const val API = "https://api.github.com/repos/$REPOSITORY/releases"
 
@@ -32,7 +32,7 @@ internal data class GitHubRelease(
                 ReleaseApk(name, url, asset.optLong("size", -1), digest?.substringAfter(':')?.lowercase())
             }
             // Never guess between split builds, alternative signing keys or architectures.
-            val expected = "Spotifeur-v${Version.parse(tag)}.apk"
+            val expected = "HARSH-MUSIC-v${Version.parse(tag)}-debug.apk"
             val apk = apks.singleOrNull { it.name.equals(expected, ignoreCase = true) }
                 ?: apks.singleOrNull()
             return GitHubRelease(tag, root.optString("body").takeUnless { it == "null" }.orEmpty(), page, apk)
@@ -63,7 +63,7 @@ internal class Version private constructor(private val parts: List<Long>) : Comp
 
     companion object {
         fun parse(value: String): Version? {
-            val normalized = value.trim().removePrefix("v").removePrefix("V")
+            val normalized = value.trim().removePrefix("harsh-").removePrefix("v").removePrefix("V")
             if (!normalized.matches(Regex("[0-9]+(\\.[0-9]+)*"))) return null
             val parts = normalized.split('.').map { it.toLongOrNull() ?: return null }
             return Version(parts)

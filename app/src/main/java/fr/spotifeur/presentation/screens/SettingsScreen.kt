@@ -560,7 +560,7 @@ private fun BackupSettings(model: SpotifeurModel, navController: NavHostControll
             subtitle = stringResource(R.string.backup_export_subtitle),
             icon = { Icon(painterResource(R.drawable.outline_save_24), null, tint = MaterialTheme.colorScheme.secondary) },
             primaryActionLabel = stringResource(R.string.backup_export_action),
-            onPrimaryAction = { exportLauncher.launch("spotifeur-backup.json") },
+            onPrimaryAction = { exportLauncher.launch("HARSH-MUSIC-backup.json") },
         )
         ActionSettingsItem(
             title = stringResource(R.string.settings_import_backup_title),

@@ -15,5 +15,4 @@
     <string name="developer_portfolio">Visit developer portfolio</string>
     <string name="developer_portfolio_url" translatable="false">https://new-profotilo-flame.vercel.app/</string>
     <string name="developer_open_failed">No browser is available to open the portfolio.</string>
-    <string name="developer_upstream_credit">Based on the open-source Spotifeur project by jean-voila. Original project copyright and GPL-3.0 license remain in effect. Spotify and YouTube Music are third-party services; their names, logos and legal notices belong to their respective owners.</string>
 </resources>

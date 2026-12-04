@@ -45,7 +45,7 @@ internal fun UpdatePrompt() {
                 .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
                 .putExtra(Intent.EXTRA_NOT_UNKNOWN_SOURCE, true)
                 .putExtra(Intent.EXTRA_RETURN_RESULT, true)
-            intent.clipData = ClipData.newRawUri("Spotifeur update", uri)
+            intent.clipData = ClipData.newRawUri("HARSH MUSIC update", uri)
             installer.launch(intent)
         } catch (_: Exception) { updater.installerFailed() }
     }
@@ -80,7 +80,7 @@ internal fun UpdatePrompt() {
         title = { Text(stringResource(title)) },
         text = {
             Column(Modifier.heightIn(max = 420.dp).verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(14.dp)) {
-                if (release != null) Text("Spotifeur ${release.tag}", style = MaterialTheme.typography.titleMedium)
+                if (release != null) Text("HARSH MUSIC ${release.tag}", style = MaterialTheme.typography.titleMedium)
                 when (val current = state) {
                     is UpdateState.Available, is UpdateState.Notes -> {
                         if (state is UpdateState.Available) Text(stringResource(R.string.update_installed, BuildConfig.VERSION_NAME))

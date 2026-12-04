@@ -6,6 +6,21 @@ import org.junit.Assert.*
 import org.junit.Test
 
 class GitHubReleaseTest {
+    @Test fun acceptsForkTagAndRejectsOriginalDistributionAssets() {
+        val fork = release(asset("HARSH-MUSIC-v1.8.1-debug.apk"))
+            .put("tag_name", "harsh-v1.8.1")
+        assertEquals("1.8.1", Version.parse("harsh-v1.8.1").toString())
+        assertEquals(0, Version.parse("harsh-v1.8.1")!!.compareTo(Version.parse("1.8.1")!!))
+        assertNotNull(GitHubRelease.parse(fork.toString())!!.apk)
+        assertNull(GitHubRelease.parse(release(asset("app.apk").put("browser_download_url",
+            "https://github.com/jean-voila/Spotifeur/releases/download/v1.8.1/app.apk")).toString())!!.apk)
+    }
+
+    @Test fun updaterIsRestrictedToHarshRepository() {
+        assertEquals("Dev-Harshupadhyay/HARSH-MUSIC-PLAYER-APK", GitHubRelease.REPOSITORY)
+        assertEquals("https://github.com/Dev-Harshupadhyay/HARSH-MUSIC-PLAYER-APK/releases/latest", GitHubRelease.LATEST_PAGE)
+    }
+
     @Test fun comparesVersionsNumericallyAndPadsMissingComponents() {
         assertTrue(Version.parse("v1.10.0")!! > Version.parse("1.9.9")!!)
         assertTrue(Version.parse("v2")!! > Version.parse("1.99.99")!!)
@@ -17,9 +32,9 @@ class GitHubReleaseTest {
     }
 
     @Test fun selectsReleaseApkInsteadOfChecksumsAndRendersNotes() {
-        val apk = asset("Spotifeur-v1.3.0.apk").put("digest", "sha256:" + "ab".repeat(32))
-        val release = GitHubRelease.parse(release(apk, asset("Spotifeur-v1.3.0.apk.sha256")).toString())!!
-        assertEquals("Spotifeur-v1.3.0.apk", release.apk!!.name)
+        val apk = asset("HARSH-MUSIC-v1.3.0-debug.apk").put("digest", "sha256:" + "ab".repeat(32))
+        val release = GitHubRelease.parse(release(apk, asset("HARSH-MUSIC-v1.3.0-debug.apk.sha256")).toString())!!
+        assertEquals("HARSH-MUSIC-v1.3.0-debug.apk", release.apk!!.name)
         assertEquals("ab".repeat(32), release.apk!!.sha256)
         assertEquals("## Added\n- Updates", release.notes)
     }
@@ -32,11 +47,11 @@ class GitHubReleaseTest {
 
     @Test fun neverDownloadsFromAnotherRepositoryOrUntrustedUrl() {
         listOf(
-            "http://github.com/jean-voila/Spotifeur/releases/download/v1.3.0/app.apk",
-            "https://github.com.evil.test/jean-voila/Spotifeur/releases/download/v1.3.0/app.apk",
+            "http://github.com/Dev-Harshupadhyay/HARSH-MUSIC-PLAYER-APK/releases/download/v1.3.0/app.apk",
+            "https://github.com.evil.test/Dev-Harshupadhyay/HARSH-MUSIC-PLAYER-APK/releases/download/v1.3.0/app.apk",
             "https://github.com/attacker/Spotifeur/releases/download/v1.3.0/app.apk",
-            "https://github.com/jean-voila/Spotifeur-other/releases/download/v1.3.0/app.apk",
-            "https://github.com:444/jean-voila/Spotifeur/releases/download/v1.3.0/app.apk",
+            "https://github.com/Dev-Harshupadhyay/HARSH-MUSIC-PLAYER-APK-other/releases/download/v1.3.0/app.apk",
+            "https://github.com:444/Dev-Harshupadhyay/HARSH-MUSIC-PLAYER-APK/releases/download/v1.3.0/app.apk",
         ).forEach { url ->
             assertNull(url, GitHubRelease.parse(release(asset("app.apk").put("browser_download_url", url)).toString())!!.apk)
         }
@@ -45,7 +60,7 @@ class GitHubReleaseTest {
     @Test fun rejectsBadDigestsAndDoesNotGuessBetweenAlternativeBuilds() {
         assertNull(GitHubRelease.parse(release(asset("app.apk").put("digest", "sha256:abc")).toString())!!.apk)
         assertNull(GitHubRelease.parse(release(asset("arm.apk"), asset("x86.apk")).toString())!!.apk)
-        assertEquals("Spotifeur-v1.3.0.apk", GitHubRelease.parse(release(asset("arm.apk"), asset("Spotifeur-v1.3.0.apk")).toString())!!.apk!!.name)
+        assertEquals("HARSH-MUSIC-v1.3.0-debug.apk", GitHubRelease.parse(release(asset("arm.apk"), asset("HARSH-MUSIC-v1.3.0-debug.apk")).toString())!!.apk!!.name)
         assertNull(GitHubRelease.parse(release(asset("app.apk").put("state", "new")).toString())!!.apk)
     }
 
@@ -57,9 +72,9 @@ class GitHubReleaseTest {
 
     private fun release(vararg assets: JSONObject) = JSONObject().put("tag_name", "v1.3.0")
         .put("body", "## Added\n- Updates").put("draft", false).put("prerelease", false)
-        .put("html_url", "https://github.com/jean-voila/Spotifeur/releases/tag/v1.3.0")
+        .put("html_url", "https://github.com/Dev-Harshupadhyay/HARSH-MUSIC-PLAYER-APK/releases/tag/v1.3.0")
         .put("assets", JSONArray(assets.toList()))
 
     private fun asset(name: String) = JSONObject().put("name", name).put("size", 12345)
-        .put("browser_download_url", "https://github.com/jean-voila/Spotifeur/releases/download/v1.3.0/$name")
+        .put("browser_download_url", "https://github.com/Dev-Harshupadhyay/HARSH-MUSIC-PLAYER-APK/releases/download/v1.3.0/$name")
 }
