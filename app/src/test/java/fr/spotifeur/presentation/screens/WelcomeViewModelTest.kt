@@ -52,4 +52,25 @@ class WelcomeViewModelTest {
         assertFalse(WelcomeViewModel(SavedStateHandle()).popupDismissed.value)
     }
 
+
+    @Test fun hiddenPopupPreferenceIsSnapshottedOncePerLaunch() {
+        val launch = WelcomeViewModel(SavedStateHandle())
+        launch.initializePopup(true)
+        assertTrue(launch.popupDismissed.value)
+        launch.initializePopup(false)
+        assertTrue(launch.popupDismissed.value)
+    }
+
+    @Test fun reenabledPopupAppearsOnlyOnANewLaunch() {
+        val launch = WelcomeViewModel(SavedStateHandle())
+        launch.initializePopup(false)
+        assertFalse(launch.popupDismissed.value)
+        launch.dismissPopup()
+        launch.initializePopup(false)
+        assertTrue(launch.popupDismissed.value)
+        val newLaunch = WelcomeViewModel(SavedStateHandle())
+        newLaunch.initializePopup(false)
+        assertFalse(newLaunch.popupDismissed.value)
+    }
+
 }

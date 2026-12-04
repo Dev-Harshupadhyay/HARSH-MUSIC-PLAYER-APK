@@ -85,9 +85,21 @@ internal object DiscoveryRules {
 }
 
 /** Discovery layer only: existing Spotify/YouTube playback, login and downloads are untouched. */
-class HomeDiscoveryRepository {
-    private val http = OkHttpClient.Builder().connectTimeout(5, TimeUnit.SECONDS)
+class HomeDiscoveryRepository : java.io.Closeable {
+    private val http = OkHttpClient.Builder().addInterceptor { chain ->
+        if (!NetworkMonitor.online.value) throw IOException("Offline")
+        chain.proceed(chain.request())
+    }.connectTimeout(5, TimeUnit.SECONDS)
         .readTimeout(12, TimeUnit.SECONDS).callTimeout(18, TimeUnit.SECONDS).build()
+
+    private val networkListener = NetworkMonitor.onConnectionsInvalidated { http.dispatcher.cancelAll() }
+
+    override fun close() {
+        networkListener.close()
+        http.dispatcher.cancelAll()
+        http.connectionPool.evictAll()
+        http.dispatcher.executorService.shutdown()
+    }
 
     suspend fun load(profile: HarshExperience): HomeSuggestions = coroutineScope {
         // Rotate a bounded set of seeds so larger preference lists are not permanently ignored.

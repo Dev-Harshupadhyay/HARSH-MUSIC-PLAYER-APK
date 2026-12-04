@@ -1,6 +1,6 @@
 # HARSH MUSIC · Personal Welcome & Discovery
 
-## New in v1.7.2 / harsh.2
+## New in v1.7.2 / harsh.3
 
 - A premium welcome popup after the animated launch screen, with **Don't show again** and **Get started**. The checkbox is stored on the phone; About can re-enable it for a future fresh launch.
 - Explicit **English | हिन्दी** chips: each button selects its own language and highlights the active choice. The selection is remembered for HARSH MUSIC's welcome, setup, discovery and About text.

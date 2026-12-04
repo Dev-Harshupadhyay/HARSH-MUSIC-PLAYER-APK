@@ -11,7 +11,7 @@ OUT.mkdir(parents=True, exist_ok=True)
 for old in [*OUT.glob('*.png'), *OUT.glob('smoke-results.json')]:
     old.unlink()
 PKG = 'fr.spotifeur'
-results = {}
+results = {'source_revision': subprocess.check_output(['git', 'rev-parse', 'HEAD'], text=True).strip()}
 
 
 def adb(*args):
@@ -131,6 +131,14 @@ try:
     assert click_text('English', exact=True), 'Explicit English chip not found'
     assert profile()['language'] == 'en', 'English chip did not select English'
     shot('about-harsh')
+    assert click_text('Show welcome message on fresh launches', scroll=True, exact=True)
+    assert profile()['hideWelcome'] is False
+    assert not any('Get started' == n.get('text', '') for n in nodes()), 'Popup interrupted internal navigation'
+    assert click_text('Show welcome message on fresh launches', exact=True)
+    assert profile()['hideWelcome'] is True
+    results['re_enabling_popup_applies_only_on_next_fresh_launch'] = True
+    for _ in range(3):
+        adb('shell', 'input', 'swipe', '240', '300', '240', '830', '300')
     assert click_text('हिन्दी', exact=True), 'Explicit Hindi chip not found in About'
     assert profile()['language'] == 'hi'
     shot('about-harsh-hindi')

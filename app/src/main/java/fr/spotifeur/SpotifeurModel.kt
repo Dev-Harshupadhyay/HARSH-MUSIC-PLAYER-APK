@@ -1369,6 +1369,7 @@ class SpotifeurModel(private val app: Application) : AndroidViewModel(app) {
     fun clearDiagnostics() = fr.spotifeur.data.diagnostics.DiagnosticLog.clear()
 
     override fun onCleared() {
+        homeDiscoveryRepository.close()
         spotifyPlaylists.close()
         player.close()
     }

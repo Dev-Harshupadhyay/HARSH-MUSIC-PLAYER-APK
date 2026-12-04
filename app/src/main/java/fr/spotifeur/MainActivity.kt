@@ -44,7 +44,8 @@ class MainActivity : ComponentActivity() {
             val model: SpotifeurModel = viewModel()
             val experience by model.experience.state.collectAsStateWithLifecycle()
             val popupDismissed by welcome.popupDismissed.collectAsStateWithLifecycle()
-            val startupReady = welcomeComplete && (experience.hideWelcome || popupDismissed) && experience.setupComplete
+            val startupReady = welcomeComplete && popupDismissed && experience.setupComplete
+            LaunchedEffect(Unit) { welcome.initializePopup(experience.hideWelcome) }
             LaunchedEffect(experience.language) { welcome.selectLanguage(experience.hindi) }
             val settings by model.ui.settings.collectAsStateWithLifecycle()
             val downloads by model.ui.downloadCollections.collectAsStateWithLifecycle()

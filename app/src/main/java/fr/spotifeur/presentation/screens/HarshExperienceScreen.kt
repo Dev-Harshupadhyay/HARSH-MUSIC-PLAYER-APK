@@ -51,7 +51,7 @@ fun StartupExperience(model: SpotifeurModel, launch: WelcomeViewModel, content: 
         model.experience.update { it.copy(language = if (hindi) "hi" else "en") }
     }
     when {
-        !profile.hideWelcome && !dismissed -> {
+        !dismissed -> {
             Box(Modifier.fillMaxSize().background(Brush.verticalGradient(listOf(Color(0xFF08050E), Color(0xFF24103D)))))
             WelcomeMessage(profile.hindi, setLanguage, onContinue = { hide ->
                 model.experience.update { it.copy(hideWelcome = hide) }
@@ -60,7 +60,12 @@ fun StartupExperience(model: SpotifeurModel, launch: WelcomeViewModel, content: 
         }
         !profile.setupComplete -> Surface(Modifier.fillMaxSize()) {
             Column(Modifier.fillMaxSize().safeDrawingPadding().verticalScroll(rememberScrollState()).padding(24.dp)) {
-                ExperienceLanguageSelector(profile.hindi, setLanguage)
+                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
+                    ExperienceLanguageSelector(profile.hindi, setLanguage)
+                    TextButton(onClick = { model.experience.update { it.copy(setupComplete = true) } }) {
+                        Text(experienceString(R.string.hx_skip, R.string.hx_skip_hi, profile.hindi))
+                    }
+                }
                 ListeningProfileForm(profile,
                     onSave = { saved -> model.experience.update { saved.copy(setupComplete = true) } },
                     onSkip = { model.experience.update { it.copy(setupComplete = true) } })

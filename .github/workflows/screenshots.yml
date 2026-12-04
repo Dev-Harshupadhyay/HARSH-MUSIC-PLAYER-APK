@@ -11,6 +11,10 @@ on:
         description: Successful engine-free Build run ID for this source revision
         required: true
 
+concurrency:
+  group: harsh-ui-main
+  cancel-in-progress: true
+
 permissions:
   contents: write
   actions: read

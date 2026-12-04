@@ -53,6 +53,12 @@ class WelcomeViewModel(private val saved: SavedStateHandle) : ViewModel() {
     fun selectLanguage(hindi: Boolean) { saved["welcome_hindi"] = hindi }
     val popupDismissed = saved.getStateFlow("welcome_popup_dismissed", false)
     fun dismissPopup() { saved["welcome_popup_dismissed"] = true }
+    /** Snapshot the preference once per launch, never while navigating internal settings. */
+    fun initializePopup(hidden: Boolean) {
+        if (saved.get<Boolean>("welcome_popup_initialized") == true) return
+        saved["welcome_popup_initialized"] = true
+        saved["welcome_popup_dismissed"] = hidden
+    }
 }
 
 internal object WelcomeTiming {
