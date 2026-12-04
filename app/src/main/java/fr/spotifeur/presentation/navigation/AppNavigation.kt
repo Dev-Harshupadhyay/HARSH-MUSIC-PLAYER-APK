@@ -71,6 +71,7 @@ fun AppNavigation(
             popEnterTransition = { mainRootEnterTransition(initialState.destination.route, targetState.destination.route, aospSharedAxisPopEnter()) },
             popExitTransition = { mainRootExitTransition(initialState.destination.route, targetState.destination.route, aospSharedAxisPopExit()) },
         ) { LibraryScreen(model, navController, paddingValues) }
+        composable(Screen.Profile.route) { fr.spotifeur.presentation.screens.HarshProfileScreen(model, navController) }
         composable(Screen.Settings.route) { SettingsScreen(model, navController) }
         composable(Screen.History.route) { fr.spotifeur.presentation.screens.HistoryScreen(model, navController) }
         composable(Screen.GoogleSignIn.route) { fr.spotifeur.presentation.screens.GoogleSignInScreen(model, navController) }

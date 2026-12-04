@@ -78,6 +78,10 @@ fun AnimatedPlaybackControls(
     iconSize: Dp = 32.dp,
 ) {
     val isPlaying = isPlayingProvider()
+    if (!fr.spotifeur.ui.theme.LocalHarshAppearance.current.classicArtwork) {
+        HarshTransportControls(isPlaying, onPrevious, onPlayPause, onNext, modifier)
+        return
+    }
     var lastClicked by remember { mutableStateOf<PlaybackButtonType?>(null) }
     var clickTrigger by remember { mutableStateOf(0) }
     val latestIsPlayingProvider by rememberUpdatedState(newValue = isPlayingProvider)

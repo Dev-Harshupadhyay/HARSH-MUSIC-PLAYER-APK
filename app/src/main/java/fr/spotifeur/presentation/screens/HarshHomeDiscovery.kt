@@ -25,6 +25,7 @@ import fr.spotifeur.SpotifeurModel
 import fr.spotifeur.data.FreshRelease
 import fr.spotifeur.data.Music
 import fr.spotifeur.data.model.toSong
+import fr.spotifeur.presentation.navigation.openMusic
 import fr.spotifeur.presentation.navigation.Screen
 import fr.spotifeur.presentation.navigation.navigateSafely
 import kotlinx.coroutines.CancellationException
@@ -47,23 +48,6 @@ internal fun HarshHomeDiscovery(model: SpotifeurModel, navController: NavHostCon
     }
     val forYou = experienceString(R.string.hx_for_you, R.string.hx_for_you_hi, hindi)
     Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
-        Surface(Modifier.fillMaxWidth().padding(horizontal = 14.dp), shape = RoundedCornerShape(28.dp),
-            color = MaterialTheme.colorScheme.secondaryContainer) {
-            Column(Modifier.padding(20.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                Text(experienceString(R.string.hx_home_title, R.string.hx_home_title_hi, hindi),
-                    style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold)
-                Text(experienceString(R.string.hx_home_body, R.string.hx_home_body_hi, hindi), style = MaterialTheme.typography.bodyMedium)
-                if (profile.musicLanguages.isNotEmpty() || profile.artists.isNotEmpty() || profile.moods.isNotEmpty()) {
-                    Text((profile.musicLanguages + profile.artists + profile.moods).joinToString(" · "), style = MaterialTheme.typography.labelMedium)
-                }
-                TextButton(onClick = { navController.navigateSafely(Screen.SettingsCategory.createRoute("music_preferences")) }) {
-                    Text(experienceString(R.string.hx_edit_taste, R.string.hx_edit_taste_hi, hindi))
-                }
-                TextButton(onClick = { model.refreshHomeSuggestions(force = true) }, enabled = !suggestions.loading && online && !settings.offlineMode) {
-                    Text(experienceString(R.string.hx_refresh, R.string.hx_refresh_hi, hindi))
-                }
-            }
-        }
         if (suggestions.offline) {
             Text(experienceString(R.string.hx_offline, R.string.hx_offline_hi, hindi), Modifier.padding(horizontal = 20.dp))
         } else {
@@ -73,8 +57,6 @@ internal fun HarshHomeDiscovery(model: SpotifeurModel, navController: NavHostCon
                     style = MaterialTheme.typography.bodySmall)
             }
             Text(forYou, Modifier.padding(horizontal = 20.dp), style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.SemiBold)
-            Text(experienceString(R.string.hx_for_you_source, R.string.hx_for_you_source_hi, hindi), Modifier.padding(horizontal = 20.dp),
-                style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
             if (suggestions.tracks.isNotEmpty()) LazyRow(contentPadding = PaddingValues(horizontal = 14.dp), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                 items(suggestions.tracks, key = Music::id) { track ->
                     ShelfCoverCard(track, model.ui, Modifier.width(160.dp), onClick = {
@@ -85,10 +67,26 @@ internal fun HarshHomeDiscovery(model: SpotifeurModel, navController: NavHostCon
                 if (suggestions.tracksFailed) R.string.hx_songs_failed else R.string.hx_songs_empty,
                 if (suggestions.tracksFailed) R.string.hx_songs_failed_hi else R.string.hx_songs_empty_hi, hindi), Modifier.padding(horizontal = 20.dp))
 
+            if (suggestions.charts.isNotEmpty()) {
+                Text(hr("Charts", "चार्ट्स"), Modifier.padding(horizontal = 20.dp), style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.SemiBold)
+                LazyRow(contentPadding = PaddingValues(horizontal = 14.dp), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                    items(suggestions.charts, key = Music::id) { track ->
+                        ShelfCoverCard(track, model.ui, Modifier.width(152.dp), onClick = {
+                            model.ui.playSongs(suggestions.charts.map { it.toSong() }, track.toSong(), "Charts")
+                        }, onLongClick = { onOptions(track) })
+                    }
+                }
+            }
+            if (suggestions.playlists.isNotEmpty()) {
+                Text(hr("Playlists to explore", "प्लेलिस्ट खोजें"), Modifier.padding(horizontal = 20.dp), style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.SemiBold)
+                LazyRow(contentPadding = PaddingValues(horizontal = 14.dp), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                    items(suggestions.playlists, key = Music::id) { playlist ->
+                        ShelfCoverCard(playlist, model.ui, Modifier.width(152.dp), onClick = { navController.openMusic(model.ui, playlist) }, onLongClick = { onOptions(playlist) })
+                    }
+                }
+            }
             Text(experienceString(R.string.hx_recent_releases, R.string.hx_recent_releases_hi, hindi), Modifier.padding(horizontal = 20.dp),
                 style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.SemiBold)
-            Text(experienceString(R.string.hx_releases_source, R.string.hx_releases_source_hi, hindi), Modifier.padding(horizontal = 20.dp),
-                style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
             if (suggestions.releases.isNotEmpty()) LazyRow(contentPadding = PaddingValues(horizontal = 14.dp), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                 items(suggestions.releases, key = FreshRelease::id) { release ->
                     Card(onClick = { selectedRelease = release }, modifier = Modifier.width(168.dp), shape = RoundedCornerShape(24.dp)) {

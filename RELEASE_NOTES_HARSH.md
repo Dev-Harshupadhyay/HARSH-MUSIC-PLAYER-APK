@@ -1,23 +1,18 @@
-# HARSH MUSIC · Personal Welcome & Discovery
+# HARSH MUSIC · Green & Anime
 
-## New in v1.7.2 / harsh.3
+Existing Android app redesign; no replacement music engines or fabricated catalogue tracks.
 
-- A premium welcome popup after the animated launch screen, with **Don't show again** and **Get started**. The checkbox is stored on the phone; About can re-enable it for a future fresh launch.
-- Explicit **English | हिन्दी** chips: each button selects its own language and highlights the active choice. The selection is remembered for HARSH MUSIC's welcome, setup, discovery and About text.
-- Skippable first-run music-language, favourite-artist and mood setup; editable through **Settings → Music preferences**.
-- Home shows live preference-seeded YouTube Music results. Existing playlists, pins, downloads, local files, lyrics and playback code remain in place.
-- Recent-release metadata from the **Apple iTunes India catalogue**, filtered to real dated entries within the last 90 days and sorted newest first. This is a catalogue subset, not an exhaustive/global latest-song chart. Empty/offline/service-error states are honest.
-- Tapping release metadata finds existing YouTube Music recordings; the user chooses a result. Metadata is never passed to playback as a fabricated URI.
-- **Settings → About HARSH MUSIC** introduces Harsh Upadhyay, explains the app and retains upstream/service attribution.
+- Default Anime Dark, Anime Light, Green Light and optional Green Dark; persistent identity across screens/dialogs. Green selection initially chooses light mode.
+- First-use welcome and skippable music taste setup; completed onboarding bypasses the intro on subsequent launches. Existing data is retained.
+- Compact search, fixed original anime Home banner, actual recommendations, catalogue charts/playlists when available, recent history, local music and actual date-ordered Recently Added.
+- Dynamic song/embedded local artwork in a vinyl presentation. Real playback controls, resume-preserving rotation, playback-state decorative waveform. Original carousel remains selectable in Appearance.
+- Functional Profile tab using existing settings/history routes and the same shared player instance.
+- Developer website, optional UPI deep link and payment QR for pmharsh@fam, with Copy UPI ID and external-app fallback. No UPI PIN collection or invented payment confirmation. Verify recipient in your UPI app.
 
-## Build and installation
+Catalogue labels: ordinary preference-search results are not labelled trending. The chart shelf uses YouTube Music charts and playlist discovery is not claimed as a verified popularity ranking. The dated recent-release shelf remains a matching 90-day iTunes India subset, not a complete latest-song chart.
 
-ARM64 Android 8.0+. This is a signed debug-variant APK, published only after assembly, unit tests, lint and signature verification succeed. The original native Spotify runtime remains included unchanged from the checksum-verified upstream v1.7.1 carrier.
+GPL and original copyright/service notices remain in the source and repository credits. Original native runtime is checksum-pinned and unchanged.
 
-**Important:** debug signing certificates from different GitHub runner builds may differ. If Android reports a signature conflict with your previous installation, export a backup before replacing it. Uninstalling deletes app-private data/downloads. This APK is not represented as a seamless, same-certificate production update.
+ARM64 Android 8.0+. Runner-generated debug signing certificate may differ from previous builds. Back up before uninstalling conflicting installations; uninstallation deletes private data/downloads.
 
-## Privacy and scope
-
-Optional music preferences are saved locally. Selected music-language/artist/mood terms are used in YouTube Music and Apple iTunes discovery queries. No name/email is required, and this feature does not upload listening history. Existing account/provider requirements still apply.
-
-Original app copyright, GPL-3.0 license and third-party service notices remain intact. This customization does not claim authorship of the original Spotifeur app or its engines. Physical-device streaming/account testing is not implied by a successful build.
+Build and smoke evidence is recorded in the current repository VERIFICATION.md when available. Physical-device Spotify streaming, Bluetooth, lockscreen and donation settlement must not be assumed tested from JVM/emulator results.

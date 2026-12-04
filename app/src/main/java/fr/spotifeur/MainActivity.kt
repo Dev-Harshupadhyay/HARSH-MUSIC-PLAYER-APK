@@ -45,7 +45,11 @@ class MainActivity : ComponentActivity() {
             val experience by model.experience.state.collectAsStateWithLifecycle()
             val popupDismissed by welcome.popupDismissed.collectAsStateWithLifecycle()
             val startupReady = welcomeComplete && popupDismissed && experience.setupComplete
-            LaunchedEffect(Unit) { welcome.initializePopup(experience.hideWelcome) }
+            LaunchedEffect(Unit) {
+                welcome.initializePopup(experience.hideWelcome || (experience.setupComplete && !experience.welcomeRequested))
+                if (experience.setupComplete && !experience.welcomeRequested) welcome.finishStartup()
+                if (experience.welcomeRequested) model.experience.update { it.copy(welcomeRequested = false) }
+            }
             LaunchedEffect(experience.language) { welcome.selectLanguage(experience.hindi) }
             val settings by model.ui.settings.collectAsStateWithLifecycle()
             val downloads by model.ui.downloadCollections.collectAsStateWithLifecycle()
@@ -75,12 +79,7 @@ class MainActivity : ComponentActivity() {
                     }
                 }
             }
-            val dark = when (settings.themeMode) {
-                AppSettings.THEME_LIGHT -> false
-                AppSettings.THEME_DARK -> true
-                else -> isSystemInDarkTheme()
-            }
-            SpotifeurTheme(darkTheme = dark) {
+            SpotifeurTheme(darkTheme = experience.dark, appearance = experience) {
                 val qualityRevision by model.ui.qualityRevision.collectAsStateWithLifecycle()
                 val quality = remember(settings.showQualityInLists, qualityRevision) {
                     { song: Song -> if (settings.showQualityInLists) model.ui.qualityOf(song) else null }

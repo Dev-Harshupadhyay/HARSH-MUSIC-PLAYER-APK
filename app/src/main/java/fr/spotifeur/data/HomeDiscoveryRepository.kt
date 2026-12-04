@@ -25,6 +25,10 @@ data class FreshRelease(val id: String, val title: String, val artist: String, v
 data class HomeSuggestions(
     val tracks: List<Music> = emptyList(),
     val releases: List<FreshRelease> = emptyList(),
+    val charts: List<Music> = emptyList(),
+    val chartTitle: String = "Charts",
+    val playlists: List<Music> = emptyList(),
+    val exploreFailed: Boolean = false,
     val loading: Boolean = false,
     val offline: Boolean = false,
     val tracksFailed: Boolean = false,
@@ -118,9 +122,12 @@ class HomeDiscoveryRepository : java.io.Closeable {
                 }
             }
         } }
+        val explore = async(Dispatchers.IO) { attempt { HomeExploreParser.fetch() } }
         val tracks = songs.map { it.await() }
         val releases = dated.map { it.await() }
-        DiscoveryRules.combine(tracks, releases)
+        val extra = explore.await()
+        DiscoveryRules.combine(tracks, releases).copy(charts = extra?.charts.orEmpty(),
+            chartTitle = extra?.chartTitle ?: "Charts", playlists = extra?.playlists.orEmpty(), exploreFailed = extra == null)
     }
 
     private fun <T> attempt(block: () -> T): T? = try { block() }

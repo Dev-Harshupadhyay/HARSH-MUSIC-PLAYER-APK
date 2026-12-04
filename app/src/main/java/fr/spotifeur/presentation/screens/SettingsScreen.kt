@@ -29,6 +29,7 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.ui.res.painterResource
 import androidx.compose.material.icons.rounded.Restore
+import androidx.compose.material.icons.rounded.Favorite
 import androidx.compose.material.icons.rounded.Home
 import androidx.compose.material.icons.rounded.Tune
 import androidx.compose.foundation.layout.asPaddingValues
@@ -104,7 +105,7 @@ import kotlinx.coroutines.withContext
 
 @OptIn(ExperimentalMaterial3Api::class, ExperimentalMaterial3ExpressiveApi::class)
 @Composable
-private fun SettingsScaffold(title: String, navController: NavHostController, content: @Composable ColumnScope.() -> Unit) {
+internal fun SettingsScaffold(title: String, navController: NavHostController, content: @Composable ColumnScope.() -> Unit) {
     val scrollBehavior = TopAppBarDefaults.exitUntilCollapsedScrollBehavior()
     Scaffold(
         modifier = Modifier.nestedScroll(scrollBehavior.nestedScrollConnection),
@@ -189,6 +190,7 @@ fun SettingsScreen(model: SpotifeurModel, navController: NavHostController) {
             Icons.Rounded.Download) { fr.spotifeur.update.AppUpdater.get(context).check(manual = true) }
         CategoryRow(experienceString(R.string.hx_about_title, R.string.hx_about_title_hi, experience.hindi),
             experienceString(R.string.hx_about_subtitle, R.string.hx_about_subtitle_hi, experience.hindi), Icons.Rounded.BugReport) { open("about_harsh") }
+        CategoryRow(stringResource(R.string.hr_support), stringResource(R.string.hr_support_hint), Icons.Rounded.Favorite) { open("support_harsh") }
         CategoryRow(stringResource(R.string.developer_title), stringResource(R.string.developer_subtitle),
             Icons.Rounded.BugReport) { open("developer") }
         CategoryRow(stringResource(R.string.diagnostics_title), stringResource(R.string.diagnostics_subtitle),
@@ -200,6 +202,7 @@ fun SettingsScreen(model: SpotifeurModel, navController: NavHostController) {
 fun SettingsCategoryScreen(model: SpotifeurModel, navController: NavHostController, category: String) {
     when (category) {
         "appearance" -> AppearanceSettings(model, navController)
+        "support_harsh" -> HarshSupportSettings(navController)
         "playback" -> PlaybackSettings(model, navController)
         "behavior" -> BehaviorSettings(model, navController)
         "storage" -> StorageSettings(model, navController)
@@ -222,6 +225,7 @@ private fun AppearanceSettings(model: SpotifeurModel, navController: NavHostCont
     val context = LocalContext.current
     val update = ui::updateSettings
     SettingsScaffold(stringResource(R.string.settings_category_appearance_title), navController) {
+        HarshAppearanceSettings(model)
         SettingsSection(title = stringResource(R.string.settings_global_theme_section), icon = {}) {
             ThemeSelectorItem(
                 label = stringResource(R.string.settings_app_language_title), description = "",
@@ -232,17 +236,6 @@ private fun AppearanceSettings(model: SpotifeurModel, navController: NavHostCont
                 selectedKey = s.language,
                 onSelectionChanged = { key -> update { it.copy(language = key) }; AppLocales.apply(context, key) },
                 leadingIcon = { Icon(Icons.Outlined.Language, null, tint = MaterialTheme.colorScheme.secondary) },
-            )
-            ThemeSelectorItem(
-                label = stringResource(R.string.settings_app_theme_title), description = "",
-                options = mapOf(
-                    AppSettings.THEME_SYSTEM to stringResource(R.string.settings_language_system),
-                    AppSettings.THEME_LIGHT to stringResource(R.string.settings_theme_light),
-                    AppSettings.THEME_DARK to stringResource(R.string.settings_theme_dark),
-                ),
-                selectedKey = s.themeMode,
-                onSelectionChanged = { key -> update { it.copy(themeMode = key) } },
-                leadingIcon = { Icon(Icons.Outlined.LightMode, null, tint = MaterialTheme.colorScheme.secondary) },
             )
             SwitchSettingItem(stringResource(R.string.settings_smooth_corners_title), stringResource(R.string.settings_smooth_corners_subtitle), s.useSmoothCorners, { v -> update { it.copy(useSmoothCorners = v) } }, leadingIcon = { Icon(painterResource(R.drawable.rounded_rounded_corner_24), null, tint = MaterialTheme.colorScheme.secondary) })
             SwitchSettingItem(stringResource(R.string.settings_disable_blur_all_over_title), stringResource(R.string.settings_disable_blur_all_over_subtitle), s.disableBlur, { v -> update { it.copy(disableBlur = v) } }, leadingIcon = { Icon(Icons.Rounded.BlurOff, null, tint = MaterialTheme.colorScheme.secondary) })
@@ -507,7 +500,7 @@ private fun DiagnosticsSettings(model: SpotifeurModel, navController: NavHostCon
             onPrimaryAction = {
                 val text = report ?: return@ActionSettingsItem
                 val send = android.content.Intent(android.content.Intent.ACTION_SEND).setType("text/plain")
-                    .putExtra(android.content.Intent.EXTRA_SUBJECT, "Spotifeur diagnostic report")
+                    .putExtra(android.content.Intent.EXTRA_SUBJECT, "HARSH MUSIC diagnostic report")
                     .putExtra(android.content.Intent.EXTRA_TEXT, text)
                 context.startActivity(android.content.Intent.createChooser(send, chooser))
             },
@@ -515,7 +508,7 @@ private fun DiagnosticsSettings(model: SpotifeurModel, navController: NavHostCon
             onSecondaryAction = {
                 val text = report ?: return@ActionSettingsItem
                 context.getSystemService(android.content.ClipboardManager::class.java)
-                    ?.setPrimaryClip(android.content.ClipData.newPlainText("Spotifeur diagnostic report", text))
+                    ?.setPrimaryClip(android.content.ClipData.newPlainText("HARSH MUSIC diagnostic report", text))
                 Toast.makeText(context, copied, Toast.LENGTH_SHORT).show()
             },
             enabled = report != null,
@@ -765,8 +758,6 @@ private fun DeveloperSettings(navController: NavHostController) {
                 }
             }
         }
-        Text(stringResource(R.string.developer_upstream_credit), Modifier.padding(16.dp),
-            style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
     }
 }
 
@@ -796,11 +787,9 @@ private fun AboutHarshSettings(model: SpotifeurModel, navController: NavHostCont
             Text(experienceString(R.string.hx_about_app_body, R.string.hx_about_app_body_hi, hindi), Modifier.padding(16.dp))
         }
         SwitchSettingItem(experienceString(R.string.hx_show_popup, R.string.hx_show_popup_hi, hindi),
-            experienceString(R.string.hx_show_popup_description, R.string.hx_show_popup_description_hi, hindi), !profile.hideWelcome,
-            { show -> model.experience.update { it.copy(hideWelcome = !show) } })
+            experienceString(R.string.hx_show_popup_description, R.string.hx_show_popup_description_hi, hindi), profile.welcomeRequested,
+            { show -> model.experience.update { it.copy(hideWelcome = !show, welcomeRequested = show) } })
         CategoryRow(stringResource(R.string.developer_portfolio), stringResource(R.string.developer_subtitle),
             Icons.AutoMirrored.Rounded.ArrowForward) { navController.navigateSafely(Screen.SettingsCategory.createRoute("developer")) }
-        Text(stringResource(R.string.developer_upstream_credit), Modifier.padding(16.dp), style = MaterialTheme.typography.bodySmall,
-            color = MaterialTheme.colorScheme.onSurfaceVariant)
     }
 }

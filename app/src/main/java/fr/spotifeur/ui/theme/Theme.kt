@@ -107,13 +107,16 @@ val LightColorScheme = lightColorScheme(
 )
 
 @Composable
+@OptIn(androidx.compose.material3.ExperimentalMaterial3Api::class)
 fun SpotifeurTheme(
     darkTheme: Boolean = isSystemInDarkTheme(),
     colorSchemePairOverride: ColorSchemePair? = null,
+    appearance: fr.spotifeur.data.preferences.HarshExperience? = null,
     content: @Composable () -> Unit
 ) {
     val context = LocalContext.current
-    val finalColorScheme = when {
+    val targetColorScheme = when {
+        appearance != null -> harshColorScheme(appearance)
         colorSchemePairOverride == null && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S -> {
             // Tema dinámico del sistema como prioridad si no hay override
             try {
@@ -136,12 +139,13 @@ fun SpotifeurTheme(
         else -> LightColorScheme.deepControlsForLight()
     }
 
+    val finalColorScheme = fr.spotifeur.presentation.components.scoped.rememberBatchAnimatedColorScheme(targetColorScheme)
     SpotifeurStatusBarStyle(
         color = finalColorScheme.background,
         navigationColor = finalColorScheme.background
     )
 
-    CompositionLocalProvider(LocalSpotifeurDarkTheme provides darkTheme) {
+    CompositionLocalProvider(LocalSpotifeurDarkTheme provides darkTheme, LocalHarshAppearance provides (appearance ?: fr.spotifeur.data.preferences.HarshExperience()), androidx.compose.material3.LocalRippleConfiguration provides androidx.compose.material3.RippleConfiguration(color = finalColorScheme.primary)) {
         MaterialTheme(
             colorScheme = finalColorScheme,
             typography = Typography,

@@ -26,6 +26,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
@@ -622,7 +623,7 @@ fun FullPlayerContent(
                     title = {
                         Text(
                             modifier = Modifier.padding(start = 18.dp),
-                            text = stringResource(R.string.player_now_playing),
+                            text = "HARSH MUSIC",
                             maxLines = 1,
                             overflow = TextOverflow.Ellipsis,
                             style = MaterialTheme.typography.labelLargeEmphasized,
@@ -834,6 +835,14 @@ private fun FullPlayerAlbumCoverSection(
     onAlbumClick: (Song) -> Unit,
     modifier: Modifier = Modifier
 ) {
+    if (!fr.spotifeur.ui.theme.LocalHarshAppearance.current.classicArtwork) {
+        VinylArtwork(song, isPlayingProvider(), currentSheetState == PlayerSheetState.EXPANDED && expansionFractionProvider() > .9f,
+            onOpenAlbum = { onAlbumClick(song) }, onSwipe = { next ->
+                val target = currentMediaItemIndex + if (next) 1 else -1
+                currentPlaybackQueue.getOrNull(target)?.let { onSongSelected(it, target) }
+            }, modifier = modifier)
+        return
+    }
     val shouldDelay = loadingTweaks.delayAll || loadingTweaks.delayAlbumCarousel
     val shouldApplyPausedScale = !isPlayingProvider() && !playWhenReadyProvider()
     // Use a short deterministic tween instead of spring(StiffnessLow). The original
@@ -1005,6 +1014,7 @@ private fun FullPlayerControlsSection(
                 onRepeatToggle = onRepeatToggle,
                 onFavoriteToggle = onFavoriteToggle
             )
+            HarshWaveform(isPlayingProvider(), currentSheetState == PlayerSheetState.EXPANDED)
         }
     }
 }
@@ -1180,7 +1190,9 @@ private fun FullPlayerPortraitContent(
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.SpaceAround
     ) {
-        albumCoverSection(Modifier)
+        Box(Modifier.weight(1f).fillMaxWidth(), contentAlignment = Alignment.Center) {
+            albumCoverSection(Modifier.fillMaxHeight().aspectRatio(1f))
+        }
 
         Column(
             modifier = Modifier.fillMaxWidth(),

@@ -110,6 +110,7 @@ private const val COLLAGE_MINIMUM = 3
 @OptIn(ExperimentalMaterial3Api::class, ExperimentalMaterial3ExpressiveApi::class)
 @Composable
 fun HomeScreen(model: SpotifeurModel, navController: NavHostController, paddingValues: PaddingValues) {
+    val hindi = fr.spotifeur.ui.theme.LocalHarshAppearance.current.hindi
     val ui = model.ui
     val pins by model.pins.collectAsStateWithLifecycle()
     val downloads by ui.downloadCollections.collectAsStateWithLifecycle()
@@ -123,6 +124,10 @@ fun HomeScreen(model: SpotifeurModel, navController: NavHostController, paddingV
     val artistsTitle = stringResource(R.string.home_artists)
     val recent by model.recent.collectAsStateWithLifecycle()
     val localFiles by model.localTracks.collectAsStateWithLifecycle()
+    val context = androidx.compose.ui.platform.LocalContext.current
+    val recentlyAdded by androidx.compose.runtime.produceState(emptyList<Music>(), localFiles) {
+        value = fr.spotifeur.data.recentLocalMusic(context, localFiles)
+    }
     val shelfTitles = mapOf(
         HomeShelf.PINS to stringResource(R.string.home_pins),
         HomeShelf.RECENT to stringResource(R.string.home_recent),
@@ -175,6 +180,12 @@ fun HomeScreen(model: SpotifeurModel, navController: NavHostController, paddingV
                     ),
                     verticalArrangement = Arrangement.spacedBy(24.dp)
                 ) {
+                    item(key = "harsh_banner") { HarshHomeHeader(model, navController) }
+                    settings.homeLayout.firstOrNull { it.shelf == HomeShelf.RECENT && it.visible }?.let { config ->
+                        homeShelf("recent_first", shelfTitles[HomeShelf.RECENT].takeIf { config.showTitle }, recent.take(config.count), config.style, ui,
+                            onClick = { item -> if (item.kind == MusicKind.Track) ui.playItem(item) else open(item) }, onLongPress = showOptions,
+                            openAll = { navController.navigateSafely(Screen.History.route) })
+                    }
                     item(key = "harsh_discovery", contentType = "harsh_discovery") {
                         HarshHomeDiscovery(model, navController, showOptions)
                     }
@@ -202,8 +213,12 @@ fun HomeScreen(model: SpotifeurModel, navController: NavHostController, paddingV
                             }
                         }
                     }
+                    if (recentlyAdded.isNotEmpty()) {
+                        homeShelf("recently_added", if (hindi) "हाल में जोड़े गए" else "Recently Added", recentlyAdded, ShelfStyle.CAROUSEL, ui,
+                            onClick = { track -> ui.playSongs(recentlyAdded.map { it.toSong() }, track.toSong(), "Recently Added") }, onLongPress = showOptions, openAll = openLibrary)
+                    }
                     // Shelves in the order, layout and size chosen in Settings → Home.
-                    settings.homeLayout.filter { it.visible }.forEach { config ->
+                    settings.homeLayout.filter { it.visible && it.shelf != HomeShelf.RECENT }.forEach { config ->
                         val multi = localPlaylists.map { it.asMusic().copy(subtitle = localBadge + " · " + it.asMusic().subtitle) }
                         val openTab: (fr.spotifeur.data.model.LibraryTabId) -> () -> Unit = { tab -> { ui.requestedLibraryTab.value = tab.storageKey; openLibrary() } }
                         val title = when (config.shelf) {

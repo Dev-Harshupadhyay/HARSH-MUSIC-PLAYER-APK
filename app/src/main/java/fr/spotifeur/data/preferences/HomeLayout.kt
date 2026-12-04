@@ -44,7 +44,7 @@ object HomeLayout {
 
     val DEFAULT: List<ShelfConfig> = listOf(
         ShelfConfig(HomeShelf.PINS, true, ShelfStyle.COLLAGE, 50),
-        ShelfConfig(HomeShelf.RECENT, false, ShelfStyle.CAROUSEL, 10),
+        ShelfConfig(HomeShelf.RECENT, true, ShelfStyle.CAROUSEL, 10),
         ShelfConfig(HomeShelf.DOWNLOADS, true, ShelfStyle.CAROUSEL, 20),
         ShelfConfig(HomeShelf.LIKED, true, ShelfStyle.CARD, 1),
         ShelfConfig(HomeShelf.PLAYLISTS, true, ShelfStyle.CAROUSEL, 20),
@@ -53,7 +53,7 @@ object HomeLayout {
         ShelfConfig(HomeShelf.YOUTUBE_PLAYLISTS, false, ShelfStyle.CAROUSEL, 20),
         ShelfConfig(HomeShelf.ALBUMS, true, ShelfStyle.CAROUSEL, 20),
         ShelfConfig(HomeShelf.ARTISTS, true, ShelfStyle.CAROUSEL, 20),
-        ShelfConfig(HomeShelf.LOCAL_FILES, false, ShelfStyle.LIST, 6),
+        ShelfConfig(HomeShelf.LOCAL_FILES, true, ShelfStyle.LIST, 6),
     )
 
     fun decode(encoded: String): List<ShelfConfig> {

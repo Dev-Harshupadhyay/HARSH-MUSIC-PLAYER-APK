@@ -43,4 +43,27 @@ class HarshExperienceTest {
         assertTrue(skipped.artists.isEmpty())
         assertTrue(skipped.moods.isEmpty())
     }
+    @Test fun freshInstallDefaultsToAnimeDark() {
+        val p = HarshExperience.fromJson(JSONObject("{}"))
+        assertEquals("anime_dark", p.appearance)
+        assertTrue(p.dark)
+        assertFalse(p.green)
+    }
+    @Test fun allAppearanceChoicesPersistWithoutLosingMusicPreferences() {
+        for (choice in HarshExperience.APPEARANCES) {
+            val p = HarshExperience(appearance = choice, artists = listOf("Arijit Singh"), setupComplete = true, classicArtwork = true)
+            assertEquals(p, HarshExperience.fromJson(p.toJson()))
+        }
+    }
+    @Test fun invalidAppearanceFallsBackWithoutClearingUserData() {
+        val p = HarshExperience.fromJson(JSONObject("""{"appearance":"invalid","artists":["A"],"setupComplete":true}"""))
+        assertEquals("anime_dark", p.appearance)
+        assertEquals(listOf("A"), p.artists)
+        assertTrue(p.setupComplete)
+    }
+    @Test fun changingAppearanceDoesNotChangeCatalogueCacheKey() {
+        val p = HarshExperience(artists = listOf("A"))
+        assertEquals(p.profileKey, p.copy(appearance = "green_light").profileKey)
+    }
+
 }

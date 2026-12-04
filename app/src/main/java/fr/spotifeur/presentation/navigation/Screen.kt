@@ -8,6 +8,7 @@ sealed class Screen(val route: String) {
     object Home : Screen("home")
     object Search : Screen("search")
     object Library : Screen("library")
+    object Profile : Screen("profile")
     object Settings : Screen("settings")
     object Equalizer : Screen("equalizer")
     object History : Screen("history")

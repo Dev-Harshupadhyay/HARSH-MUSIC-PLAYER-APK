@@ -45,6 +45,8 @@ class WelcomeViewModel(private val saved: SavedStateHandle) : ViewModel() {
     val remaining = saved.getStateFlow("welcome_remaining", WelcomeTiming.DURATION_MS)
     val hindi = saved.getStateFlow("welcome_hindi", false)
 
+    fun finishStartup() { saved["welcome_remaining"] = 0L }
+
     fun advance(elapsedMs: Long) {
         saved["welcome_remaining"] = WelcomeTiming.remaining(remaining.value, elapsedMs)
     }

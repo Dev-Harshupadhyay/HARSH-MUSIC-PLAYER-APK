@@ -66,7 +66,7 @@ internal fun rememberSheetThemeState(
     preparingSongId: String?,
     systemColorScheme: ColorScheme
 ): SheetThemeState {
-    val isAlbumArtTheme = playerThemePreference == ThemePreference.ALBUM_ART
+    val isAlbumArtTheme = playerThemePreference == ThemePreference.ALBUM_ART && fr.spotifeur.ui.theme.LocalHarshAppearance.current.classicArtwork
     val hasAlbumArt = !currentSong?.albumArtUriString.isNullOrBlank()
 
     val activePlayerScheme = remember(activePlayerSchemePair, isDarkTheme) {
@@ -185,7 +185,7 @@ internal fun rememberSheetThemeState(
  * the 34 concurrent [State] reads that were triggering recomposition on every animation frame.
  */
 @Composable
-private fun rememberBatchAnimatedColorScheme(target: ColorScheme): ColorScheme {
+internal fun rememberBatchAnimatedColorScheme(target: ColorScheme): ColorScheme {
     val progress = remember { Animatable(1f) }
     var fromScheme by remember { mutableStateOf(target) }
     var toScheme by remember { mutableStateOf(target) }

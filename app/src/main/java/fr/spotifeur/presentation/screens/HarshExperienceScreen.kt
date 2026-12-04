@@ -54,7 +54,7 @@ fun StartupExperience(model: SpotifeurModel, launch: WelcomeViewModel, content: 
         !dismissed -> {
             Box(Modifier.fillMaxSize().background(Brush.verticalGradient(listOf(Color(0xFF08050E), Color(0xFF24103D)))))
             WelcomeMessage(profile.hindi, setLanguage, onContinue = { hide ->
-                model.experience.update { it.copy(hideWelcome = hide) }
+                model.experience.update { it.copy(hideWelcome = hide) }; model.continueWithoutAccount()
                 launch.dismissPopup()
             }, onDismiss = launch::dismissPopup)
         }
@@ -78,21 +78,21 @@ fun StartupExperience(model: SpotifeurModel, launch: WelcomeViewModel, content: 
 @Composable
 private fun WelcomeMessage(hindi: Boolean, onLanguage: (Boolean) -> Unit, onContinue: (Boolean) -> Unit, onDismiss: () -> Unit) {
     var hide by rememberSaveable { mutableStateOf(false) }
-    val violet = Color(0xFFCFACFF)
+    val violet = MaterialTheme.colorScheme.primary
     AlertDialog(
         onDismissRequest = onDismiss,
-        containerColor = Color(0xFF1A102B), titleContentColor = Color.White, textContentColor = Color(0xFFE0D4ED),
+        containerColor = MaterialTheme.colorScheme.surfaceContainerHigh, titleContentColor = MaterialTheme.colorScheme.onSurface, textContentColor = MaterialTheme.colorScheme.onSurfaceVariant,
         icon = { Icon(painterResource(R.drawable.ic_harsh_music), null, Modifier.size(76.dp), tint = Color.Unspecified) },
         title = { Text(experienceString(R.string.hx_popup_title, R.string.hx_popup_title_hi, hindi), fontWeight = FontWeight.Bold) },
         text = {
             Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                ExperienceLanguageSelector(hindi, onLanguage, dark = true)
+                ExperienceLanguageSelector(hindi, onLanguage)
                 Text(experienceString(R.string.hx_popup_body, R.string.hx_popup_body_hi, hindi))
                 Text(experienceString(R.string.hx_popup_credit, R.string.hx_popup_credit_hi, hindi), color = violet)
                 Row(Modifier.fillMaxWidth().toggleable(hide, role = Role.Checkbox, onValueChange = { hide = it }).padding(vertical = 6.dp),
                     verticalAlignment = Alignment.CenterVertically) {
                     Checkbox(checked = hide, onCheckedChange = null,
-                        colors = CheckboxDefaults.colors(checkedColor = violet, checkmarkColor = Color(0xFF1A102B), uncheckedColor = violet))
+                        colors = CheckboxDefaults.colors(checkedColor = violet, checkmarkColor = MaterialTheme.colorScheme.onPrimary, uncheckedColor = violet))
                     Text(experienceString(R.string.hx_dont_show, R.string.hx_dont_show_hi, hindi), Modifier.padding(start = 12.dp))
                 }
             }

@@ -18,7 +18,9 @@
 
 **HARSH MUSIC is a customization of the existing [Spotifeur](https://github.com/jean-voila/Spotifeur) Android application.** It adds a premium launch experience and developer section without replacing the app's navigation or rewriting its playback engines. Original project attribution and third-party service notices are preserved.
 
-> **v1.7.2 is published:** [Download the APK](https://github.com/Dev-Harshupadhyay/HARSH-MUSIC-PLAYER-APK/releases/tag/harsh-v1.7.2.3). Native and engine-free builds succeeded; **171 JVM tests passed**, lint reported **0 errors / 213 warnings / 16 hints**, and the real-emulator first-run smoke check passed. [Exact evidence and limitations](VERIFICATION.md).
+> **v1.8.0 redesign is in verification.** Green/Anime identities, vinyl player and UPI support are implemented; new verification is pending. The previous release remains available.
+
+> **Previous v1.7.2 release:** [Download the APK](https://github.com/Dev-Harshupadhyay/HARSH-MUSIC-PLAYER-APK/releases/tag/harsh-v1.7.2.3). Native and engine-free builds succeeded; **171 JVM tests passed**, lint reported **0 errors / 213 warnings / 16 hints**, and the real-emulator first-run smoke check passed. [Exact evidence and limitations](VERIFICATION.md).
 
 ## New: a more personal first run
 

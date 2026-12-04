@@ -4,8 +4,8 @@
     <string name="hx_popup_title_hi" translatable="false">हर्ष म्यूज़िक में आपका स्वागत है</string>
     <string name="hx_popup_body" translatable="false">Your music, your world. Discover songs, enjoy your favourite artists, and keep your playlists and local music together. Let us make your home feel personal.</string>
     <string name="hx_popup_body_hi" translatable="false">आपका संगीत, आपकी दुनिया। नए गाने खोजें, पसंदीदा कलाकारों को सुनें और अपनी प्लेलिस्ट व फोन के गाने साथ रखें। आइए होम स्क्रीन को आपकी पसंद का बनाएं।</string>
-    <string name="hx_popup_credit" translatable="false">Made by Harsh · Based on the open-source Spotifeur project.</string>
-    <string name="hx_popup_credit_hi" translatable="false">हर्ष द्वारा कस्टमाइज़ किया गया · मूल ओपन-सोर्स Spotifeur प्रोजेक्ट पर आधारित।</string>
+    <string name="hx_popup_credit" translatable="false">Made by Harsh</string>
+    <string name="hx_popup_credit_hi" translatable="false">हर्ष द्वारा निर्मित</string>
     <string name="hx_dont_show" translatable="false">Don\'t show again</string>
     <string name="hx_dont_show_hi" translatable="false">दोबारा न दिखाएं</string>
     <string name="hx_get_started" translatable="false">Get started</string>
@@ -72,14 +72,14 @@
     <string name="hx_about_subtitle_hi" translatable="false">हर्ष और इस ऐप के बारे में जानें</string>
     <string name="hx_about_harsh" translatable="false">Meet Harsh Upadhyay</string>
     <string name="hx_about_harsh_hi" translatable="false">हर्ष उपाध्याय से मिलिए</string>
-    <string name="hx_about_harsh_body" translatable="false">Harsh Upadhyay is a BCA student and a self-taught full-stack web developer who enjoys turning ideas into practical digital experiences. HARSH MUSIC is his branded customization of the open-source Spotifeur app, with a welcoming design and music-preference experience. The original application and playback engines remain credited to the upstream project and their respective owners.</string>
-    <string name="hx_about_harsh_body_hi" translatable="false">हर्ष उपाध्याय BCA के छात्र और स्व-अध्ययन से सीखने वाले फुल-स्टैक वेब डेवलपर हैं। उन्हें विचारों को उपयोगी डिजिटल अनुभवों में बदलना पसंद है। HARSH MUSIC मूल ओपन-सोर्स Spotifeur ऐप का उनका ब्रांडेड कस्टमाइज़ेशन है, जिसमें स्वागत स्क्रीन और संगीत की पसंद का अनुभव जोड़ा गया है। मूल ऐप व प्लेबैक इंजन का श्रेय मूल प्रोजेक्ट और उनके संबंधित स्वामियों को जाता है।</string>
+    <string name="hx_about_harsh_body" translatable="false">Harsh Upadhyay is a BCA student and a self-taught full-stack web developer. He enjoys turning ideas into practical digital experiences. HARSH MUSIC brings his love of design and music together.</string>
+    <string name="hx_about_harsh_body_hi" translatable="false">हर्ष उपाध्याय BCA के छात्र और स्व-अध्ययन से सीखने वाले फुल-स्टैक वेब डेवलपर हैं। उन्हें विचारों को उपयोगी डिजिटल अनुभवों में बदलना पसंद है। HARSH MUSIC में संगीत और डिज़ाइन के लिए उनका लगाव झलकता है।</string>
     <string name="hx_about_app" translatable="false">What does this app do?</string>
     <string name="hx_about_app_hi" translatable="false">यह ऐप क्या करती है?</string>
     <string name="hx_about_app_body" translatable="false">HARSH MUSIC brings Spotify, YouTube Music and music stored on your phone into one Android player. Search for songs, build playlists, read lyrics, use downloads and listen with background media controls. The new home uses optional music preferences for discovery and displays recent releases only when real release-date metadata is available. Account requirements and third-party service availability still apply; discovery is not a guarantee that every song or service is available.</string>
     <string name="hx_about_app_body_hi" translatable="false">HARSH MUSIC में Spotify, YouTube Music और फोन में सेव संगीत को एक Android प्लेयर में इस्तेमाल कर सकते हैं। गाने खोजें, प्लेलिस्ट बनाएं, बोल पढ़ें, डाउनलोड इस्तेमाल करें और बैकग्राउंड मीडिया कंट्रोल से सुनें। नया होम आपकी वैकल्पिक पसंद से सुझाव देता है और वास्तविक तारीख वाला डेटा मिलने पर ही हाल की रिलीज़ दिखाता है। अकाउंट की जरूरतें और बाहरी सेवाओं की उपलब्धता लागू रहती हैं; हर गाने या सेवा की उपलब्धता की गारंटी नहीं है।</string>
-    <string name="hx_show_popup" translatable="false">Show welcome message on fresh launches</string>
+    <string name="hx_show_popup" translatable="false">Show welcome on next launch</string>
     <string name="hx_show_popup_hi" translatable="false">ऐप नए सिरे से खोलने पर स्वागत संदेश दिखाएं</string>
-    <string name="hx_show_popup_description" translatable="false">Controls the popup, not the short animated startup screen. Your choice applies on the next fresh launch.</string>
+    <string name="hx_show_popup_description" translatable="false">Controls the popup, not the short animated startup screen. Onboarding stays completed. This requests a single replay.</string>
     <string name="hx_show_popup_description_hi" translatable="false">यह विकल्प पॉपअप के लिए है, छोटी एनिमेटेड शुरुआत के लिए नहीं। बदलाव अगली नई शुरुआत पर लागू होगा।</string>
 </resources>

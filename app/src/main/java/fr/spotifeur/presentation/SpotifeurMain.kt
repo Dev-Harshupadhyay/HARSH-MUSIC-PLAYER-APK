@@ -111,6 +111,7 @@ fun SpotifeurMain(model: SpotifeurModel) {
             BottomNavItem("Home", R.string.nav_bar_home, R.drawable.rounded_home_24, R.drawable.home_24_rounded_filled, Screen.Home),
             BottomNavItem("Search", R.string.nav_bar_search, R.drawable.rounded_search_24, R.drawable.rounded_search_24, Screen.Search),
             BottomNavItem("Library", R.string.nav_bar_library, R.drawable.rounded_library_music_24, R.drawable.round_library_music_24, Screen.Library),
+            BottomNavItem("Profile", R.string.hr_profile, R.drawable.harsh_profile, R.drawable.harsh_profile, Screen.Profile),
         )
     }
     val navBackStackEntry by navController.currentBackStackEntryAsState()
