@@ -3,9 +3,9 @@ name: Build
 on:
   push:
     branches: [main]
-    paths-ignore: ["docs/**", "protocol/**", "**.md"]
+    paths-ignore: ["docs/**", "protocol/**", "**.md", "scripts/capture_screenshots.py", ".github/workflows/screenshots.yml"]
   pull_request:
-    paths-ignore: ["docs/**", "protocol/**", "**.md"]
+    paths-ignore: ["docs/**", "protocol/**", "**.md", "scripts/capture_screenshots.py", ".github/workflows/screenshots.yml"]
   workflow_dispatch:
 
 permissions:

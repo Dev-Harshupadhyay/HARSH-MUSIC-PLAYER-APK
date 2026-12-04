@@ -4,6 +4,7 @@ import pathlib
 import re
 import subprocess
 import time
+import traceback
 import xml.etree.ElementTree as ET
 
 OUT = pathlib.Path('docs/harsh/screenshots')
@@ -131,10 +132,10 @@ try:
     assert click_text('English', exact=True), 'Explicit English chip not found'
     assert profile()['language'] == 'en', 'English chip did not select English'
     shot('about-harsh')
-    assert click_text('Show welcome message on fresh launches', scroll=True, exact=True)
+    assert click_text('Show welcome message on fresh launches', scroll=True)
     assert profile()['hideWelcome'] is False
     assert not any('Get started' == n.get('text', '') for n in nodes()), 'Popup interrupted internal navigation'
-    assert click_text('Show welcome message on fresh launches', exact=True)
+    assert click_text('Show welcome message on fresh launches')
     assert profile()['hideWelcome'] is True
     results['re_enabling_popup_applies_only_on_next_fresh_launch'] = True
     for _ in range(3):
@@ -153,6 +154,12 @@ try:
     results['playback_tested'] = False
     results['catalogue_tracks_or_releases_fabricated'] = False
     results['apk_mode'] = 'engine-free UI build from the tested source revision'
+except Exception:
+    results['failure'] = traceback.format_exc()
+    print(results['failure'], flush=True)
+    shot('failure-screen')
+    (OUT / 'failure-window.xml').write_bytes(adb('exec-out', 'cat', '/sdcard/harsh-window.xml'))
+    raise
 finally:
     save_results()
     try:

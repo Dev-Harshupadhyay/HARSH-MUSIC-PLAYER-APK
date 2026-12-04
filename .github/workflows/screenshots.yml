@@ -1,6 +1,9 @@
 name: Capture real Android screenshots
 
 on:
+  push:
+    branches: [main]
+    paths: ["scripts/capture_screenshots.py", ".github/workflows/screenshots.yml"]
   workflow_run:
     workflows: [Build]
     types: [completed]
@@ -21,19 +24,33 @@ permissions:
 
 jobs:
   capture:
-    if: github.event_name == 'workflow_dispatch' || (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'push' && github.event.workflow_run.head_repository.full_name == github.repository)
+    if: github.event_name == 'push' || github.event_name == 'workflow_dispatch' || (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'push' && github.event.workflow_run.head_repository.full_name == github.repository)
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
         with:
           ref: ${{ github.event.workflow_run.head_sha || github.sha }}
+      - name: Resolve a compatible tested build for capture-only changes
+        id: tested
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          run_id='${{ github.event.workflow_run.id || inputs.build_run_id }}'
+          if [ -z "$run_id" ]; then
+            run_id=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/build.yml/runs?branch=main&status=success&per_page=1" --jq '.workflow_runs[0].id')
+          fi
+          sha=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$run_id" --jq '.head_sha')
+          git fetch origin "$sha"
+          git diff --exit-code "$sha" HEAD -- app native-runtime gradle gradlew gradlew.bat build.gradle.kts settings.gradle.kts gradle.properties
+          echo "run_id=$run_id" >> "$GITHUB_OUTPUT"
+          echo "Testing APK source revision $sha; capture script revision $(git rev-parse HEAD)"
       - name: Download the already-tested engine-free UI APK
         uses: actions/download-artifact@v4
         with:
           name: harsh-music-debug-no-engine
           path: screenshot-apk
-          run-id: ${{ github.event.workflow_run.id || inputs.build_run_id }}
+          run-id: ${{ steps.tested.outputs.run_id }}
           github-token: ${{ github.token }}
       - name: Enable hardware virtualization
         run: |
