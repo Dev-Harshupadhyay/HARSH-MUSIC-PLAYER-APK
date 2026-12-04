@@ -1,0 +1,31 @@
+Compared with upstream Spotifeur v1.7.1 (a03746699354e3d0a577ce36a085732f0d6ff537).
+Unmodified upstream source is also included in this repository.
+
+MODIFIED .github/workflows/build.yml
+ADDED    .github/workflows/publish-harsh.yml
+ADDED    HARSH_MUSIC.md
+MODIFIED README.md
+ADDED    RELEASE_NOTES_HARSH.md
+ADDED    UPSTREAM_README.md
+MODIFIED app/build.gradle.kts
+MODIFIED app/src/main/java/fr/spotifeur/MainActivity.kt
+MODIFIED app/src/main/java/fr/spotifeur/presentation/components/UnifiedPlayerSheetV2.kt
+MODIFIED app/src/main/java/fr/spotifeur/presentation/screens/AccountScreen.kt
+MODIFIED app/src/main/java/fr/spotifeur/presentation/screens/SettingsScreen.kt
+ADDED    app/src/main/java/fr/spotifeur/presentation/screens/WelcomeScreen.kt
+ADDED    app/src/main/res/drawable/ic_harsh_music.xml
+MODIFIED app/src/main/res/drawable/ic_launcher_background.xml
+MODIFIED app/src/main/res/drawable/ic_launcher_foreground.xml
+MODIFIED app/src/main/res/drawable/ic_launcher_monochrome.xml
+MODIFIED app/src/main/res/values-fr/spotifeur_strings.xml
+MODIFIED app/src/main/res/values-fr/ui_strings.xml
+MODIFIED app/src/main/res/values-fr/update_strings.xml
+ADDED    app/src/main/res/values-fr/welcome_strings.xml
+MODIFIED app/src/main/res/values/spotifeur_strings.xml
+MODIFIED app/src/main/res/values/styles.xml
+MODIFIED app/src/main/res/values/ui_strings.xml
+MODIFIED app/src/main/res/values/update_strings.xml
+ADDED    app/src/main/res/values/welcome_strings.xml
+ADDED    app/src/test/java/fr/spotifeur/presentation/screens/WelcomeTimingTest.kt
+ADDED    app/src/test/java/fr/spotifeur/presentation/screens/WelcomeViewModelTest.kt
+ADDED    docs/harsh/logo.svg
