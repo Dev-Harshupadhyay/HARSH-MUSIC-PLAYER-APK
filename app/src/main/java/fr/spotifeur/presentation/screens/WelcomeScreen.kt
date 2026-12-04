@@ -14,6 +14,7 @@ import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.material3.Text
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -103,9 +104,10 @@ private fun WelcomeScreen(hindi: Boolean, onLanguage: (Boolean) -> Unit) {
     LaunchedEffect(active) {
         if (active) entrance.animateTo(1f, tween(700))
     }
-    val violet = Color(0xFFBC8AFF)
+    val colors = MaterialTheme.colorScheme
+    val violet = colors.primary
     Box(
-        Modifier.fillMaxSize().background(Brush.verticalGradient(listOf(Color(0xFF050408), Color(0xFF180B2D), Color(0xFF08050E))))
+        Modifier.fillMaxSize().background(Brush.verticalGradient(listOf(colors.background, colors.surfaceContainerHigh, colors.background)))
     ) {
         // Removing this composable when paused disposes its infinite animation clock.
         if (active) AnimatedMusicGlow() else MusicGlow(0f)
@@ -113,7 +115,7 @@ private fun WelcomeScreen(hindi: Boolean, onLanguage: (Boolean) -> Unit) {
             Modifier.fillMaxSize().safeDrawingPadding().padding(horizontal = 28.dp, vertical = 20.dp),
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
-            Text(stringResource(R.string.app_name), color = Color.White, fontWeight = FontWeight.Bold,
+            Text(stringResource(R.string.app_name), color = colors.onBackground, fontWeight = FontWeight.Bold,
                 fontSize = 14.sp, letterSpacing = 2.sp)
             ExperienceLanguageSelector(hindi, onLanguage, dark = true)
             Box(Modifier.weight(1f).fillMaxWidth(), contentAlignment = Alignment.Center) {
@@ -127,15 +129,15 @@ private fun WelcomeScreen(hindi: Boolean, onLanguage: (Boolean) -> Unit) {
             ) {
                 androidx.compose.material3.Icon(
                     painterResource(R.drawable.ic_harsh_music), null,
-                    Modifier.size(160.dp), tint = Color.Unspecified,
+                    Modifier.size(160.dp), tint = if (fr.spotifeur.ui.theme.LocalHarshAppearance.current.green) colors.primary else Color.Unspecified,
                 )
                 Spacer(Modifier.height(40.dp))
                 Text(stringResource(if (hindi) R.string.welcome_heading_hi else R.string.welcome_heading),
-                    color = Color.White, fontSize = 29.sp, lineHeight = 38.sp,
+                    color = colors.onBackground, fontSize = 29.sp, lineHeight = 38.sp,
                     letterSpacing = 1.5.sp, fontWeight = FontWeight.Bold, textAlign = TextAlign.Center)
                 Spacer(Modifier.height(16.dp))
                 Text(stringResource(if (hindi) R.string.welcome_supporting_hi else R.string.welcome_supporting),
-                    color = Color(0xFFC7B9DA), fontSize = 17.sp, textAlign = TextAlign.Center)
+                    color = colors.onSurfaceVariant, fontSize = 17.sp, textAlign = TextAlign.Center)
             }
             }
             Text(stringResource(if (hindi) R.string.welcome_credit_hi else R.string.welcome_credit),
@@ -155,22 +157,23 @@ private fun AnimatedMusicGlow() {
 
 @Composable
 private fun MusicGlow(phase: Float) {
+    val accent = MaterialTheme.colorScheme.primary
     Canvas(Modifier.fillMaxSize()) {
         val center = Offset(size.width * 0.5f, size.height * 0.44f)
-        drawCircle(Brush.radialGradient(listOf(Color(0x403F127B), Color.Transparent), center,
+        drawCircle(Brush.radialGradient(listOf(accent.copy(alpha = .2f), Color.Transparent), center,
             size.width * 0.75f), size.width * 0.75f, center)
         repeat(27) { i ->
             val x = size.width * (i + 1) / 28f
             val wave = sin(i * 0.5f + phase * PI.toFloat())
             val y = size.height * 0.73f + wave * 12.dp.toPx()
             val height = (5f + (wave + 1f) * 12f).dp.toPx()
-            drawLine(Color(0xFFAD71F3).copy(alpha = 0.10f + (wave + 1f) * 0.05f),
+            drawLine(accent.copy(alpha = 0.10f + (wave + 1f) * 0.05f),
                 Offset(x, y - height), Offset(x, y + height), 2.dp.toPx(), StrokeCap.Round)
         }
         repeat(19) { i ->
             val x = size.width * ((i * 37 % 97) + 1) / 100f
             val y = size.height * (((i * 23 % 89) + 5) / 100f) - phase * (6 + i % 4).dp.toPx()
-            drawCircle(Color(0xFFC197FF).copy(alpha = 0.10f + (i % 4) * 0.05f),
+            drawCircle(accent.copy(alpha = 0.10f + (i % 4) * 0.05f),
                 (1f + i % 2).dp.toPx(), Offset(x, y))
         }
     }

@@ -42,10 +42,16 @@ jobs:
           fi
           sha=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$run_id" --jq '.head_sha')
           git fetch origin "$sha"
-          git diff --exit-code "$sha" HEAD -- app native-runtime gradle gradlew gradlew.bat build.gradle.kts settings.gradle.kts gradle.properties
+          if ! git diff --quiet "$sha" HEAD -- app native-runtime gradle gradlew gradlew.bat build.gradle.kts settings.gradle.kts gradle.properties; then
+            echo "compatible=false" >> "$GITHUB_OUTPUT"
+            echo "Android source has changed; wait for its own successful Build workflow."
+            exit 0
+          fi
+          echo "compatible=true" >> "$GITHUB_OUTPUT"
           echo "run_id=$run_id" >> "$GITHUB_OUTPUT"
           echo "Testing APK source revision $sha; capture script revision $(git rev-parse HEAD)"
       - name: Download the already-tested engine-free UI APK
+        if: steps.tested.outputs.compatible == 'true'
         uses: actions/download-artifact@v4
         with:
           name: harsh-music-debug-no-engine
@@ -53,13 +59,16 @@ jobs:
           run-id: ${{ steps.tested.outputs.run_id }}
           github-token: ${{ github.token }}
       - name: Install local QA media generator
+        if: steps.tested.outputs.compatible == 'true'
         run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
       - name: Enable hardware virtualization
+        if: steps.tested.outputs.compatible == 'true'
         run: |
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
           sudo udevadm control --reload-rules
           sudo udevadm trigger --name-match=kvm
       - name: Capture and smoke-test the actual application
+        if: steps.tested.outputs.compatible == 'true'
         uses: reactivecircus/android-emulator-runner@v2
         with:
           api-level: 30
@@ -71,12 +80,13 @@ jobs:
           emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none -camera-front none -no-metrics
           script: python3 scripts/capture_screenshots.py
       - name: Upload real captures and smoke results
-        if: always()
+        if: always() && steps.tested.outputs.compatible == 'true'
         uses: actions/upload-artifact@v4
         with:
           name: harsh-music-real-screenshots
           path: docs/harsh/screenshots/
       - name: Store the real PNGs and smoke results
+        if: steps.tested.outputs.compatible == 'true'
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'

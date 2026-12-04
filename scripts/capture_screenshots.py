@@ -38,7 +38,7 @@ def local_audio():
     for i,color in [('B','teal'),('A','purple')]:
         art=f'/tmp/harsh-{i}.png'; audio=f'/tmp/harsh-{i}.mp3'
         subprocess.run(['ffmpeg','-loglevel','error','-y','-f','lavfi','-i',f'color=c={color}:s=512x512','-vf','drawbox=x=30:y=70:w=180:h=300:color=white@0.7:t=fill','-frames:v','1',art],check=True)
-        subprocess.run(['ffmpeg','-loglevel','error','-y','-f','lavfi','-i',f'sine=frequency={440 if i=="A" else 660}:duration=90','-i',art,'-map','0:a','-map','1:v','-c:a','libmp3lame','-c:v','png','-id3v2_version','3','-metadata',f'title=UI test tone {i}','-metadata','artist=HARSH MUSIC local QA','-metadata:s:v','title=Album cover','-metadata:s:v','comment=Cover (front)',audio],check=True)
+        subprocess.run(['ffmpeg','-loglevel','error','-y','-f','lavfi','-i',f'sine=frequency={440 if i=="A" else 660}:duration=90','-i',art,'-map','0:a','-map','1:v','-c:a','libmp3lame','-c:v','png','-id3v2_version','3','-metadata',f'title=UI test tone {i}','-metadata',f'album=UI test album {i}','-metadata','artist=HARSH MUSIC local QA','-metadata:s:v','title=Album cover','-metadata:s:v','comment=Cover (front)',audio],check=True)
         adb('push',audio,f'/sdcard/Music/harsh-{i}.mp3')
         adb('shell','am','broadcast','-a','android.intent.action.MEDIA_SCANNER_SCAN_FILE','-d',f'file:///sdcard/Music/harsh-{i}.mp3');time.sleep(2)
 try:

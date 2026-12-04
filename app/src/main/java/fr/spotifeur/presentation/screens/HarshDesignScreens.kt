@@ -117,7 +117,7 @@ import fr.spotifeur.ui.theme.LocalHarshAppearance
 
 @Composable fun HarshProfileScreen(model: SpotifeurModel, navController: NavHostController) {
     SettingsScaffold(hr("Profile", "प्रोफ़ाइल"), navController) {
-        Icon(painterResource(R.drawable.ic_harsh_music), null, Modifier.padding(16.dp).size(80.dp), tint = Color.Unspecified)
+        Icon(painterResource(R.drawable.ic_harsh_music), null, Modifier.padding(16.dp).size(80.dp), tint = if (LocalHarshAppearance.current.green) MaterialTheme.colorScheme.primary else Color.Unspecified)
         Text("HARSH MUSIC", style = MaterialTheme.typography.headlineLarge, fontWeight = FontWeight.Bold)
         Text("Your Music. Your World.", color = MaterialTheme.colorScheme.onSurfaceVariant)
         Spacer(Modifier.height(20.dp))

@@ -30,10 +30,10 @@ internal fun experienceString(@StringRes english: Int, @StringRes hindiText: Int
 /** Each chip names the language it selects, never the opposite/action language. */
 @Composable
 internal fun ExperienceLanguageSelector(hindi: Boolean, onSelected: (Boolean) -> Unit, dark: Boolean = false) {
-    val colors = if (dark) FilterChipDefaults.filterChipColors(
-        containerColor = Color.Transparent, labelColor = Color(0xFFD8C7EC),
-        selectedContainerColor = Color(0xFF684098), selectedLabelColor = Color.White,
-    ) else FilterChipDefaults.filterChipColors()
+    val colors = FilterChipDefaults.filterChipColors(
+        containerColor = Color.Transparent, labelColor = MaterialTheme.colorScheme.onSurfaceVariant,
+        selectedContainerColor = MaterialTheme.colorScheme.primary.copy(alpha = .22f), selectedLabelColor = MaterialTheme.colorScheme.onSurface,
+    )
     Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.padding(vertical = 4.dp)) {
         FilterChip(selected = !hindi, onClick = { onSelected(false) },
             label = { Text(stringResource(R.string.welcome_english_button)) }, colors = colors)
@@ -52,7 +52,7 @@ fun StartupExperience(model: SpotifeurModel, launch: WelcomeViewModel, content: 
     }
     when {
         !dismissed -> {
-            Box(Modifier.fillMaxSize().background(Brush.verticalGradient(listOf(Color(0xFF08050E), Color(0xFF24103D)))))
+            Box(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background))
             WelcomeMessage(profile.hindi, setLanguage, onContinue = { hide ->
                 model.experience.update { it.copy(hideWelcome = hide) }; model.continueWithoutAccount()
                 launch.dismissPopup()
