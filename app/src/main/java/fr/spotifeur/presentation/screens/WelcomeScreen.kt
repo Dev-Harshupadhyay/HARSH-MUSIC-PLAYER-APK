@@ -57,10 +57,11 @@ class WelcomeViewModel(private val saved: SavedStateHandle) : ViewModel() {
     val popupDismissed = saved.getStateFlow("welcome_popup_dismissed", false)
     fun dismissPopup() { saved["welcome_popup_dismissed"] = true }
     /** Snapshot the preference once per launch, never while navigating internal settings. */
-    fun initializePopup(hidden: Boolean) {
+    fun initializePopup(hidden: Boolean, completed: Boolean = false) {
         if (saved.get<Boolean>("welcome_popup_initialized") == true) return
         saved["welcome_popup_initialized"] = true
         saved["welcome_popup_dismissed"] = hidden
+        if (completed) finishStartup()
     }
 }
 

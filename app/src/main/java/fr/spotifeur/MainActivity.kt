@@ -8,6 +8,7 @@ import android.content.pm.PackageManager
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.activity.viewModels
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.compose.foundation.isSystemInDarkTheme
@@ -27,6 +28,8 @@ import fr.spotifeur.ui.theme.SpotifeurTheme
 import fr.spotifeur.utils.AppLocales
 
 class MainActivity : ComponentActivity() {
+    private val launchWelcome: fr.spotifeur.presentation.screens.WelcomeViewModel by viewModels()
+
     override fun attachBaseContext(newBase: Context) = super.attachBaseContext(AppLocales.wrap(newBase))
 
     override fun onStart() {
@@ -37,19 +40,19 @@ class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
+        val launchStore = fr.spotifeur.data.preferences.HarshExperienceStore.get(this)
+        val launchProfile = launchStore.state.value
+        val completed = launchProfile.setupComplete && !launchProfile.welcomeRequested
+        launchWelcome.initializePopup(launchProfile.hideWelcome || completed, completed)
+        if (launchProfile.welcomeRequested) launchStore.update { it.copy(welcomeRequested = false) }
         setContent {
-            val welcome: fr.spotifeur.presentation.screens.WelcomeViewModel = viewModel()
+            val welcome = launchWelcome
             val welcomeRemaining by welcome.remaining.collectAsStateWithLifecycle()
             val welcomeComplete = welcomeRemaining == 0L
             val model: SpotifeurModel = viewModel()
             val experience by model.experience.state.collectAsStateWithLifecycle()
             val popupDismissed by welcome.popupDismissed.collectAsStateWithLifecycle()
             val startupReady = welcomeComplete && popupDismissed && experience.setupComplete
-            LaunchedEffect(Unit) {
-                welcome.initializePopup(experience.hideWelcome || (experience.setupComplete && !experience.welcomeRequested))
-                if (experience.setupComplete && !experience.welcomeRequested) welcome.finishStartup()
-                if (experience.welcomeRequested) model.experience.update { it.copy(welcomeRequested = false) }
-            }
             LaunchedEffect(experience.language) { welcome.selectLanguage(experience.hindi) }
             val settings by model.ui.settings.collectAsStateWithLifecycle()
             val downloads by model.ui.downloadCollections.collectAsStateWithLifecycle()

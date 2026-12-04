@@ -73,4 +73,11 @@ class WelcomeViewModelTest {
         assertFalse(newLaunch.popupDismissed.value)
     }
 
+    @Test fun completedOnboardingSkipsIntroBeforeTheFirstUiFrame() {
+        val launch = WelcomeViewModel(SavedStateHandle())
+        launch.initializePopup(hidden = true, completed = true)
+        assertEquals(0L, launch.remaining.value)
+        assertTrue(launch.popupDismissed.value)
+    }
+
 }
