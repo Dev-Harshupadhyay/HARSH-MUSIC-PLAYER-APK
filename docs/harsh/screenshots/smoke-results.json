@@ -1,5 +1,5 @@
 {
-  "capture_revision": "771074121f3fee98f20f6d08412e8146e6f75bac",
+  "capture_revision": "baf7fa48b97a6296d3f0acc012b752806ca4d7b2",
   "apk_mode": "engine-free UI and real local-playback verification; not native Spotify validation",
   "rendered_palette_rgb": {
     "home-green-dark": [
@@ -19,8 +19,18 @@
     ]
   },
   "fresh_install_defaults_green_without_dont_show_popup": true,
+  "local_time_greetings_observed": [
+    "Good Afternoon",
+    "Good Afternoon",
+    "Good Afternoon",
+    "Good Night",
+    "Good Afternoon",
+    "Good Afternoon"
+  ],
   "all_three_themes_restore_after_force_stop": true,
   "no_repeated_onboarding_or_dont_show_checkbox": true,
+  "foreground_timezone_broadcast_refreshed_greeting": true,
+  "foreground_resume_refreshed_greeting": true,
   "support_qr_and_copy_button_reachable": true,
   "waveform_visible_bounds": [
     [
@@ -42,14 +52,17 @@
       960
     ]
   ],
+  "actual_playback_progress_advanced_ms": 1560.0,
+  "paused_playback_position_frozen": true,
   "artwork_frame_delta": {
-    "playing": 27.06439236111111,
+    "playing": 24.691655092592594,
     "paused": 0.0,
-    "resumed": 11.089212962962963
+    "resumed": 9.958940972222223
   },
   "actual_artwork_rotation_freezes_and_resumes": true,
   "real_local_audio_play_pause_and_media_session": true,
   "player_background_independent_of_song_artwork": true,
+  "actual_song_artwork_changed_delta": 63.0715162037037,
   "local_queue_changed_to_second_track": true,
   "playback_continues_across_navigation_and_all_three_player_appearances": true,
   "physical_device_playback_tested": false,

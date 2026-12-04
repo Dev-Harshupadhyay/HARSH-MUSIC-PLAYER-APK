@@ -1,252 +1,253 @@
+--------- beginning of kernel
+12-04 12:16:45.637     0     0 W x86/PAT : oid.mp3.decoder:4051 map pfn RAM range req write-combining for [mem 0x6fe65000-0x6fe65fff], got write-back
+12-04 12:16:45.641     0     0 W x86/PAT : MediaCodec_loop:4046 map pfn RAM range req write-combining for [mem 0x6fe65000-0x6fe65fff], got write-back
+12-04 12:16:45.645     0     0 W x86/PAT : oid.mp3.decoder:4051 map pfn RAM range req write-combining for [mem 0x6fde5000-0x6fde5fff], got write-back
+12-04 12:16:45.648     0     0 W x86/PAT : oid.mp3.decoder:4051 map pfn RAM range req write-combining for [mem 0x6fe65000-0x6fe65fff], got write-back
+12-04 12:16:45.653     0     0 W x86/PAT : oid.mp3.decoder:4051 map pfn RAM range req write-combining for [mem 0x6a55b000-0x6a55bfff], got write-back
+12-04 12:16:45.657     0     0 W x86/PAT : MediaCodec_loop:4046 map pfn RAM range req write-combining for [mem 0x6fe65000-0x6fe65fff], got write-back
+12-04 12:16:45.658     0     0 W x86/PAT : oid.mp3.decoder:4051 map pfn RAM range req write-combining for [mem 0x6fea5000-0x6fea5fff], got write-back
+12-04 12:16:45.665     0     0 W x86/PAT : oid.mp3.decoder:4051 map pfn RAM range req write-combining for [mem 0x73739000-0x73739fff], got write-back
+12-04 12:16:45.669     0     0 W x86/PAT : oid.mp3.decoder:4051 map pfn RAM range req write-combining for [mem 0x6fe65000-0x6fe65fff], got write-back
+12-04 12:16:45.674     0     0 W x86/PAT : oid.mp3.decoder:4051 map pfn RAM range req write-combining for [mem 0x6fde5000-0x6fde5fff], got write-back
+12-04 12:16:45.677     0     0 W x86/PAT : MediaCodec_loop:4046 map pfn RAM range req write-combining for [mem 0x6fea5000-0x6fea5fff], got write-back
+12-04 12:16:45.679     0     0 W x86/PAT : oid.mp3.decoder:4051 map pfn RAM range req write-combining for [mem 0x6fb27000-0x6fb27fff], got write-back
+12-04 12:16:45.682     0     0 W x86/PAT : MediaCodec_loop:4046 map pfn RAM range req write-combining for [mem 0x6fe65000-0x6fe65fff], got write-back
+12-04 12:16:45.685     0     0 W x86/PAT : oid.mp3.decoder:4051 map pfn RAM range req write-combining for [mem 0x72822000-0x72822fff], got write-back
+12-04 12:16:45.692     0     0 W x86/PAT : oid.mp3.decoder:4051 map pfn RAM range req write-combining for [mem 0x6fea5000-0x6fea5fff], got write-back
+12-04 12:16:45.697     0     0 W x86/PAT : MediaCodec_loop:4046 map pfn RAM range req write-combining for [mem 0x6fb27000-0x6fb27fff], got write-back
+12-04 12:16:45.702     0     0 W x86/PAT : MediaCodec_loop:4046 map pfn RAM range req write-combining for [mem 0x6fea5000-0x6fea5fff], got write-back
+12-04 12:16:45.707     0     0 W x86/PAT : oid.mp3.decoder:4051 map pfn RAM range req write-combining for [mem 0x6a55b000-0x6a55bfff], got write-back
+12-04 12:16:45.710     0     0 W x86/PAT : oid.mp3.decoder:4051 map pfn RAM range req write-combining for [mem 0x6fe65000-0x6fe65fff], got write-back
+12-04 12:16:45.722     0     0 W x86/PAT : oid.mp3.decoder:4051 map pfn RAM range req write-combining for [mem 0x73739000-0x73739fff], got write-back
+12-04 12:16:45.726     0     0 W x86/PAT : MediaCodec_loop:4046 map pfn RAM range req write-combining for [mem 0x6fe65000-0x6fe65fff], got write-back
+12-04 12:16:45.731     0     0 W x86/PAT : oid.mp3.decoder:4051 map pfn RAM range req write-combining for [mem 0x6fea5000-0x6fea5fff], got write-back
+12-04 12:16:45.738     0     0 W x86/PAT : oid.mp3.decoder:4051 map pfn RAM range req write-combining for [mem 0x6fde5000-0x6fde5fff], got write-back
+12-04 12:16:45.739     0     0 W x86/PAT : MediaCodec_loop:4046 map pfn RAM range req write-combining for [mem 0x6fea5000-0x6fea5fff], got write-back
+12-04 12:16:45.741     0     0 W x86/PAT : oid.mp3.decoder:4051 map pfn RAM range req write-combining for [mem 0x6fe65000-0x6fe65fff], got write-back
+12-04 12:16:45.750     0     0 W x86/PAT : oid.mp3.decoder:4051 map pfn RAM range req write-combining for [mem 0x72822000-0x72822fff], got write-back
+12-04 12:16:45.752     0     0 W x86/PAT : MediaCodec_loop:4046 map pfn RAM range req write-combining for [mem 0x6fe65000-0x6fe65fff], got write-back
+12-04 12:16:45.755     0     0 W x86/PAT : oid.mp3.decoder:4051 map pfn RAM range req write-combining for [mem 0x6fea5000-0x6fea5fff], got write-back
 --------- beginning of main
-12-04 11:09:39.915  4639  4639 D app_process: I18n APEX ICU file found: /apex/com.android.i18n/etc/icu/icudt66l.dat
-12-04 11:09:39.919  4639  4639 W app_process: Unexpected CPU variant for X86 using defaults: x86_64
-12-04 11:09:39.920  4639  4639 I app_process: The ClassLoaderContext is a special shared library.
-12-04 11:09:39.921  4639  4639 I app_process: The ClassLoaderContext is a special shared library.
-12-04 11:09:39.930  4639  4639 W app_process: JNI RegisterNativeMethods: attempt to register 0 native methods for android.media.AudioAttributes
-12-04 11:09:39.935  4639  4639 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
-12-04 11:09:39.942  4639  4653 V UiAutomation: Init UiAutomation@1661542[id=46, flags=0]
-12-04 11:09:40.200  3301  3799 D BufferPoolAccessor2.0: bufferpool2 0x792402680bc8 : 4(32768 size) total buffers - 4(32768 size) used buffers - 0/5 (recycle/alloc) - 10/5463 (fetch/transfer)
-12-04 11:09:40.729   701   701 E AvrcpMediaPlayerWrapper: Timeout while waiting for metadata to sync for fr.spotifeur
-12-04 11:09:40.729   701   701 E AvrcpMediaPlayerWrapper:   └ Current Metadata: { mediaId="currsong" title="UI test tone B" artist="HARSH MUSIC local QA" album="UI test album B" duration=239999 trackPosition=1/1 }
-12-04 11:09:40.729   701   701 E AvrcpMediaPlayerWrapper:   └ Current Playstate: PlaybackState {state=3, position=41267, buffered position=130768, speed=1.0, updated=249148, actions=7339995, custom actions=[], active item id=1, error=null}
-12-04 11:09:40.729   701   701 E AvrcpMediaPlayerWrapper:   └ QueueItem(0): { mediaId="NowPlayingId0" title="UI test tone A" artist="HARSH MUSIC local QA" album="" duration=0 trackPosition=1/2 }
-12-04 11:09:40.729   701   701 E AvrcpMediaPlayerWrapper:   └ QueueItem(1): { mediaId="NowPlayingId1" title="UI test tone B" artist="HARSH MUSIC local QA" album="" duration=0 trackPosition=2/2 }
-12-04 11:09:40.730   701   701 V AvrcpMediaPlayerWrapper: trySendMediaUpdate(): Metadata has been updated for fr.spotifeur
-12-04 11:09:40.730   701   701 D AvrcpMediaPlayerList: sendMediaUpdate
-12-04 11:09:40.730   701   701 D AvrcpMediaPlayerList: sendMediaUpdate state=PlaybackState {state=3, position=41267, buffered position=130768, speed=1.0, updated=249148, actions=7339995, custom actions=[], active item id=1, error=null}
-12-04 11:09:40.730   701   701 D AvrcpTargetService: onMediaUpdated: track_changed=false state=true queue=false
-12-04 11:09:40.730   701   701 D AvrcpNativeInterface: sendMediaUpdate: metadata=false playStatus=true queue=false
-12-04 11:09:40.730   701   701 D AvrcpTargetJni: sendMediaUpdateNative
-12-04 11:09:40.730   701   701 I bt_stack: [INFO:avrcp_service.cc(346)] virtual void bluetooth::avrcp::AvrcpService::SendMediaUpdate(bool, bool, bool) track_changed=0 :  play_state=1 :  queue=0
-12-04 11:09:40.983  4639  4639 W AccessibilityNodeInfoDumper: Fetch time: 9ms
+12-04 12:16:45.587  5068  5068 D app_process: Time zone APEX ICU file found: /apex/com.android.tzdata/etc/icu/icu_tzdata.dat
+12-04 12:16:45.587  5068  5068 D app_process: I18n APEX ICU file found: /apex/com.android.i18n/etc/icu/icudt66l.dat
+12-04 12:16:45.769     0     0 W x86/PAT : MediaCodec_loop:4046 map pfn RAM range req write-combining for [mem 0x6fea5000-0x6fea5fff], got write-back
+12-04 12:16:45.769     0     0 W x86/PAT : oid.mp3.decoder:4051 map pfn RAM range req write-combining for [mem 0x6a55b000-0x6a55bfff], got write-back
+12-04 12:16:45.591  5068  5068 W app_process: Unexpected CPU variant for X86 using defaults: x86_64
+12-04 12:16:45.591  5068  5068 I app_process: The ClassLoaderContext is a special shared library.
+12-04 12:16:45.777     0     0 W x86/PAT : oid.mp3.decoder:4051 map pfn RAM range req write-combining for [mem 0x6fe65000-0x6fe65fff], got write-back
+12-04 12:16:45.782     0     0 W x86/PAT : oid.mp3.decoder:4051 map pfn RAM range req write-combining for [mem 0x73739000-0x73739fff], got write-back
+12-04 12:16:45.782     0     0 W x86/PAT : MediaCodec_loop:4046 map pfn RAM range req write-combining for [mem 0x6fe65000-0x6fe65fff], got write-back
+12-04 12:16:45.786     0     0 W x86/PAT : oid.mp3.decoder:4051 map pfn RAM range req write-combining for [mem 0x6fea5000-0x6fea5fff], got write-back
+12-04 12:16:45.803     0     0 W x86/PAT : oid.mp3.decoder:4051 map pfn RAM range req write-combining for [mem 0x6fde5000-0x6fde5fff], got write-back
+12-04 12:16:45.803     0     0 W x86/PAT : MediaCodec_loop:4046 map pfn RAM range req write-combining for [mem 0x6fea5000-0x6fea5fff], got write-back
+12-04 12:16:45.808     0     0 W x86/PAT : oid.mp3.decoder:4051 map pfn RAM range req write-combining for [mem 0x6fe65000-0x6fe65fff], got write-back
+12-04 12:16:45.592  5068  5068 I app_process: The ClassLoaderContext is a special shared library.
+12-04 12:16:45.630  5068  5068 W app_process: JNI RegisterNativeMethods: attempt to register 0 native methods for android.media.AudioAttributes
+12-04 12:16:45.633  5068  5068 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-04 12:16:45.372  5068  5068 W app_process: type=1400 audit(0.0:505): avc: denied { read } for name="u:object_r:device_config_runtime_native_boot_prop:s0" dev="tmpfs" ino=1520 scontext=u:r:shell:s0 tcontext=u:object_r:device_config_runtime_native_boot_prop:s0 tclass=file permissive=0
+12-04 12:16:45.826     0     0 W x86/PAT : oid.mp3.decoder:4051 map pfn RAM range req write-combining for [mem 0x72822000-0x72822fff], got write-back
+12-04 12:16:45.646  5068  5081 V UiAutomation: Init UiAutomation@2966c8c[id=56, flags=0]
+12-04 12:16:45.384  5068  5068 W app_process: type=1400 audit(0.0:506): avc: denied { read } for name="u:object_r:device_config_runtime_native_boot_prop:s0" dev="tmpfs" ino=1520 scontext=u:r:shell:s0 tcontext=u:object_r:device_config_runtime_native_boot_prop:s0 tclass=file permissive=0
+12-04 12:16:45.842     0     0 W x86/PAT : MediaCodec_loop:4046 map pfn RAM range req write-combining for [mem 0x6fe65000-0x6fe65fff], got write-back
+12-04 12:16:45.855     0     0 W x86/PAT : oid.mp3.decoder:4051 map pfn RAM range req write-combining for [mem 0x6fe65000-0x6fe65fff], got write-back
+12-04 12:16:45.863     0     0 W x86/PAT : oid.mp3.decoder:4051 map pfn RAM range req write-combining for [mem 0x6a55b000-0x6a55bfff], got write-back
+12-04 12:16:45.863     0     0 W x86/PAT : MediaCodec_loop:4046 map pfn RAM range req write-combining for [mem 0x6fe65000-0x6fe65fff], got write-back
+12-04 12:16:45.867     0     0 W x86/PAT : oid.mp3.decoder:4051 map pfn RAM range req write-combining for [mem 0x6fea5000-0x6fea5fff], got write-back
+12-04 12:16:45.872     0     0 W x86/PAT : oid.mp3.decoder:4051 map pfn RAM range req write-combining for [mem 0x73739000-0x73739fff], got write-back
+12-04 12:16:45.872     0     0 W x86/PAT : MediaCodec_loop:4046 map pfn RAM range req write-combining for [mem 0x6fea5000-0x6fea5fff], got write-back
+12-04 12:16:45.875     0     0 W x86/PAT : oid.mp3.decoder:4051 map pfn RAM range req write-combining for [mem 0x6fe65000-0x6fe65fff], got write-back
+12-04 12:16:45.886     0     0 W x86/PAT : oid.mp3.decoder:4051 map pfn RAM range req write-combining for [mem 0x6fde5000-0x6fde5fff], got write-back
+12-04 12:16:45.887     0     0 W x86/PAT : MediaCodec_loop:4046 map pfn RAM range req write-combining for [mem 0x6fe65000-0x6fe65fff], got write-back
+12-04 12:16:45.384  5068  5068 I chatty  : uid=2000(shell) app_process identical 1 line
+12-04 12:16:45.384  5068  5068 W app_process: type=1400 audit(0.0:508): avc: denied { read } for name="u:object_r:device_config_runtime_native_boot_prop:s0" dev="tmpfs" ino=1520 scontext=u:r:shell:s0 tcontext=u:object_r:device_config_runtime_native_boot_prop:s0 tclass=file permissive=0
+12-04 12:16:45.704   691   691 E AvrcpMediaPlayerWrapper: Timeout while waiting for metadata to sync for fr.spotifeur
+12-04 12:16:45.704   691   691 E AvrcpMediaPlayerWrapper:   └ Current Metadata: { mediaId="currsong" title="UI test tone B" artist="HARSH MUSIC local QA" album="UI test album B" duration=239999 trackPosition=1/1 }
+12-04 12:16:45.705   691   691 E AvrcpMediaPlayerWrapper:   └ Current Playstate: PlaybackState {state=3, position=53359, buffered position=130768, speed=1.0, updated=268048, actions=7339995, custom actions=[], active item id=1, error=null}
+12-04 12:16:45.705   691   691 E AvrcpMediaPlayerWrapper:   └ QueueItem(0): { mediaId="NowPlayingId0" title="UI test tone A" artist="HARSH MUSIC local QA" album="" duration=0 trackPosition=1/2 }
+12-04 12:16:45.705   691   691 E AvrcpMediaPlayerWrapper:   └ QueueItem(1): { mediaId="NowPlayingId1" title="UI test tone B" artist="HARSH MUSIC local QA" album="" duration=0 trackPosition=2/2 }
+12-04 12:16:45.705   691   691 V AvrcpMediaPlayerWrapper: trySendMediaUpdate(): Metadata has been updated for fr.spotifeur
+12-04 12:16:45.705   691   691 D AvrcpMediaPlayerList: sendMediaUpdate
+12-04 12:16:45.705   691   691 D AvrcpMediaPlayerList: sendMediaUpdate state=PlaybackState {state=3, position=53360, buffered position=130768, speed=1.0, updated=268049, actions=7339995, custom actions=[], active item id=1, error=null}
+12-04 12:16:45.705   691   691 D AvrcpTargetService: onMediaUpdated: track_changed=false state=true queue=false
+12-04 12:16:45.705   691   691 D AvrcpNativeInterface: sendMediaUpdate: metadata=false playStatus=true queue=false
+12-04 12:16:45.705   691   691 D AvrcpTargetJni: sendMediaUpdateNative
+12-04 12:16:45.705   691   691 I bt_stack: [INFO:avrcp_service.cc(346)] virtual void bluetooth::avrcp::AvrcpService::SendMediaUpdate(bool, bool, bool) track_changed=0 :  play_state=1 :  queue=0
+12-04 12:16:45.889     0     0 W x86/PAT : oid.mp3.decoder:4051 map pfn RAM range req write-combining for [mem 0x6fea5000-0x6fea5fff], got write-back
+12-04 12:16:46.110     0     0 W x86/PAT : MediaCodec_loop:4046 map pfn RAM range req write-combining for [mem 0x6fea5000-0x6fea5fff], got write-back
+12-04 12:16:46.115     0     0 W x86/PAT : oid.mp3.decoder:4051 map pfn RAM range req write-combining for [mem 0x72822000-0x72822fff], got write-back
+12-04 12:16:46.123     0     0 W x86/PAT : oid.mp3.decoder:4051 map pfn RAM range req write-combining for [mem 0x6fe65000-0x6fe65fff], got write-back
+12-04 12:16:46.128     0     0 W x86/PAT : MediaCodec_loop:4046 map pfn RAM range req write-combining for [mem 0x6fe65000-0x6fe65fff], got write-back
+12-04 12:16:46.130     0     0 W x86/PAT : oid.mp3.decoder:4051 map pfn RAM range req write-combining for [mem 0x6a55b000-0x6a55bfff], got write-back
+12-04 12:16:46.139     0     0 W x86/PAT : oid.mp3.decoder:4051 map pfn RAM range req write-combining for [mem 0x6fe65000-0x6fe65fff], got write-back
+12-04 12:16:46.148     0     0 W x86/PAT : MediaCodec_loop:4046 map pfn RAM range req write-combining for [mem 0x6fe65000-0x6fe65fff], got write-back
+12-04 12:16:46.150     0     0 W x86/PAT : oid.mp3.decoder:4051 map pfn RAM range req write-combining for [mem 0x6fde5000-0x6fde5fff], got write-back
+12-04 12:16:46.156     0     0 W x86/PAT : oid.mp3.decoder:4051 map pfn RAM range req write-combining for [mem 0x6fe65000-0x6fe65fff], got write-back
+12-04 12:16:46.162     0     0 W x86/PAT : MediaCodec_loop:4046 map pfn RAM range req write-combining for [mem 0x6fe65000-0x6fe65fff], got write-back
+12-04 12:16:46.166     0     0 W x86/PAT : oid.mp3.decoder:4051 map pfn RAM range req write-combining for [mem 0x73739000-0x73739fff], got write-back
+12-04 12:16:46.170     0     0 W x86/PAT : oid.mp3.decoder:4051 map pfn RAM range req write-combining for [mem 0x6fe65000-0x6fe65fff], got write-back
+12-04 12:16:46.175     0     0 W x86/PAT : oid.mp3.decoder:4051 map pfn RAM range req write-combining for [mem 0x72822000-0x72822fff], got write-back
+12-04 12:16:46.175     0     0 W x86/PAT : MediaCodec_loop:4046 map pfn RAM range req write-combining for [mem 0x6fe65000-0x6fe65fff], got write-back
+12-04 12:16:46.179     0     0 W x86/PAT : oid.mp3.decoder:4051 map pfn RAM range req write-combining for [mem 0x6fea5000-0x6fea5fff], got write-back
+12-04 12:16:46.187     0     0 W x86/PAT : oid.mp3.decoder:4051 map pfn RAM range req write-combining for [mem 0x6a55b000-0x6a55bfff], got write-back
+12-04 12:16:46.189     0     0 W x86/PAT : MediaCodec_loop:4046 map pfn RAM range req write-combining for [mem 0x6fea5000-0x6fea5fff], got write-back
+12-04 12:16:46.191     0     0 W x86/PAT : oid.mp3.decoder:4051 map pfn RAM range req write-combining for [mem 0x6fe65000-0x6fe65fff], got write-back
+12-04 12:16:46.202     0     0 W x86/PAT : MediaCodec_loop:4046 map pfn RAM range req write-combining for [mem 0x6fe65000-0x6fe65fff], got write-back
+12-04 12:16:46.206     0     0 W x86/PAT : oid.mp3.decoder:4051 map pfn RAM range req write-combining for [mem 0x6fde5000-0x6fde5fff], got write-back
+12-04 12:16:46.212     0     0 W x86/PAT : oid.mp3.decoder:4051 map pfn RAM range req write-combining for [mem 0x6fe65000-0x6fe65fff], got write-back
+12-04 12:16:46.220     0     0 W x86/PAT : oid.mp3.decoder:4051 map pfn RAM range req write-combining for [mem 0x73739000-0x73739fff], got write-back
+12-04 12:16:46.220     0     0 W x86/PAT : MediaCodec_loop:4046 map pfn RAM range req write-combining for [mem 0x6fe65000-0x6fe65fff], got write-back
+12-04 12:16:46.224     0     0 W x86/PAT : oid.mp3.decoder:4051 map pfn RAM range req write-combining for [mem 0x6fea5000-0x6fea5fff], got write-back
+12-04 12:16:46.233     0     0 W x86/PAT : oid.mp3.decoder:4051 map pfn RAM range req write-combining for [mem 0x72822000-0x72822fff], got write-back
+12-04 12:16:46.238     0     0 W x86/PAT : oid.mp3.decoder:4051 map pfn RAM range req write-combining for [mem 0x6fe65000-0x6fe65fff], got write-back
+12-04 12:16:46.242     0     0 W x86/PAT : MediaCodec_loop:4046 map pfn RAM range req write-combining for [mem 0x6fea5000-0x6fea5fff], got write-back
+12-04 12:16:46.242     0     0 W x86/PAT : oid.mp3.decoder:4051 map pfn RAM range req write-combining for [mem 0x6a55b000-0x6a55bfff], got write-back
+12-04 12:16:46.246     0     0 W x86/PAT : MediaCodec_loop:4046 map pfn RAM range req write-combining for [mem 0x6fe65000-0x6fe65fff], got write-back
+12-04 12:16:46.250     0     0 W x86/PAT : oid.mp3.decoder:4051 map pfn RAM range req write-combining for [mem 0x6fea5000-0x6fea5fff], got write-back
+12-04 12:16:46.257     0     0 W x86/PAT : oid.mp3.decoder:4051 map pfn RAM range req write-combining for [mem 0x6fde5000-0x6fde5fff], got write-back
+12-04 12:16:46.258     0     0 W x86/PAT : MediaCodec_loop:4046 map pfn RAM range req write-combining for [mem 0x6fea5000-0x6fea5fff], got write-back
+12-04 12:16:46.261     0     0 W x86/PAT : oid.mp3.decoder:4051 map pfn RAM range req write-combining for [mem 0x6fe65000-0x6fe65fff], got write-back
+12-04 12:16:46.271     0     0 W x86/PAT : oid.mp3.decoder:4051 map pfn RAM range req write-combining for [mem 0x73739000-0x73739fff], got write-back
+12-04 12:16:46.272     0     0 W x86/PAT : MediaCodec_loop:4046 map pfn RAM range req write-combining for [mem 0x6fe65000-0x6fe65fff], got write-back
+12-04 12:16:46.274     0     0 W x86/PAT : oid.mp3.decoder:4051 map pfn RAM range req write-combining for [mem 0x6fea5000-0x6fea5fff], got write-back
+12-04 12:16:46.281     0     0 W x86/PAT : oid.mp3.decoder:4051 map pfn RAM range req write-combining for [mem 0x72822000-0x72822fff], got write-back
+12-04 12:16:46.282     0     0 W x86/PAT : MediaCodec_loop:4046 map pfn RAM range req write-combining for [mem 0x6fea5000-0x6fea5fff], got write-back
+12-04 12:16:46.285     0     0 W x86/PAT : oid.mp3.decoder:4051 map pfn RAM range req write-combining for [mem 0x6fe65000-0x6fe65fff], got write-back
+12-04 12:16:46.300     0     0 W x86/PAT : oid.mp3.decoder:4051 map pfn RAM range req write-combining for [mem 0x6a55b000-0x6a55bfff], got write-back
+12-04 12:16:46.300     0     0 W x86/PAT : MediaCodec_loop:4046 map pfn RAM range req write-combining for [mem 0x6fe65000-0x6fe65fff], got write-back
+12-04 12:16:46.303     0     0 W x86/PAT : oid.mp3.decoder:4051 map pfn RAM range req write-combining for [mem 0x6fea5000-0x6fea5fff], got write-back
+12-04 12:16:46.303     0     0 W x86/PAT : oid.mp3.decoder:4051 map pfn RAM range req write-combining for [mem 0x6fde5000-0x6fde5fff], got write-back
+12-04 12:16:46.306     0     0 W x86/PAT : MediaCodec_loop:4046 map pfn RAM range req write-combining for [mem 0x6fea5000-0x6fea5fff], got write-back
+12-04 12:16:46.309     0     0 W x86/PAT : oid.mp3.decoder:4051 map pfn RAM range req write-combining for [mem 0x6fe65000-0x6fe65fff], got write-back
+12-04 12:16:46.324     0     0 W x86/PAT : oid.mp3.decoder:4051 map pfn RAM range req write-combining for [mem 0x73739000-0x73739fff], got write-back
+12-04 12:16:46.325     0     0 W x86/PAT : MediaCodec_loop:4046 map pfn RAM range req write-combining for [mem 0x6fe65000-0x6fe65fff], got write-back
+12-04 12:16:46.333     0     0 W x86/PAT : oid.mp3.decoder:4051 map pfn RAM range req write-combining for [mem 0x6fe65000-0x6fe65fff], got write-back
+12-04 12:16:46.339     0     0 W x86/PAT : MediaCodec_loop:4046 map pfn RAM range req write-combining for [mem 0x6fe65000-0x6fe65fff], got write-back
+12-04 12:16:46.340     0     0 W x86/PAT : oid.mp3.decoder:4051 map pfn RAM range req write-combining for [mem 0x72822000-0x72822fff], got write-back
+12-04 12:16:46.346     0     0 W x86/PAT : oid.mp3.decoder:4051 map pfn RAM range req write-combining for [mem 0x6fe65000-0x6fe65fff], got write-back
+12-04 12:16:46.349     0     0 W x86/PAT : oid.mp3.decoder:4051 map pfn RAM range req write-combining for [mem 0x6a55b000-0x6a55bfff], got write-back
+12-04 12:16:46.351     0     0 W x86/PAT : MediaCodec_loop:4046 map pfn RAM range req write-combining for [mem 0x6fe65000-0x6fe65fff], got write-back
+12-04 12:16:46.353     0     0 W x86/PAT : oid.mp3.decoder:4051 map pfn RAM range req write-combining for [mem 0x6fea5000-0x6fea5fff], got write-back
+12-04 12:16:46.563     0     0 W x86/PAT : MediaCodec_loop:4046 map pfn RAM range req write-combining for [mem 0x6fea5000-0x6fea5fff], got write-back
+12-04 12:16:46.567     0     0 W x86/PAT : oid.mp3.decoder:4051 map pfn RAM range req write-combining for [mem 0x6fde5000-0x6fde5fff], got write-back
+12-04 12:16:46.575     0     0 W x86/PAT : oid.mp3.decoder:4051 map pfn RAM range req write-combining for [mem 0x6fe65000-0x6fe65fff], got write-back
+12-04 12:16:46.579     0     0 W x86/PAT : oid.mp3.decoder:4051 map pfn RAM range req write-combining for [mem 0x73739000-0x73739fff], got write-back
+12-04 12:16:46.579     0     0 W x86/PAT : MediaCodec_loop:4046 map pfn RAM range req write-combining for [mem 0x6fe65000-0x6fe65fff], got write-back
+12-04 12:16:46.582     0     0 W x86/PAT : oid.mp3.decoder:4051 map pfn RAM range req write-combining for [mem 0x6fea5000-0x6fea5fff], got write-back
+12-04 12:16:46.589     0     0 W x86/PAT : oid.mp3.decoder:4051 map pfn RAM range req write-combining for [mem 0x6a55b000-0x6a55bfff], got write-back
+12-04 12:16:46.589     0     0 W x86/PAT : MediaCodec_loop:4046 map pfn RAM range req write-combining for [mem 0x6fea5000-0x6fea5fff], got write-back
+12-04 12:16:46.593     0     0 W x86/PAT : oid.mp3.decoder:4051 map pfn RAM range req write-combining for [mem 0x6fe65000-0x6fe65fff], got write-back
+12-04 12:16:46.600     0     0 W x86/PAT : oid.mp3.decoder:4051 map pfn RAM range req write-combining for [mem 0x72822000-0x72822fff], got write-back
+12-04 12:16:46.602     0     0 W x86/PAT : MediaCodec_loop:4046 map pfn RAM range req write-combining for [mem 0x6fe65000-0x6fe65fff], got write-back
+12-04 12:16:46.605     0     0 W x86/PAT : oid.mp3.decoder:4051 map pfn RAM range req write-combining for [mem 0x6fea5000-0x6fea5fff], got write-back
+12-04 12:16:46.619     0     0 W x86/PAT : oid.mp3.decoder:4051 map pfn RAM range req write-combining for [mem 0x6fde5000-0x6fde5fff], got write-back
+12-04 12:16:46.620     0     0 W x86/PAT : MediaCodec_loop:4046 map pfn RAM range req write-combining for [mem 0x6fea5000-0x6fea5fff], got write-back
+12-04 12:16:46.623     0     0 W x86/PAT : oid.mp3.decoder:4051 map pfn RAM range req write-combining for [mem 0x6fe65000-0x6fe65fff], got write-back
+12-04 12:16:46.631     0     0 W x86/PAT : oid.mp3.decoder:4051 map pfn RAM range req write-combining for [mem 0x73739000-0x73739fff], got write-back
+12-04 12:16:46.636     0     0 W x86/PAT : oid.mp3.decoder:4051 map pfn RAM range req write-combining for [mem 0x6fea5000-0x6fea5fff], got write-back
+12-04 12:16:46.637     0     0 W x86/PAT : MediaCodec_loop:4046 map pfn RAM range req write-combining for [mem 0x6fe65000-0x6fe65fff], got write-back
+12-04 12:16:46.639     0     0 W x86/PAT : oid.mp3.decoder:4051 map pfn RAM range req write-combining for [mem 0x6a55b000-0x6a55bfff], got write-back
+12-04 12:16:46.643     0     0 W x86/PAT : MediaCodec_loop:4046 map pfn RAM range req write-combining for [mem 0x6fea5000-0x6fea5fff], got write-back
+12-04 12:16:46.646     0     0 W x86/PAT : oid.mp3.decoder:4051 map pfn RAM range req write-combining for [mem 0x6fe65000-0x6fe65fff], got write-back
+12-04 12:16:46.653     0     0 W x86/PAT : oid.mp3.decoder:4051 map pfn RAM range req write-combining for [mem 0x72822000-0x72822fff], got write-back
+12-04 12:16:46.653     0     0 W x86/PAT : MediaCodec_loop:4046 map pfn RAM range req write-combining for [mem 0x6fe65000-0x6fe65fff], got write-back
+12-04 12:16:46.656     0     0 W x86/PAT : oid.mp3.decoder:4051 map pfn RAM range req write-combining for [mem 0x6fea5000-0x6fea5fff], got write-back
+12-04 12:16:46.664     0     0 W x86/PAT : oid.mp3.decoder:4051 map pfn RAM range req write-combining for [mem 0x6fde5000-0x6fde5fff], got write-back
+12-04 12:16:46.668     0     0 W x86/PAT : MediaCodec_loop:4046 map pfn RAM range req write-combining for [mem 0x6fea5000-0x6fea5fff], got write-back
+12-04 12:16:46.669     0     0 W x86/PAT : oid.mp3.decoder:4051 map pfn RAM range req write-combining for [mem 0x6fe65000-0x6fe65fff], got write-back
+12-04 12:16:46.680     0     0 W x86/PAT : oid.mp3.decoder:4051 map pfn RAM range req write-combining for [mem 0x73739000-0x73739fff], got write-back
+12-04 12:16:46.680     0     0 W x86/PAT : MediaCodec_loop:4046 map pfn RAM range req write-combining for [mem 0x6fe65000-0x6fe65fff], got write-back
+12-04 12:16:46.683     0     0 W x86/PAT : oid.mp3.decoder:4051 map pfn RAM range req write-combining for [mem 0x6fea5000-0x6fea5fff], got write-back
+12-04 12:16:46.690     0     0 W x86/PAT : oid.mp3.decoder:4051 map pfn RAM range req write-combining for [mem 0x6a55b000-0x6a55bfff], got write-back
+12-04 12:16:46.690     0     0 W x86/PAT : MediaCodec_loop:4046 map pfn RAM range req write-combining for [mem 0x6fea5000-0x6fea5fff], got write-back
+12-04 12:16:46.694     0     0 W x86/PAT : oid.mp3.decoder:4051 map pfn RAM range req write-combining for [mem 0x6fe65000-0x6fe65fff], got write-back
+12-04 12:16:46.700     0     0 W x86/PAT : oid.mp3.decoder:4051 map pfn RAM range req write-combining for [mem 0x72822000-0x72822fff], got write-back
+12-04 12:16:46.702     0     0 W x86/PAT : MediaCodec_loop:4046 map pfn RAM range req write-combining for [mem 0x6fe65000-0x6fe65fff], got write-back
+12-04 12:16:46.704     0     0 W x86/PAT : oid.mp3.decoder:4051 map pfn RAM range req write-combining for [mem 0x6fea5000-0x6fea5fff], got write-back
+12-04 12:16:46.719     0     0 W x86/PAT : oid.mp3.decoder:4051 map pfn RAM range req write-combining for [mem 0x6fde5000-0x6fde5fff], got write-back
+12-04 12:16:46.719     0     0 W x86/PAT : MediaCodec_loop:4046 map pfn RAM range req write-combining for [mem 0x6fea5000-0x6fea5fff], got write-back
+12-04 12:16:46.722     0     0 W x86/PAT : oid.mp3.decoder:4051 map pfn RAM range req write-combining for [mem 0x6fe65000-0x6fe65fff], got write-back
+12-04 12:16:46.730     0     0 W x86/PAT : oid.mp3.decoder:4051 map pfn RAM range req write-combining for [mem 0x73739000-0x73739fff], got write-back
+12-04 12:16:46.733     0     0 W x86/PAT : MediaCodec_loop:4046 map pfn RAM range req write-combining for [mem 0x6fe65000-0x6fe65fff], got write-back
+12-04 12:16:46.736     0     0 W x86/PAT : oid.mp3.decoder:4051 map pfn RAM range req write-combining for [mem 0x6fea5000-0x6fea5fff], got write-back
+12-04 12:16:46.743     0     0 W x86/PAT : oid.mp3.decoder:4051 map pfn RAM range req write-combining for [mem 0x6a55b000-0x6a55bfff], got write-back
+12-04 12:16:46.748     0     0 W x86/PAT : oid.mp3.decoder:4051 map pfn RAM range req write-combining for [mem 0x6fe65000-0x6fe65fff], got write-back
+12-04 12:16:46.751     0     0 W x86/PAT : MediaCodec_loop:4046 map pfn RAM range req write-combining for [mem 0x6fea5000-0x6fea5fff], got write-back
+12-04 12:16:46.759     0     0 W x86/PAT : oid.mp3.decoder:4051 map pfn RAM range req write-combining for [mem 0x72822000-0x72822fff], got write-back
+12-04 12:16:46.766     0     0 W x86/PAT : oid.mp3.decoder:4051 map pfn RAM range req write-combining for [mem 0x6fb27000-0x6fb27fff], got write-back
+12-04 12:16:46.769     0     0 W x86/PAT : oid.mp3.decoder:4051 map pfn RAM range req write-combining for [mem 0x6fde5000-0x6fde5fff], got write-back
+12-04 12:16:46.770     0     0 W x86/PAT : MediaCodec_loop:4046 map pfn RAM range req write-combining for [mem 0x6fe65000-0x6fe65fff], got write-back
+12-04 12:16:46.774     0     0 W x86/PAT : oid.mp3.decoder:4051 map pfn RAM range req write-combining for [mem 0x6fea5000-0x6fea5fff], got write-back
+12-04 12:16:46.716   691   691 V AvrcpMediaPlayerWrapper: onPlaybackStateChanged(): fr.spotifeur : PlaybackState {state=3, position=54210, buffered position=130768, speed=1.0, updated=269058, actions=7339995, custom actions=[], active item id=1, error=null}
+12-04 12:16:46.716   712   712 V MediaTimeout: processState: PlaybackState {state=3, position=54210, buffered position=130768, speed=1.0, updated=269058, actions=7339995, custom actions=[], active item id=1, error=null}
+12-04 12:16:46.740  5068  5068 W AccessibilityNodeInfoDumper: Fetch time: 23ms
 --------- beginning of system
-12-04 11:09:40.985   507  3290 W WindowManager: removeWindowToken: Attempted to remove non-existing token: android.os.Binder@8000dcf
-12-04 11:09:40.995  4639  4653 V UiAutomation: Init UiAutomation@1661542[id=-1, flags=0]
-12-04 11:09:40.999  4639  4639 D AndroidRuntime: Shutting down VM
-12-04 11:09:41.528  4657  4657 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
-12-04 11:09:41.534  4657  4657 E libc    : Access denied finding property "persist.device_config.runtime_native_boot.profilebootclasspath"
-12-04 11:09:41.534  4657  4657 E libc    : Access denied finding property "persist.device_config.runtime_native_boot.enable_apex_image"
-12-04 11:09:41.534  4657  4657 I AndroidRuntime: Using default boot image
-12-04 11:09:41.534  4657  4657 E libc    : Access denied finding property "persist.device_config.runtime_native_boot.disable_lock_profiling"
-12-04 11:09:41.534  4657  4657 I AndroidRuntime: Leaving lock profiling enabled
-12-04 11:09:41.534  4657  4657 E libc    : Access denied finding property "persist.device_config.runtime_native_boot.enable_generational_cc"
-12-04 11:09:41.536  4657  4657 I app_process: Core platform API reporting enabled, enforcing=false
-12-04 11:09:41.528  4657  4657 W app_process: type=1400 audit(0.0:449): avc: denied { read } for name="u:object_r:device_config_runtime_native_boot_prop:s0" dev="tmpfs" ino=8377 scontext=u:r:shell:s0 tcontext=u:object_r:device_config_runtime_native_boot_prop:s0 tclass=file permissive=0
-12-04 11:09:41.528  4657  4657 I chatty  : uid=2000(shell) app_process identical 2 lines
-12-04 11:09:41.528  4657  4657 W app_process: type=1400 audit(0.0:452): avc: denied { read } for name="u:object_r:device_config_runtime_native_boot_prop:s0" dev="tmpfs" ino=8377 scontext=u:r:shell:s0 tcontext=u:object_r:device_config_runtime_native_boot_prop:s0 tclass=file permissive=0
-12-04 11:09:41.603  4657  4657 D app_process: Time zone APEX ICU file found: /apex/com.android.tzdata/etc/icu/icu_tzdata.dat
-12-04 11:09:41.604  4657  4657 D app_process: I18n APEX ICU file found: /apex/com.android.i18n/etc/icu/icudt66l.dat
-12-04 11:09:41.607  4657  4657 W app_process: Unexpected CPU variant for X86 using defaults: x86_64
-12-04 11:09:41.607  4657  4657 I app_process: The ClassLoaderContext is a special shared library.
-12-04 11:09:41.619  4657  4657 W app_process: JNI RegisterNativeMethods: attempt to register 0 native methods for android.media.AudioAttributes
-12-04 11:09:41.622  4657  4657 D AndroidRuntime: Calling main entry com.android.commands.input.Input
-12-04 11:09:41.636  4657  4657 D AndroidRuntime: Shutting down VM
-12-04 11:09:41.657   507  1800 I system_server: oneway function results will be dropped but finished with status OK and parcel size 4
-12-04 11:09:41.790   507  1379 I system_server: oneway function results will be dropped but finished with status OK and parcel size 4
-12-04 11:09:41.828   701   701 V AvrcpMediaPlayerWrapper: onPlaybackStateChanged(): fr.spotifeur : PlaybackState {state=3, position=42410, buffered position=130768, speed=1.0, updated=250246, actions=7339995, custom actions=[], active item id=1, error=null}
-12-04 11:09:41.829   719   719 V MediaTimeout: processState: PlaybackState {state=3, position=42410, buffered position=130768, speed=1.0, updated=250246, actions=7339995, custom actions=[], active item id=1, error=null}
-12-04 11:09:43.038  4670  4670 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
-12-04 11:09:43.040  4670  4670 E libc    : Access denied finding property "persist.device_config.runtime_native_boot.profilebootclasspath"
-12-04 11:09:43.040  4670  4670 E libc    : Access denied finding property "persist.device_config.runtime_native_boot.enable_apex_image"
-12-04 11:09:43.040  4670  4670 I AndroidRuntime: Using default boot image
-12-04 11:09:43.040  4670  4670 E libc    : Access denied finding property "persist.device_config.runtime_native_boot.disable_lock_profiling"
-12-04 11:09:43.040  4670  4670 I AndroidRuntime: Leaving lock profiling enabled
-12-04 11:09:43.040  4670  4670 E libc    : Access denied finding property "persist.device_config.runtime_native_boot.enable_generational_cc"
-12-04 11:09:43.041  4670  4670 I app_process: Core platform API reporting enabled, enforcing=false
-12-04 11:09:43.036  4670  4670 W app_process: type=1400 audit(0.0:453): avc: denied { read } for name="u:object_r:device_config_runtime_native_boot_prop:s0" dev="tmpfs" ino=8377 scontext=u:r:shell:s0 tcontext=u:object_r:device_config_runtime_native_boot_prop:s0 tclass=file permissive=0
-12-04 11:09:43.036  4670  4670 I chatty  : uid=2000(shell) app_process identical 2 lines
-12-04 11:09:43.036  4670  4670 W app_process: type=1400 audit(0.0:456): avc: denied { read } for name="u:object_r:device_config_runtime_native_boot_prop:s0" dev="tmpfs" ino=8377 scontext=u:r:shell:s0 tcontext=u:object_r:device_config_runtime_native_boot_prop:s0 tclass=file permissive=0
-12-04 11:09:43.116  4670  4670 D app_process: Time zone APEX ICU file found: /apex/com.android.tzdata/etc/icu/icu_tzdata.dat
-12-04 11:09:43.116  4670  4670 D app_process: I18n APEX ICU file found: /apex/com.android.i18n/etc/icu/icudt66l.dat
-12-04 11:09:43.120  4670  4670 W app_process: Unexpected CPU variant for X86 using defaults: x86_64
-12-04 11:09:43.120  4670  4670 I app_process: The ClassLoaderContext is a special shared library.
-12-04 11:09:43.130  4670  4670 W app_process: JNI RegisterNativeMethods: attempt to register 0 native methods for android.media.AudioAttributes
-12-04 11:09:43.134  4670  4670 D AndroidRuntime: Calling main entry com.android.commands.input.Input
-12-04 11:09:43.137   507   539 D AutofillManagerService: onBackKeyPressed()
-12-04 11:09:43.139  4670  4670 D AndroidRuntime: Shutting down VM
-12-04 11:09:43.831   701   701 E AvrcpMediaPlayerWrapper: Timeout while waiting for metadata to sync for fr.spotifeur
-12-04 11:09:43.832   701   701 E AvrcpMediaPlayerWrapper:   └ Current Metadata: { mediaId="currsong" title="UI test tone B" artist="HARSH MUSIC local QA" album="UI test album B" duration=239999 trackPosition=1/1 }
-12-04 11:09:43.832   701   701 E AvrcpMediaPlayerWrapper:   └ Current Playstate: PlaybackState {state=3, position=44415, buffered position=130768, speed=1.0, updated=252251, actions=7339995, custom actions=[], active item id=1, error=null}
-12-04 11:09:43.832   701   701 E AvrcpMediaPlayerWrapper:   └ QueueItem(0): { mediaId="NowPlayingId0" title="UI test tone A" artist="HARSH MUSIC local QA" album="" duration=0 trackPosition=1/2 }
-12-04 11:09:43.832   701   701 E AvrcpMediaPlayerWrapper:   └ QueueItem(1): { mediaId="NowPlayingId1" title="UI test tone B" artist="HARSH MUSIC local QA" album="" duration=0 trackPosition=2/2 }
-12-04 11:09:43.833   701   701 V AvrcpMediaPlayerWrapper: trySendMediaUpdate(): Metadata has been updated for fr.spotifeur
-12-04 11:09:43.833   701   701 D AvrcpMediaPlayerList: sendMediaUpdate
-12-04 11:09:43.833   701   701 D AvrcpMediaPlayerList: sendMediaUpdate state=PlaybackState {state=3, position=44415, buffered position=130768, speed=1.0, updated=252251, actions=7339995, custom actions=[], active item id=1, error=null}
-12-04 11:09:43.833   701   701 D AvrcpTargetService: onMediaUpdated: track_changed=false state=true queue=false
-12-04 11:09:43.833   701   701 D AvrcpNativeInterface: sendMediaUpdate: metadata=false playStatus=true queue=false
-12-04 11:09:43.833   701   701 D AvrcpTargetJni: sendMediaUpdateNative
-12-04 11:09:43.833   701   701 I bt_stack: [INFO:avrcp_service.cc(346)] virtual void bluetooth::avrcp::AvrcpService::SendMediaUpdate(bool, bool, bool) track_changed=0 :  play_state=1 :  queue=0
-12-04 11:09:44.387  4683  4683 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
-12-04 11:09:44.389  4683  4683 E libc    : Access denied finding property "persist.device_config.runtime_native_boot.profilebootclasspath"
-12-04 11:09:44.389  4683  4683 E libc    : Access denied finding property "persist.device_config.runtime_native_boot.enable_apex_image"
-12-04 11:09:44.389  4683  4683 I AndroidRuntime: Using default boot image
-12-04 11:09:44.389  4683  4683 E libc    : Access denied finding property "persist.device_config.runtime_native_boot.disable_lock_profiling"
-12-04 11:09:44.389  4683  4683 I AndroidRuntime: Leaving lock profiling enabled
-12-04 11:09:44.389  4683  4683 E libc    : Access denied finding property "persist.device_config.runtime_native_boot.enable_generational_cc"
-12-04 11:09:44.390  4683  4683 I app_process: Core platform API reporting enabled, enforcing=false
-12-04 11:09:44.388  4683  4683 W app_process: type=1400 audit(0.0:457): avc: denied { read } for name="u:object_r:device_config_runtime_native_boot_prop:s0" dev="tmpfs" ino=8377 scontext=u:r:shell:s0 tcontext=u:object_r:device_config_runtime_native_boot_prop:s0 tclass=file permissive=0
-12-04 11:09:44.388  4683  4683 I chatty  : uid=2000(shell) app_process identical 2 lines
-12-04 11:09:44.388  4683  4683 W app_process: type=1400 audit(0.0:460): avc: denied { read } for name="u:object_r:device_config_runtime_native_boot_prop:s0" dev="tmpfs" ino=8377 scontext=u:r:shell:s0 tcontext=u:object_r:device_config_runtime_native_boot_prop:s0 tclass=file permissive=0
-12-04 11:09:44.470  4683  4683 D app_process: Time zone APEX ICU file found: /apex/com.android.tzdata/etc/icu/icu_tzdata.dat
-12-04 11:09:44.470  4683  4683 D app_process: I18n APEX ICU file found: /apex/com.android.i18n/etc/icu/icudt66l.dat
-12-04 11:09:44.474  4683  4683 W app_process: Unexpected CPU variant for X86 using defaults: x86_64
-12-04 11:09:44.475  4683  4683 I app_process: The ClassLoaderContext is a special shared library.
-12-04 11:09:44.476  4683  4683 I app_process: The ClassLoaderContext is a special shared library.
-12-04 11:09:44.486  4683  4683 W app_process: JNI RegisterNativeMethods: attempt to register 0 native methods for android.media.AudioAttributes
-12-04 11:09:44.489  4683  4683 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
-12-04 11:09:44.503  4683  4697 V UiAutomation: Init UiAutomation@e93194f[id=47, flags=0]
-12-04 11:09:44.846   719   719 V MediaTimeout: processState: PlaybackState {state=3, position=45338, buffered position=130768, speed=1.0, updated=253264, actions=7339995, custom actions=[], active item id=1, error=null}
-12-04 11:09:44.846   701   701 V AvrcpMediaPlayerWrapper: onPlaybackStateChanged(): fr.spotifeur : PlaybackState {state=3, position=45338, buffered position=130768, speed=1.0, updated=253264, actions=7339995, custom actions=[], active item id=1, error=null}
-12-04 11:09:44.965   436  3804 D BufferPoolAccessor2.0: bufferpool2 0x704e47bc3788 : 4(9216 size) total buffers - 1(2304 size) used buffers - 2907/2912 (recycle/alloc) - 23/2911 (fetch/transfer)
-12-04 11:09:45.497  3301  3799 D BufferPoolAccessor2.0: bufferpool2 0x792402680bc8 : 4(32768 size) total buffers - 4(32768 size) used buffers - 0/5 (recycle/alloc) - 10/5865 (fetch/transfer)
-12-04 11:09:45.661  4683  4683 W AccessibilityNodeInfoDumper: Fetch time: 75ms
-12-04 11:09:45.662   507  1379 W WindowManager: removeWindowToken: Attempted to remove non-existing token: android.os.Binder@4762b92
-12-04 11:09:45.662  4683  4697 V UiAutomation: Init UiAutomation@e93194f[id=-1, flags=0]
-12-04 11:09:45.673  4683  4683 D AndroidRuntime: Shutting down VM
-12-04 11:09:46.133   494   494 E wifi_forwarder: qemu_pipe_open_ns:62: Could not connect to the 'pipe:qemud:wififorward' service: Invalid argument
-12-04 11:09:46.133   494   494 E wifi_forwarder: RemoteConnection failed to initialize: RemoteConnection failed to open pipe
-12-04 11:09:46.150   489   489 E netmgr  : qemu_pipe_open_ns:62: Could not connect to the 'pipe:qemud:network' service: Invalid argument
-12-04 11:09:46.150   489   489 E netmgr  : Failed to open QEMU pipe 'qemud:network': Invalid argument
-12-04 11:09:46.186  4701  4701 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
-12-04 11:09:46.189  4701  4701 E libc    : Access denied finding property "persist.device_config.runtime_native_boot.profilebootclasspath"
-12-04 11:09:46.189  4701  4701 E libc    : Access denied finding property "persist.device_config.runtime_native_boot.enable_apex_image"
-12-04 11:09:46.189  4701  4701 I AndroidRuntime: Using default boot image
-12-04 11:09:46.189  4701  4701 E libc    : Access denied finding property "persist.device_config.runtime_native_boot.disable_lock_profiling"
-12-04 11:09:46.189  4701  4701 I AndroidRuntime: Leaving lock profiling enabled
-12-04 11:09:46.189  4701  4701 E libc    : Access denied finding property "persist.device_config.runtime_native_boot.enable_generational_cc"
-12-04 11:09:46.190  4701  4701 I app_process: Core platform API reporting enabled, enforcing=false
-12-04 11:09:46.184  4701  4701 W app_process: type=1400 audit(0.0:461): avc: denied { read } for name="u:object_r:device_config_runtime_native_boot_prop:s0" dev="tmpfs" ino=8377 scontext=u:r:shell:s0 tcontext=u:object_r:device_config_runtime_native_boot_prop:s0 tclass=file permissive=0
-12-04 11:09:46.188  4701  4701 I chatty  : uid=2000(shell) app_process identical 1 line
-12-04 11:09:46.188  4701  4701 W app_process: type=1400 audit(0.0:463): avc: denied { read } for name="u:object_r:device_config_runtime_native_boot_prop:s0" dev="tmpfs" ino=8377 scontext=u:r:shell:s0 tcontext=u:object_r:device_config_runtime_native_boot_prop:s0 tclass=file permissive=0
-12-04 11:09:46.249  4701  4701 D app_process: Time zone APEX ICU file found: /apex/com.android.tzdata/etc/icu/icu_tzdata.dat
-12-04 11:09:46.249  4701  4701 D app_process: I18n APEX ICU file found: /apex/com.android.i18n/etc/icu/icudt66l.dat
-12-04 11:09:46.188  4701  4701 W app_process: type=1400 audit(0.0:464): avc: denied { read } for name="u:object_r:device_config_runtime_native_boot_prop:s0" dev="tmpfs" ino=8377 scontext=u:r:shell:s0 tcontext=u:object_r:device_config_runtime_native_boot_prop:s0 tclass=file permissive=0
-12-04 11:09:46.253  4701  4701 W app_process: Unexpected CPU variant for X86 using defaults: x86_64
-12-04 11:09:46.254  4701  4701 I app_process: The ClassLoaderContext is a special shared library.
-12-04 11:09:46.263  4701  4701 W app_process: JNI RegisterNativeMethods: attempt to register 0 native methods for android.media.AudioAttributes
-12-04 11:09:46.268  4701  4701 D AndroidRuntime: Calling main entry com.android.commands.input.Input
-12-04 11:09:46.280  4701  4701 D AndroidRuntime: Shutting down VM
-12-04 11:09:46.283   507  2516 I system_server: oneway function results will be dropped but finished with status OK and parcel size 4
-12-04 11:09:46.416   507  2516 I system_server: oneway function results will be dropped but finished with status OK and parcel size 4
-12-04 11:09:46.856   701   701 E AvrcpMediaPlayerWrapper: Timeout while waiting for metadata to sync for fr.spotifeur
-12-04 11:09:46.857   701   701 E AvrcpMediaPlayerWrapper:   └ Current Metadata: { mediaId="currsong" title="UI test tone B" artist="HARSH MUSIC local QA" album="UI test album B" duration=239999 trackPosition=1/1 }
-12-04 11:09:46.860   701   701 E AvrcpMediaPlayerWrapper:   └ Current Playstate: PlaybackState {state=3, position=47351, buffered position=130768, speed=1.0, updated=255277, actions=7339995, custom actions=[], active item id=1, error=null}
-12-04 11:09:46.862   701   701 E AvrcpMediaPlayerWrapper:   └ QueueItem(0): { mediaId="NowPlayingId0" title="UI test tone A" artist="HARSH MUSIC local QA" album="" duration=0 trackPosition=1/2 }
-12-04 11:09:46.862   701   701 E AvrcpMediaPlayerWrapper:   └ QueueItem(1): { mediaId="NowPlayingId1" title="UI test tone B" artist="HARSH MUSIC local QA" album="" duration=0 trackPosition=2/2 }
-12-04 11:09:46.863   701   701 V AvrcpMediaPlayerWrapper: trySendMediaUpdate(): Metadata has been updated for fr.spotifeur
-12-04 11:09:46.863   701   701 D AvrcpMediaPlayerList: sendMediaUpdate
-12-04 11:09:46.863   701   701 D AvrcpMediaPlayerList: sendMediaUpdate state=PlaybackState {state=3, position=47355, buffered position=130768, speed=1.0, updated=255281, actions=7339995, custom actions=[], active item id=1, error=null}
-12-04 11:09:46.863   701   701 D AvrcpTargetService: onMediaUpdated: track_changed=false state=true queue=false
-12-04 11:09:46.863   701   701 D AvrcpNativeInterface: sendMediaUpdate: metadata=false playStatus=true queue=false
-12-04 11:09:46.863   701   701 D AvrcpTargetJni: sendMediaUpdateNative
-12-04 11:09:46.863   701   701 I bt_stack: [INFO:avrcp_service.cc(346)] virtual void bluetooth::avrcp::AvrcpService::SendMediaUpdate(bool, bool, bool) track_changed=0 :  play_state=1 :  queue=0
-12-04 11:09:47.455   359   443 D AudioFlinger: mixer(0x752acf9dc040) throttle end: throttle time(1)
-12-04 11:09:47.716  4714  4714 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
-12-04 11:09:47.738   359   443 D AudioFlinger: mixer(0x752acf9dc040) throttle end: throttle time(5)
-12-04 11:09:47.738  4714  4714 E libc    : Access denied finding property "persist.device_config.runtime_native_boot.profilebootclasspath"
-12-04 11:09:47.738  4714  4714 E libc    : Access denied finding property "persist.device_config.runtime_native_boot.enable_apex_image"
-12-04 11:09:47.738  4714  4714 I AndroidRuntime: Using default boot image
-12-04 11:09:47.738  4714  4714 E libc    : Access denied finding property "persist.device_config.runtime_native_boot.disable_lock_profiling"
-12-04 11:09:47.738  4714  4714 I AndroidRuntime: Leaving lock profiling enabled
-12-04 11:09:47.739  4714  4714 E libc    : Access denied finding property "persist.device_config.runtime_native_boot.enable_generational_cc"
-12-04 11:09:47.743  4714  4714 I app_process: Core platform API reporting enabled, enforcing=false
-12-04 11:09:47.765   359   443 D AudioFlinger: mixer(0x752acf9dc040) throttle end: throttle time(6)
-12-04 11:09:47.848  4714  4714 D app_process: Time zone APEX ICU file found: /apex/com.android.tzdata/etc/icu/icu_tzdata.dat
-12-04 11:09:47.848  4714  4714 D app_process: I18n APEX ICU file found: /apex/com.android.i18n/etc/icu/icudt66l.dat
-12-04 11:09:47.852  4714  4714 W app_process: Unexpected CPU variant for X86 using defaults: x86_64
-12-04 11:09:47.861  4714  4714 I app_process: The ClassLoaderContext is a special shared library.
-12-04 11:09:47.862  4714  4714 I app_process: The ClassLoaderContext is a special shared library.
-12-04 11:09:47.870  4714  4714 W app_process: JNI RegisterNativeMethods: attempt to register 0 native methods for android.media.AudioAttributes
-12-04 11:09:47.874  4714  4714 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
-12-04 11:09:47.716  4714  4714 W app_process: type=1400 audit(0.0:465): avc: denied { read } for name="u:object_r:device_config_runtime_native_boot_prop:s0" dev="tmpfs" ino=8377 scontext=u:r:shell:s0 tcontext=u:object_r:device_config_runtime_native_boot_prop:s0 tclass=file permissive=0
-12-04 11:09:47.736  4714  4714 W app_process: type=1400 audit(0.0:466): avc: denied { read } for name="u:object_r:device_config_runtime_native_boot_prop:s0" dev="tmpfs" ino=8377 scontext=u:r:shell:s0 tcontext=u:object_r:device_config_runtime_native_boot_prop:s0 tclass=file permissive=0
-12-04 11:09:47.898   701   701 V AvrcpMediaPlayerWrapper: onPlaybackStateChanged(): fr.spotifeur : PlaybackState {state=3, position=48499, buffered position=130768, speed=1.0, updated=256316, actions=7339995, custom actions=[], active item id=1, error=null}
-12-04 11:09:47.736  4714  4714 W app_process: type=1400 audit(0.0:467): avc: denied { read } for name="u:object_r:device_config_runtime_native_boot_prop:s0" dev="tmpfs" ino=8377 scontext=u:r:shell:s0 tcontext=u:object_r:device_config_runtime_native_boot_prop:s0 tclass=file permissive=0
-12-04 11:09:47.904   719   719 V MediaTimeout: processState: PlaybackState {state=3, position=48499, buffered position=130768, speed=1.0, updated=256316, actions=7339995, custom actions=[], active item id=1, error=null}
-12-04 11:09:47.736  4714  4714 W app_process: type=1400 audit(0.0:468): avc: denied { read } for name="u:object_r:device_config_runtime_native_boot_prop:s0" dev="tmpfs" ino=8377 scontext=u:r:shell:s0 tcontext=u:object_r:device_config_runtime_native_boot_prop:s0 tclass=file permissive=0
-12-04 11:09:47.917  4714  4728 V UiAutomation: Init UiAutomation@9eb3efb[id=48, flags=0]
-12-04 11:09:49.120  4714  4714 W AccessibilityNodeInfoDumper: Fetch time: 104ms
-12-04 11:09:49.120   507  1800 W WindowManager: removeWindowToken: Attempted to remove non-existing token: android.os.Binder@5fa8751
-12-04 11:09:49.121  4714  4728 V UiAutomation: Init UiAutomation@9eb3efb[id=-1, flags=0]
-12-04 11:09:49.127  4714  4714 D AndroidRuntime: Shutting down VM
-12-04 11:09:49.472   359   443 D AudioFlinger: mixer(0x752acf9dc040) throttle end: throttle time(2)
-12-04 11:09:49.536   359   443 D AudioFlinger: mixer(0x752acf9dc040) throttle end: throttle time(4)
-12-04 11:09:49.703  4733  4733 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
-12-04 11:09:49.711  4733  4733 E libc    : Access denied finding property "persist.device_config.runtime_native_boot.profilebootclasspath"
-12-04 11:09:49.711  4733  4733 E libc    : Access denied finding property "persist.device_config.runtime_native_boot.enable_apex_image"
-12-04 11:09:49.711  4733  4733 I AndroidRuntime: Using default boot image
-12-04 11:09:49.711  4733  4733 E libc    : Access denied finding property "persist.device_config.runtime_native_boot.disable_lock_profiling"
-12-04 11:09:49.711  4733  4733 I AndroidRuntime: Leaving lock profiling enabled
-12-04 11:09:49.711  4733  4733 E libc    : Access denied finding property "persist.device_config.runtime_native_boot.enable_generational_cc"
-12-04 11:09:49.713  4733  4733 I app_process: Core platform API reporting enabled, enforcing=false
-12-04 11:09:49.704  4733  4733 W app_process: type=1400 audit(0.0:469): avc: denied { read } for name="u:object_r:device_config_runtime_native_boot_prop:s0" dev="tmpfs" ino=8377 scontext=u:r:shell:s0 tcontext=u:object_r:device_config_runtime_native_boot_prop:s0 tclass=file permissive=0
-12-04 11:09:49.708  4733  4733 I chatty  : uid=2000(shell) app_process identical 2 lines
-12-04 11:09:49.708  4733  4733 W app_process: type=1400 audit(0.0:472): avc: denied { read } for name="u:object_r:device_config_runtime_native_boot_prop:s0" dev="tmpfs" ino=8377 scontext=u:r:shell:s0 tcontext=u:object_r:device_config_runtime_native_boot_prop:s0 tclass=file permissive=0
-12-04 11:09:49.805  4733  4733 D app_process: Time zone APEX ICU file found: /apex/com.android.tzdata/etc/icu/icu_tzdata.dat
-12-04 11:09:49.805  4733  4733 D app_process: I18n APEX ICU file found: /apex/com.android.i18n/etc/icu/icudt66l.dat
-12-04 11:09:49.809  4733  4733 W app_process: Unexpected CPU variant for X86 using defaults: x86_64
-12-04 11:09:49.809  4733  4733 I app_process: The ClassLoaderContext is a special shared library.
-12-04 11:09:49.817  4733  4733 W app_process: JNI RegisterNativeMethods: attempt to register 0 native methods for android.media.AudioAttributes
-12-04 11:09:49.821  4733  4733 D AndroidRuntime: Calling main entry com.android.commands.input.Input
-12-04 11:09:49.871  4733  4733 D AndroidRuntime: Shutting down VM
-12-04 11:09:49.890   507  1800 I system_server: oneway function results will be dropped but finished with status OK and parcel size 4
-12-04 11:09:49.901   701   701 E AvrcpMediaPlayerWrapper: Timeout while waiting for metadata to sync for fr.spotifeur
-12-04 11:09:49.901   701   701 E AvrcpMediaPlayerWrapper:   └ Current Metadata: { mediaId="currsong" title="UI test tone B" artist="HARSH MUSIC local QA" album="UI test album B" duration=239999 trackPosition=1/1 }
-12-04 11:09:49.901   701   701 E AvrcpMediaPlayerWrapper:   └ Current Playstate: PlaybackState {state=3, position=50503, buffered position=130768, speed=1.0, updated=258320, actions=7339995, custom actions=[], active item id=1, error=null}
-12-04 11:09:49.901   701   701 E AvrcpMediaPlayerWrapper:   └ QueueItem(0): { mediaId="NowPlayingId0" title="UI test tone A" artist="HARSH MUSIC local QA" album="" duration=0 trackPosition=1/2 }
-12-04 11:09:49.901   701   701 E AvrcpMediaPlayerWrapper:   └ QueueItem(1): { mediaId="NowPlayingId1" title="UI test tone B" artist="HARSH MUSIC local QA" album="" duration=0 trackPosition=2/2 }
-12-04 11:09:49.902   701   701 V AvrcpMediaPlayerWrapper: trySendMediaUpdate(): Metadata has been updated for fr.spotifeur
-12-04 11:09:49.902   701   701 D AvrcpMediaPlayerList: sendMediaUpdate
-12-04 11:09:49.902   701   701 D AvrcpMediaPlayerList: sendMediaUpdate state=PlaybackState {state=3, position=50503, buffered position=130768, speed=1.0, updated=258320, actions=7339995, custom actions=[], active item id=1, error=null}
-12-04 11:09:49.902   701   701 D AvrcpTargetService: onMediaUpdated: track_changed=false state=true queue=false
-12-04 11:09:49.902   701   701 D AvrcpNativeInterface: sendMediaUpdate: metadata=false playStatus=true queue=false
-12-04 11:09:49.902   701   701 D AvrcpTargetJni: sendMediaUpdateNative
-12-04 11:09:49.902   701   701 I bt_stack: [INFO:avrcp_service.cc(346)] virtual void bluetooth::avrcp::AvrcpService::SendMediaUpdate(bool, bool, bool) track_changed=0 :  play_state=1 :  queue=0
-12-04 11:09:50.023   507  1800 I system_server: oneway function results will be dropped but finished with status OK and parcel size 4
-12-04 11:09:50.178   359   443 D AudioFlinger: mixer(0x752acf9dc040) throttle end: throttle time(6)
-12-04 11:09:50.266   359   443 D AudioFlinger: mixer(0x752acf9dc040) throttle end: throttle time(10)
-12-04 11:09:50.317   436  3804 D BufferPoolAccessor2.0: bufferpool2 0x704e47bc3788 : 4(9216 size) total buffers - 1(2304 size) used buffers - 3115/3120 (recycle/alloc) - 25/3119 (fetch/transfer)
-12-04 11:09:50.444   359   443 D AudioFlinger: mixer(0x752acf9dc040) throttle end: throttle time(9)
-12-04 11:09:50.775   359   443 D AudioFlinger: mixer(0x752acf9dc040) throttle end: throttle time(16)
-12-04 11:09:50.866  3301  3799 D BufferPoolAccessor2.0: bufferpool2 0x792402680bc8 : 4(32768 size) total buffers - 4(32768 size) used buffers - 0/5 (recycle/alloc) - 10/6281 (fetch/transfer)
-12-04 11:09:50.915   701   701 V AvrcpMediaPlayerWrapper: onPlaybackStateChanged(): fr.spotifeur : PlaybackState {state=3, position=51495, buffered position=130768, speed=1.0, updated=259331, actions=7339995, custom actions=[], active item id=1, error=null}
-12-04 11:09:50.915   719   719 V MediaTimeout: processState: PlaybackState {state=3, position=51495, buffered position=130768, speed=1.0, updated=259331, actions=7339995, custom actions=[], active item id=1, error=null}
-12-04 11:09:52.409  4746  4746 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
-12-04 11:09:52.419  4746  4746 E libc    : Access denied finding property "persist.device_config.runtime_native_boot.profilebootclasspath"
-12-04 11:09:52.408  4746  4746 W app_process: type=1400 audit(0.0:473): avc: denied { read } for name="u:object_r:device_config_runtime_native_boot_prop:s0" dev="tmpfs" ino=8377 scontext=u:r:shell:s0 tcontext=u:object_r:device_config_runtime_native_boot_prop:s0 tclass=file permissive=0
-12-04 11:09:52.424  4746  4746 E libc    : Access denied finding property "persist.device_config.runtime_native_boot.enable_apex_image"
-12-04 11:09:52.424  4746  4746 I AndroidRuntime: Using default boot image
-12-04 11:09:52.424  4746  4746 E libc    : Access denied finding property "persist.device_config.runtime_native_boot.disable_lock_profiling"
-12-04 11:09:52.424  4746  4746 I AndroidRuntime: Leaving lock profiling enabled
-12-04 11:09:52.424  4746  4746 E libc    : Access denied finding property "persist.device_config.runtime_native_boot.enable_generational_cc"
-12-04 11:09:52.429  4746  4746 I app_process: Core platform API reporting enabled, enforcing=false
-12-04 11:09:52.416  4746  4746 W app_process: type=1400 audit(0.0:474): avc: denied { read } for name="u:object_r:device_config_runtime_native_boot_prop:s0" dev="tmpfs" ino=8377 scontext=u:r:shell:s0 tcontext=u:object_r:device_config_runtime_native_boot_prop:s0 tclass=file permissive=0
-12-04 11:09:52.416  4746  4746 I chatty  : uid=2000(shell) app_process identical 1 line
-12-04 11:09:52.416  4746  4746 W app_process: type=1400 audit(0.0:476): avc: denied { read } for name="u:object_r:device_config_runtime_native_boot_prop:s0" dev="tmpfs" ino=8377 scontext=u:r:shell:s0 tcontext=u:object_r:device_config_runtime_native_boot_prop:s0 tclass=file permissive=0
-12-04 11:09:52.520  4746  4746 D app_process: Time zone APEX ICU file found: /apex/com.android.tzdata/etc/icu/icu_tzdata.dat
-12-04 11:09:52.520  4746  4746 D app_process: I18n APEX ICU file found: /apex/com.android.i18n/etc/icu/icudt66l.dat
-12-04 11:09:52.524  4746  4746 W app_process: Unexpected CPU variant for X86 using defaults: x86_64
-12-04 11:09:52.525  4746  4746 I app_process: The ClassLoaderContext is a special shared library.
-12-04 11:09:52.525  4746  4746 I app_process: The ClassLoaderContext is a special shared library.
-12-04 11:09:52.533  4746  4746 W app_process: JNI RegisterNativeMethods: attempt to register 0 native methods for android.media.AudioAttributes
-12-04 11:09:52.537  4746  4746 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
-12-04 11:09:52.551  4746  4760 V UiAutomation: Init UiAutomation@c5fee84[id=49, flags=0]
-12-04 11:09:52.919   701   701 E AvrcpMediaPlayerWrapper: Timeout while waiting for metadata to sync for fr.spotifeur
-12-04 11:09:52.920   701   701 E AvrcpMediaPlayerWrapper:   └ Current Metadata: { mediaId="currsong" title="UI test tone B" artist="HARSH MUSIC local QA" album="UI test album B" duration=239999 trackPosition=1/1 }
-12-04 11:09:52.923   701   701 E AvrcpMediaPlayerWrapper:   └ Current Playstate: PlaybackState {state=3, position=53505, buffered position=130768, speed=1.0, updated=261341, actions=7339995, custom actions=[], active item id=1, error=null}
-12-04 11:09:52.923   701   701 E AvrcpMediaPlayerWrapper:   └ QueueItem(0): { mediaId="NowPlayingId0" title="UI test tone A" artist="HARSH MUSIC local QA" album="" duration=0 trackPosition=1/2 }
-12-04 11:09:52.923   701   701 E AvrcpMediaPlayerWrapper:   └ QueueItem(1): { mediaId="NowPlayingId1" title="UI test tone B" artist="HARSH MUSIC local QA" album="" duration=0 trackPosition=2/2 }
-12-04 11:09:52.924   701   701 V AvrcpMediaPlayerWrapper: trySendMediaUpdate(): Metadata has been updated for fr.spotifeur
-12-04 11:09:52.924   701   701 D AvrcpMediaPlayerList: sendMediaUpdate
-12-04 11:09:52.924   701   701 D AvrcpMediaPlayerList: sendMediaUpdate state=PlaybackState {state=3, position=53506, buffered position=130768, speed=1.0, updated=261342, actions=7339995, custom actions=[], active item id=1, error=null}
-12-04 11:09:52.924   701   701 D AvrcpTargetService: onMediaUpdated: track_changed=false state=true queue=false
-12-04 11:09:52.924   701   701 D AvrcpNativeInterface: sendMediaUpdate: metadata=false playStatus=true queue=false
-12-04 11:09:52.924   701   701 D AvrcpTargetJni: sendMediaUpdateNative
-12-04 11:09:52.924   701   701 I bt_stack: [INFO:avrcp_service.cc(346)] virtual void bluetooth::avrcp::AvrcpService::SendMediaUpdate(bool, bool, bool) track_changed=0 :  play_state=1 :  queue=0
-12-04 11:09:53.686  4746  4746 W AccessibilityNodeInfoDumper: Fetch time: 67ms
-12-04 11:09:53.687   507  1800 W WindowManager: removeWindowToken: Attempted to remove non-existing token: android.os.Binder@f1b4b8e
-12-04 11:09:53.687  4746  4760 V UiAutomation: Init UiAutomation@c5fee84[id=-1, flags=0]
-12-04 11:09:53.701  4746  4746 D AndroidRuntime: Shutting down VM
-12-04 11:09:53.916   719   719 V MediaTimeout: processState: PlaybackState {state=3, position=54420, buffered position=130768, speed=1.0, updated=262333, actions=7339995, custom actions=[], active item id=1, error=null}
-12-04 11:09:53.916   701   701 V AvrcpMediaPlayerWrapper: onPlaybackStateChanged(): fr.spotifeur : PlaybackState {state=3, position=54420, buffered position=130768, speed=1.0, updated=262333, actions=7339995, custom actions=[], active item id=1, error=null}
+12-04 12:16:46.741   506  1704 W WindowManager: removeWindowToken: Attempted to remove non-existing token: android.os.Binder@7210248
+12-04 12:16:46.741  5068  5081 V UiAutomation: Init UiAutomation@2966c8c[id=-1, flags=0]
+12-04 12:16:46.749  5068  5068 D AndroidRuntime: Shutting down VM
+12-04 12:16:46.991     0     0 W x86/PAT : MediaCodec_loop:4046 map pfn RAM range req write-combining for [mem 0x6fb27000-0x6fb27fff], got write-back
+12-04 12:16:46.995     0     0 W x86/PAT : MediaCodec_loop:4046 map pfn RAM range req write-combining for [mem 0x6fea5000-0x6fea5fff], got write-back
+12-04 12:16:47.004     0     0 W x86/PAT : oid.mp3.decoder:4051 map pfn RAM range req write-combining for [mem 0x73739000-0x73739fff], got write-back
+12-04 12:16:47.008     0     0 W x86/PAT : oid.mp3.decoder:4051 map pfn RAM range req write-combining for [mem 0x6fe65000-0x6fe65fff], got write-back
+12-04 12:16:47.011     0     0 W x86/PAT : oid.mp3.decoder:4051 map pfn RAM range req write-combining for [mem 0x6fde5000-0x6fde5fff], got write-back
+12-04 12:16:47.013     0     0 W x86/PAT : MediaCodec_loop:4046 map pfn RAM range req write-combining for [mem 0x6fe65000-0x6fe65fff], got write-back
+12-04 12:16:47.018     0     0 W x86/PAT : oid.mp3.decoder:4051 map pfn RAM range req write-combining for [mem 0x6fea5000-0x6fea5fff], got write-back
+12-04 12:16:47.021     0     0 W x86/PAT : oid.mp3.decoder:4051 map pfn RAM range req write-combining for [mem 0x6a55b000-0x6a55bfff], got write-back
+12-04 12:16:47.021     0     0 W x86/PAT : MediaCodec_loop:4046 map pfn RAM range req write-combining for [mem 0x6fea5000-0x6fea5fff], got write-back
+12-04 12:16:47.024     0     0 W x86/PAT : oid.mp3.decoder:4051 map pfn RAM range req write-combining for [mem 0x6fe65000-0x6fe65fff], got write-back
+12-04 12:16:47.032     0     0 W x86/PAT : oid.mp3.decoder:4051 map pfn RAM range req write-combining for [mem 0x72822000-0x72822fff], got write-back
+12-04 12:16:47.037     0     0 W x86/PAT : oid.mp3.decoder:4051 map pfn RAM range req write-combining for [mem 0x6fea5000-0x6fea5fff], got write-back
+12-04 12:16:47.038     0     0 W x86/PAT : MediaCodec_loop:4046 map pfn RAM range req write-combining for [mem 0x6fe65000-0x6fe65fff], got write-back
+12-04 12:16:47.041     0     0 W x86/PAT : oid.mp3.decoder:4051 map pfn RAM range req write-combining for [mem 0x73739000-0x73739fff], got write-back
+12-04 12:16:47.050     0     0 W x86/PAT : oid.mp3.decoder:4051 map pfn RAM range req write-combining for [mem 0x6fb27000-0x6fb27fff], got write-back
+12-04 12:16:47.051     0     0 W x86/PAT : MediaCodec_loop:4046 map pfn RAM range req write-combining for [mem 0x6fea5000-0x6fea5fff], got write-back
+12-04 12:16:47.057     0     0 W x86/PAT : MediaCodec_loop:4046 map pfn RAM range req write-combining for [mem 0x6fb27000-0x6fb27fff], got write-back
+12-04 12:16:47.065     0     0 W x86/PAT : oid.mp3.decoder:4051 map pfn RAM range req write-combining for [mem 0x6fde5000-0x6fde5fff], got write-back
+12-04 12:16:47.069     0     0 W x86/PAT : oid.mp3.decoder:4051 map pfn RAM range req write-combining for [mem 0x6fe65000-0x6fe65fff], got write-back
+12-04 12:16:47.074     0     0 W x86/PAT : MediaCodec_loop:4046 map pfn RAM range req write-combining for [mem 0x6fe65000-0x6fe65fff], got write-back
+12-04 12:16:47.079     0     0 W x86/PAT : oid.mp3.decoder:4051 map pfn RAM range req write-combining for [mem 0x6a55b000-0x6a55bfff], got write-back
+12-04 12:16:47.082     0     0 W x86/PAT : oid.mp3.decoder:4051 map pfn RAM range req write-combining for [mem 0x6fe65000-0x6fe65fff], got write-back
+12-04 12:16:47.087     0     0 W x86/PAT : oid.mp3.decoder:4051 map pfn RAM range req write-combining for [mem 0x72822000-0x72822fff], got write-back
+12-04 12:16:47.087     0     0 W x86/PAT : MediaCodec_loop:4046 map pfn RAM range req write-combining for [mem 0x6fe65000-0x6fe65fff], got write-back
+12-04 12:16:47.091     0     0 W x86/PAT : oid.mp3.decoder:4051 map pfn RAM range req write-combining for [mem 0x6fea5000-0x6fea5fff], got write-back
+12-04 12:16:47.105     0     0 W x86/PAT : oid.mp3.decoder:4051 map pfn RAM range req write-combining for [mem 0x73739000-0x73739fff], got write-back
+12-04 12:16:47.106     0     0 W x86/PAT : MediaCodec_loop:4046 map pfn RAM range req write-combining for [mem 0x6fea5000-0x6fea5fff], got write-back
+12-04 12:16:47.118     0     0 W x86/PAT : oid.mp3.decoder:4051 map pfn RAM range req write-combining for [mem 0x6fe65000-0x6fe65fff], got write-back
+12-04 12:16:47.122     0     0 W x86/PAT : oid.mp3.decoder:4051 map pfn RAM range req write-combining for [mem 0x6fde5000-0x6fde5fff], got write-back
+12-04 12:16:47.123     0     0 W x86/PAT : MediaCodec_loop:4046 map pfn RAM range req write-combining for [mem 0x6fe65000-0x6fe65fff], got write-back
+12-04 12:16:47.136     0     0 W x86/PAT : oid.mp3.decoder:4051 map pfn RAM range req write-combining for [mem 0x6fe65000-0x6fe65fff], got write-back
+12-04 12:16:47.144     0     0 W x86/PAT : MediaCodec_loop:4046 map pfn RAM range req write-combining for [mem 0x6fe65000-0x6fe65fff], got write-back
+12-04 12:16:47.149     0     0 W x86/PAT : oid.mp3.decoder:4051 map pfn RAM range req write-combining for [mem 0x6a55b000-0x6a55bfff], got write-back
+12-04 12:16:47.152     0     0 W x86/PAT : oid.mp3.decoder:4051 map pfn RAM range req write-combining for [mem 0x6fe65000-0x6fe65fff], got write-back
+12-04 12:16:47.156     0     0 W x86/PAT : MediaCodec_loop:4046 map pfn RAM range req write-combining for [mem 0x6fe65000-0x6fe65fff], got write-back
+12-04 12:16:47.159     0     0 W x86/PAT : oid.mp3.decoder:4051 map pfn RAM range req write-combining for [mem 0x72822000-0x72822fff], got write-back
+12-04 12:16:47.162     0     0 W x86/PAT : oid.mp3.decoder:4051 map pfn RAM range req write-combining for [mem 0x6fe65000-0x6fe65fff], got write-back
+12-04 12:16:47.165     0     0 W x86/PAT : oid.mp3.decoder:4051 map pfn RAM range req write-combining for [mem 0x73739000-0x73739fff], got write-back
+12-04 12:16:47.168     0     0 W x86/PAT : MediaCodec_loop:4046 map pfn RAM range req write-combining for [mem 0x6fe65000-0x6fe65fff], got write-back
+12-04 12:16:47.170     0     0 W x86/PAT : oid.mp3.decoder:4051 map pfn RAM range req write-combining for [mem 0x6fea5000-0x6fea5fff], got write-back
+12-04 12:16:47.176     0     0 W x86/PAT : oid.mp3.decoder:4051 map pfn RAM range req write-combining for [mem 0x6fde5000-0x6fde5fff], got write-back
+12-04 12:16:47.176     0     0 W x86/PAT : MediaCodec_loop:4046 map pfn RAM range req write-combining for [mem 0x6fea5000-0x6fea5fff], got write-back
+12-04 12:16:47.179     0     0 W x86/PAT : oid.mp3.decoder:4051 map pfn RAM range req write-combining for [mem 0x6fe65000-0x6fe65fff], got write-back
+12-04 12:16:47.191     0     0 W x86/PAT : oid.mp3.decoder:4051 map pfn RAM range req write-combining for [mem 0x6a55b000-0x6a55bfff], got write-back
+12-04 12:16:47.192     0     0 W x86/PAT : MediaCodec_loop:4046 map pfn RAM range req write-combining for [mem 0x6fe65000-0x6fe65fff], got write-back
+12-04 12:16:47.200     0     0 W x86/PAT : oid.mp3.decoder:4051 map pfn RAM range req write-combining for [mem 0x6fea5000-0x6fea5fff], got write-back
+12-04 12:16:47.406     0     0 W x86/PAT : MediaCodec_loop:4046 map pfn RAM range req write-combining for [mem 0x6fea5000-0x6fea5fff], got write-back
+12-04 12:16:47.413     0     0 W x86/PAT : oid.mp3.decoder:4051 map pfn RAM range req write-combining for [mem 0x72822000-0x72822fff], got write-back
+12-04 12:16:47.417     0     0 W x86/PAT : oid.mp3.decoder:4051 map pfn RAM range req write-combining for [mem 0x6fe65000-0x6fe65fff], got write-back
+12-04 12:16:47.423     0     0 W x86/PAT : oid.mp3.decoder:4051 map pfn RAM range req write-combining for [mem 0x73739000-0x73739fff], got write-back
+12-04 12:16:47.423     0     0 W x86/PAT : MediaCodec_loop:4046 map pfn RAM range req write-combining for [mem 0x6fe65000-0x6fe65fff], got write-back
+12-04 12:16:47.427     0     0 W x86/PAT : oid.mp3.decoder:4051 map pfn RAM range req write-combining for [mem 0x6fea5000-0x6fea5fff], got write-back
+12-04 12:16:47.434     0     0 W x86/PAT : oid.mp3.decoder:4051 map pfn RAM range req write-combining for [mem 0x6fde5000-0x6fde5fff], got write-back
+12-04 12:16:47.436     0     0 W x86/PAT : MediaCodec_loop:4046 map pfn RAM range req write-combining for [mem 0x6fea5000-0x6fea5fff], got write-back
+12-04 12:16:47.438     0     0 W x86/PAT : oid.mp3.decoder:4051 map pfn RAM range req write-combining for [mem 0x6fe65000-0x6fe65fff], got write-back
+12-04 12:16:47.448     0     0 W x86/PAT : oid.mp3.decoder:4051 map pfn RAM range req write-combining for [mem 0x6a55b000-0x6a55bfff], got write-back
+12-04 12:16:47.450     0     0 W x86/PAT : MediaCodec_loop:4046 map pfn RAM range req write-combining for [mem 0x6fe65000-0x6fe65fff], got write-back
+12-04 12:16:47.452     0     0 W x86/PAT : oid.mp3.decoder:4051 map pfn RAM range req write-combining for [mem 0x6fea5000-0x6fea5fff], got write-back
+12-04 12:16:47.458     0     0 W x86/PAT : oid.mp3.decoder:4051 map pfn RAM range req write-combining for [mem 0x72822000-0x72822fff], got write-back
+12-04 12:16:47.458     0     0 W x86/PAT : MediaCodec_loop:4046 map pfn RAM range req write-combining for [mem 0x6fea5000-0x6fea5fff], got write-back
+12-04 12:16:47.462     0     0 W x86/PAT : oid.mp3.decoder:4051 map pfn RAM range req write-combining for [mem 0x6fe65000-0x6fe65fff], got write-back
+12-04 12:16:47.477     0     0 W x86/PAT : oid.mp3.decoder:4051 map pfn RAM range req write-combining for [mem 0x73739000-0x73739fff], got write-back
+12-04 12:16:47.480     0     0 W x86/PAT : MediaCodec_loop:4046 map pfn RAM range req write-combining for [mem 0x6fe65000-0x6fe65fff], got write-back
+12-04 12:16:47.483     0     0 W x86/PAT : oid.mp3.decoder:4051 map pfn RAM range req write-combining for [mem 0x6fe65000-0x6fe65fff], got write-back
+12-04 12:16:47.488     0     0 W x86/PAT : oid.mp3.decoder:4051 map pfn RAM range req write-combining for [mem 0x6fde5000-0x6fde5fff], got write-back
+12-04 12:16:47.489     0     0 W x86/PAT : MediaCodec_loop:4046 map pfn RAM range req write-combining for [mem 0x6fe65000-0x6fe65fff], got write-back
+12-04 12:16:47.496     0     0 W x86/PAT : oid.mp3.decoder:4051 map pfn RAM range req write-combining for [mem 0x6fea5000-0x6fea5fff], got write-back
