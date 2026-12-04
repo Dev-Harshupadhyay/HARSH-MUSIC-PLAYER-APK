@@ -3,7 +3,7 @@ name: Capture real Android screenshots
 on:
   push:
     branches: [main]
-    paths: ["scripts/capture_screenshots.py", ".github/workflows/screenshots.yml"]
+    paths: ["scripts/capture_screenshots.py"]
   workflow_run:
     workflows: [Build]
     types: [completed]
@@ -90,10 +90,12 @@ jobs:
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          # Preserve the captured working directory, but base this docs-only commit on
+          # latest main. Rebasing competing binary captures creates avoidable conflicts.
+          git fetch origin main
+          git reset --mixed origin/main
           git add docs/harsh/screenshots
           if ! git diff --cached --quiet; then
-            git commit -m 'docs: capture actual welcome, preferences and About UI [skip ci]'
-            git fetch origin main
-            git rebase origin/main
+            git commit -m 'docs: capture actual welcome, preferences and player UI [skip ci]'
             git push origin HEAD:main
           fi

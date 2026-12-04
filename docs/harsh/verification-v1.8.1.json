@@ -1,0 +1,76 @@
+{
+  "version": "1.8.1",
+  "version_code": 32,
+  "package": "fr.spotifeur",
+  "implementation_revision": "2295240a0d692e93a56ccc2900614c8d5066cfdb",
+  "release_tag": "harsh-v1.8.1",
+  "apk": {
+    "name": "HARSH-MUSIC-v1.8.1-debug.apk",
+    "bytes": 80683535,
+    "sha256": "304837a3fd8f572571899a51f1c56381e1f914668deeb9917cbb1658f29a52d2",
+    "signing": "APK Signature Scheme v2, RSA 2048 Android Debug",
+    "signer_certificate_sha256": "421b54c6088c9db4ed556a928b3c0d02f8b0744b1330e63e7e9c0f0373e2dfc4"
+  },
+  "builds": {
+    "engine_free": {
+      "run": 47310877524,
+      "conclusion": "success",
+      "tests": 190,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "lint_errors": 0,
+      "lint_warnings": 230,
+      "lint_hints": 16
+    },
+    "native": {
+      "run": 47310898183,
+      "conclusion": "success",
+      "tests": 190,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "lint_errors": 0,
+      "lint_warnings": 225,
+      "lint_hints": 16
+    }
+  },
+  "ui": {
+    "run": 47311993711,
+    "smoke_step": "success",
+    "artifact_upload_step": "success",
+    "workflow_conclusion": "failure",
+    "reason": "Automatic artifact Git-commit/rebase conflict after successful real UI tests; original artifacts manually imported without alteration.",
+    "results": "screenshots/smoke-results.json",
+    "capture_revision": "2295240a0d692e93a56ccc2900614c8d5066cfdb",
+    "native_spotify_tested": false,
+    "physical_phone_tested": false
+  },
+  "qr_decoded_payload": "upi://pay?pa=pmharsh%40fam&pn=Harsh&cu=INR",
+  "native_spotify_jni_sha256": "25911630321ee57f033a1191291becbd84a7f266224c2fbb522b3cf1a8659f65",
+  "capture_sha256": {
+    "appearance-anime-dark.png": "0021c6b5c77a3b14c3650b9961ab388a0b5add18081e27f359287ff85a84248c",
+    "appearance-anime-light.png": "6b0bdadfd8d9c6b1da9b0b574e312f12b480a01eff304b5699fc68cf31593a09",
+    "appearance-green-light.png": "defbd7472dc32f2f3e49e238c7e44687e2f1140027c2ad3a39b0c32088c35496",
+    "device-log.txt": "79195e34bff4e0120e19eb280350bfd4fdf44cb06e71d1c11e2a645037e23076",
+    "home-anime-dark-restored.png": "d879040ae38df6ba0ee5d3c1f1819c80e5e0c8972650fde8e9552a3744c778c7",
+    "home-anime-dark.png": "583d3f2c3fa3cf0c2aebe665ef95d8ed60a48583b5e991b936da90ac0d04487b",
+    "home-anime-light.png": "eb9605396a5263a3398d3d6e431d34beae60f34ac07ee79ccf5275571a0cf3ba",
+    "home-green-light.png": "c6bab7fb2befa11a78998aefa0cb4b25a5d22d15cdfac0a1ba1a1ff1fd99b959",
+    "local-files.txt": "e684500dcf54c7a48234349e2c0bdfcc4693efffaa353d99287ca6039b6a5ecc",
+    "local-media-index.txt": "df2a288f78df2a5d4c021cbe7737a01c4767dfb71219e6354896183005e79bdf",
+    "media-session-paused.txt": "4e3e705d7a0a56bdac3f7b77dad9df738f38918c109a7d7808f7eac5de1281f7",
+    "media-session-playing.txt": "27d122f3caa8f9490e7ffee1477234bfd57c184278e4d867a185931303ca5fe0",
+    "player-anime-dark-paused.png": "5122ceceda3f2f6b1f55795d1ac9f3b865a0358ef242828d325f3962fb1b7cde",
+    "player-anime-dark-playing.png": "dd6697a89e9ab1981ccf43e0eec9041f58dde2cef8a1a6172699190608823b82",
+    "player-anime-light.png": "f7bfc1522b71148b3fcacb72145947f0f686c11ee4e988010de5ba2590e56be5",
+    "player-green-light.png": "480b42823cfe3e9f5829623464cae27d74b4d49fc2b98c159a1940aa100276bf",
+    "player-motion.mp4": "feb9245a9ded685983a37550b79799b0ca521a2efda2042010858da40c2a0c50",
+    "player-next-local-artwork.png": "eee2e6d6387dd661db181a57c6d4e207b7c60f5845ca2644623cf9dfdd06b233",
+    "profile.png": "9134dafe669be9fbbfc2fdc47fd6263cb1b5eaa6b88400539162ceabad0dc3ec",
+    "smoke-results.json": "1bb786528711d2ad03173b3f1eb4ddc0e5a3f6a60f73b47bafce0999dcca37e1",
+    "support-qr.png": "762f719cd4c89420a09cb0bebcfb53fabe9154a57d4de85cb7567c3aab851a62",
+    "support-top.png": "c3c4eb662b55389e687dc5c1f14bd14da356d4f90af696a691b8f01ca346641d",
+    "welcome-popup.png": "26768362b2979b9e22e33cf44bca449f8fa01d43f3d4b41ec32ac174d6c7e360"
+  }
+}
