@@ -91,10 +91,27 @@ try:
     results['real_local_audio_play_pause_and_media_session']=True
     # Verify existing next/previous actions stay connected to queue, without fabricating song changes.
     click('Next');time.sleep(1)
-    if not any(n.get('text')=='UI test tone B' for n in nodes()):click('Previous');time.sleep(1)
+    for _ in range(2):
+        if any(n.get('text')=='UI test tone B' for n in nodes()):break
+        click('Previous');time.sleep(1)
     shot('player-next-local-artwork')
     results['local_queue_changed_to_second_track']=any(n.get('text')=='UI test tone B' for n in nodes())
     assert results['local_queue_changed_to_second_track'], 'Next/previous did not reach second actual local file'
+    for appearance in ['green_light', 'anime_light']:
+        assert click('Collapse player')
+        assert click('Profile');assert click('Appearance',scroll=True)
+        if appearance == 'green_light':assert click('Spotify UI',scroll=True,exact=False)
+        else:
+            assert click('Anime UI',scroll=True,exact=False);assert click('Light mode',scroll=True)
+        back();assert click('Home')
+        matches=[n for n in nodes() if n.get('text')=='UI test tone B' and center(n)]
+        assert matches,'Persistent mini-player lost current local track during navigation'
+        adb('shell','input','tap',*max((center(n) for n in matches),key=lambda p:p[1]));time.sleep(2)
+        shot('player-'+appearance.replace('_','-'))
+        assert profile()['appearance']==appearance
+        sessions=adb('shell','dumpsys','media_session').decode(errors='replace')
+        assert re.search(r'state=3\b',sessions),'Playback interrupted while changing appearance'
+    results['playback_continues_across_navigation_and_all_three_player_appearances']=True
     results['physical_device_playback_tested']=False
     results['native_spotify_playback_tested']=False
     results['catalogue_data_fabricated']=False
