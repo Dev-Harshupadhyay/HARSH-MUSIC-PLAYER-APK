@@ -40,7 +40,16 @@ def local_audio():
         subprocess.run(['ffmpeg','-loglevel','error','-y','-f','lavfi','-i',f'color=c={color}:s=512x512','-vf','drawbox=x=30:y=70:w=180:h=300:color=white@0.7:t=fill','-frames:v','1',art],check=True)
         subprocess.run(['ffmpeg','-loglevel','error','-y','-f','lavfi','-i',f'sine=frequency={440 if i=="A" else 660}:duration=90','-i',art,'-map','0:a','-map','1:v','-c:a','libmp3lame','-c:v','png','-id3v2_version','3','-metadata',f'title=UI test tone {i}','-metadata',f'album=UI test album {i}','-metadata','artist=HARSH MUSIC local QA','-metadata:s:v','title=Album cover','-metadata:s:v','comment=Cover (front)',audio],check=True)
         adb('push',audio,f'/sdcard/Music/harsh-{i}.mp3')
-        adb('shell','am','broadcast','-a','android.intent.action.MEDIA_SCANNER_SCAN_FILE','-d',f'file:///sdcard/Music/harsh-{i}.mp3');time.sleep(2)
+        adb('shell','am','broadcast','-a','android.intent.action.MEDIA_SCANNER_SCAN_FILE','-d',f'file:///sdcard/Music/harsh-{i}.mp3');time.sleep(3)
+    # Wait for the actual media database, not just asynchronous broadcast acknowledgement.
+    for attempt in range(10):
+        index=adb('shell','content','query','--uri','content://media/external/audio/media','--projection','_id:_display_name:title:album:is_music').decode(errors='replace')
+        (OUT/'local-media-index.txt').write_text(index)
+        if 'UI test tone A' in index and 'UI test tone B' in index:break
+        for i in ['A','B']:
+            adb('shell','am','broadcast','-a','android.intent.action.MEDIA_SCANNER_SCAN_FILE','-d',f'file:///sdcard/Music/harsh-{i}.mp3')
+        time.sleep(2)
+    (OUT/'local-files.txt').write_bytes(adb('shell','ls','-l','/sdcard/Music'))
 try:
     adb('shell','wm','size','480x960');adb('shell','wm','density','240')
     adb('shell','settings','put','system','screen_off_timeout','2147483647');adb('shell','input','keyevent',82)
@@ -70,7 +79,7 @@ try:
     assert profile()['appearance']=='anime_dark';back();assert click('Home')
     results['all_three_requested_appearances_are_selectable']=True
     assert click('Profile');assert click('Support Harsh',scroll=True)
-    shot('support-top');assert click('Copy UPI ID',scroll=True);shot('support-qr')
+    shot('support-top');assert click('Copy UPI ID',scroll=True);adb('shell','input','swipe',240,350,240,550,300);shot('support-qr')
     assert 'pmharsh@fam' in ' '.join(n.get('text','') for n in nodes())
     results['support_qr_and_copy_button_reachable']=True
     back();assert click('Home');top()
