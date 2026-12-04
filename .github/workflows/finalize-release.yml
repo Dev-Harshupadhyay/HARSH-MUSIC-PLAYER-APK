@@ -2,7 +2,7 @@ name: Publish verified source and real UI evidence
 on:
   push:
     branches: [main]
-    paths: [VERIFICATION.md, RELEASE_NOTES_HARSH.md, .github/workflows/finalize-release.yml]
+    paths: [docs/harsh/verification-v1.8.1.json]
   workflow_dispatch:
 permissions:
   contents: write

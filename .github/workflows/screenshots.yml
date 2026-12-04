@@ -42,14 +42,17 @@ jobs:
           fi
           sha=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$run_id" --jq '.head_sha')
           git fetch origin "$sha"
-          # Release/documentation automation can trigger Build without changing Android.
-          # Keep the published capture manifest stable instead of replacing tested evidence.
+          # Skip redundant captures only when the already-recorded evidence really uses
+          # identical Android source. A CI-only fix following new app code still needs UI tests.
           if [ '${{ github.event_name }}' = 'workflow_run' ]; then
-            git fetch --depth=2 origin "$sha"
-            if git rev-parse --verify "$sha^" >/dev/null 2>&1 && git diff --quiet "$sha^" "$sha" -- app native-runtime gradle gradlew gradlew.bat build.gradle.kts settings.gradle.kts gradle.properties; then
-              echo "compatible=false" >> "$GITHUB_OUTPUT"
-              echo "Documentation/CI-only build: existing verified UI evidence remains current."
-              exit 0
+            captured=$(python3 -c 'import json; print(json.load(open("docs/harsh/screenshots/smoke-results.json")).get("capture_revision", ""))')
+            if [[ "$captured" =~ ^[0-9a-f]{40}$ ]]; then
+              git fetch origin "$captured"
+              if git diff --quiet "$captured" "$sha" -- app native-runtime gradle gradlew gradlew.bat build.gradle.kts settings.gradle.kts gradle.properties; then
+                echo "compatible=false" >> "$GITHUB_OUTPUT"
+                echo "Recorded UI evidence already matches this Android implementation."
+                exit 0
+              fi
             fi
           fi
           if ! git diff --quiet "$sha" HEAD -- app native-runtime gradle gradlew gradlew.bat build.gradle.kts settings.gradle.kts gradle.properties; then
