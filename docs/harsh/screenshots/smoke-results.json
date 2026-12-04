@@ -1,26 +1,38 @@
 {
-  "source_revision": "ccce5295d84d3918130f4428631ea1579a1aa400",
-  "first_run_popup_checkbox_and_profile_saved": true,
-  "existing_guest_home_navigation": true,
-  "explicit_hindi_selection_and_dont_show_again_after_relaunch": true,
-  "re_enabling_popup_applies_only_on_next_fresh_launch": true,
-  "about_page_and_explicit_language_selection": true,
-  "preferences_edit_screen_reachable": true,
-  "profile_persisted_after_fresh_activity_launches": {
-    "language": "hi",
-    "hideWelcome": true,
-    "setupComplete": true,
-    "musicLanguages": [
-      "Hindi"
+  "capture_revision": "5a1895e821a4119ba5d193d9b85e5fcdc00a80f0",
+  "apk_mode": "engine-free UI and real local-playback verification; not native Spotify validation",
+  "rendered_palette_rgb": {
+    "home-anime-dark": [
+      8,
+      5,
+      16
     ],
-    "artists": [
-      "Arijit Singh"
+    "home-green-light": [
+      255,
+      255,
+      255
     ],
-    "moods": [
-      "Chill"
+    "home-anime-light": [
+      250,
+      247,
+      255
+    ],
+    "home-anime-dark-restored": [
+      8,
+      5,
+      16
     ]
   },
-  "playback_tested": false,
-  "catalogue_tracks_or_releases_fabricated": false,
-  "apk_mode": "engine-free UI build from the tested source revision"
+  "first_launch_popup_and_skippable_setup": true,
+  "completed_onboarding_opens_home_without_repeated_intro": true,
+  "green_light_selection_and_restart_persistence": true,
+  "all_three_requested_appearances_are_selectable": true,
+  "support_qr_and_copy_button_reachable": true,
+  "real_local_audio_play_pause_and_media_session": true,
+  "local_queue_changed_to_second_track": true,
+  "playback_continues_across_navigation_and_all_three_player_appearances": true,
+  "physical_device_playback_tested": false,
+  "native_spotify_playback_tested": false,
+  "catalogue_data_fabricated": false,
+  "waveform_kind": "playback-state decorative animation, not audio frequency measurement"
 }

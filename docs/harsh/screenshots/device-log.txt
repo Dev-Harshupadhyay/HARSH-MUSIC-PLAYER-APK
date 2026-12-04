@@ -1,163 +1,253 @@
 --------- beginning of main
-12-04 08:26:14.533  3559  3559 I AndroidRuntime: Leaving lock profiling enabled
-12-04 08:26:14.533  3559  3559 E libc    : Access denied finding property "persist.device_config.runtime_native_boot.enable_generational_cc"
-12-04 08:26:14.534  3559  3559 I app_process: Core platform API reporting enabled, enforcing=false
-12-04 08:26:14.532  3559  3559 W app_process: type=1400 audit(0.0:239): avc: denied { read } for name="u:object_r:device_config_runtime_native_boot_prop:s0" dev="tmpfs" ino=1191 scontext=u:r:shell:s0 tcontext=u:object_r:device_config_runtime_native_boot_prop:s0 tclass=file permissive=0
-12-04 08:26:14.532  3559  3559 I chatty  : uid=2000(shell) app_process identical 2 lines
-12-04 08:26:14.532  3559  3559 W app_process: type=1400 audit(0.0:242): avc: denied { read } for name="u:object_r:device_config_runtime_native_boot_prop:s0" dev="tmpfs" ino=1191 scontext=u:r:shell:s0 tcontext=u:object_r:device_config_runtime_native_boot_prop:s0 tclass=file permissive=0
-12-04 08:26:14.564  3559  3559 D app_process: Time zone APEX ICU file found: /apex/com.android.tzdata/etc/icu/icu_tzdata.dat
-12-04 08:26:14.564  3559  3559 D app_process: I18n APEX ICU file found: /apex/com.android.i18n/etc/icu/icudt66l.dat
-12-04 08:26:14.566  3559  3559 W app_process: Unexpected CPU variant for X86 using defaults: x86_64
-12-04 08:26:14.567  3559  3559 I app_process: The ClassLoaderContext is a special shared library.
-12-04 08:26:14.572  3559  3559 W app_process: JNI RegisterNativeMethods: attempt to register 0 native methods for android.media.AudioAttributes
-12-04 08:26:14.574  3559  3559 D AndroidRuntime: Calling main entry com.android.commands.input.Input
-12-04 08:26:14.579   509   893 I system_server: oneway function results will be dropped but finished with status OK and parcel size 4
-12-04 08:26:14.579   509   893 I system_server: oneway function results will be dropped but finished with status OK and parcel size 4
-12-04 08:26:14.579   509  2920 I system_server: oneway function results will be dropped but finished with status OK and parcel size 4
-12-04 08:26:14.581  3559  3559 D AndroidRuntime: Shutting down VM
-12-04 08:26:14.713   509  1746 I system_server: oneway function results will be dropped but finished with status OK and parcel size 4
-12-04 08:26:15.853  3575  3575 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
-12-04 08:26:15.854  3575  3575 E libc    : Access denied finding property "persist.device_config.runtime_native_boot.profilebootclasspath"
-12-04 08:26:15.854  3575  3575 E libc    : Access denied finding property "persist.device_config.runtime_native_boot.enable_apex_image"
-12-04 08:26:15.854  3575  3575 I AndroidRuntime: Using default boot image
-12-04 08:26:15.854  3575  3575 E libc    : Access denied finding property "persist.device_config.runtime_native_boot.disable_lock_profiling"
-12-04 08:26:15.854  3575  3575 I AndroidRuntime: Leaving lock profiling enabled
-12-04 08:26:15.854  3575  3575 E libc    : Access denied finding property "persist.device_config.runtime_native_boot.enable_generational_cc"
-12-04 08:26:15.855  3575  3575 I app_process: Core platform API reporting enabled, enforcing=false
-12-04 08:26:15.852  3575  3575 W app_process: type=1400 audit(0.0:243): avc: denied { read } for name="u:object_r:device_config_runtime_native_boot_prop:s0" dev="tmpfs" ino=1191 scontext=u:r:shell:s0 tcontext=u:object_r:device_config_runtime_native_boot_prop:s0 tclass=file permissive=0
-12-04 08:26:15.852  3575  3575 I chatty  : uid=2000(shell) app_process identical 2 lines
-12-04 08:26:15.852  3575  3575 W app_process: type=1400 audit(0.0:246): avc: denied { read } for name="u:object_r:device_config_runtime_native_boot_prop:s0" dev="tmpfs" ino=1191 scontext=u:r:shell:s0 tcontext=u:object_r:device_config_runtime_native_boot_prop:s0 tclass=file permissive=0
-12-04 08:26:15.890  3575  3575 D app_process: Time zone APEX ICU file found: /apex/com.android.tzdata/etc/icu/icu_tzdata.dat
-12-04 08:26:15.890  3575  3575 D app_process: I18n APEX ICU file found: /apex/com.android.i18n/etc/icu/icudt66l.dat
-12-04 08:26:15.892  3575  3575 W app_process: Unexpected CPU variant for X86 using defaults: x86_64
-12-04 08:26:15.892  3575  3575 I app_process: The ClassLoaderContext is a special shared library.
-12-04 08:26:15.898  3575  3575 W app_process: JNI RegisterNativeMethods: attempt to register 0 native methods for android.media.AudioAttributes
-12-04 08:26:15.901  3575  3575 D AndroidRuntime: Calling main entry com.android.commands.input.Input
---------- beginning of system
-12-04 08:26:15.904   509   542 D AutofillManagerService: onBackKeyPressed()
-12-04 08:26:15.905  3575  3575 D AndroidRuntime: Shutting down VM
-12-04 08:26:16.320  1420  1886 I Dialer  : OmtpVvmCarrierCfgHlpr - OmtpEvent:CONFIG_STATUS_SMS_TIME_OUT
-12-04 08:26:16.320  1420  1420 I Dialer  : RetryPolicy - discarding deferred status: configuration_state=4
-12-04 08:26:16.321  1420  1420 I Dialer  : VvmTaskExecutor - no more tasks, stopping service if no task are added in 5000 millis
-12-04 08:26:16.321  1420  1420 I Dialer  : VvmTaskReceiver - task received
-12-04 08:26:16.321  1420  1420 I Dialer  : VvmTaskReceiver - TaskExecutor already running
-12-04 08:26:16.321  1420  1420 I Dialer  : Task.createTask - create task:com.android.voicemail.impl.ActivationTask
-12-04 08:26:16.321  1420  1420 I Dialer  : RetryPolicy - retry #2 for com.android.voicemail.impl.ActivationTask@748373a queued, executing in 5000
-12-04 08:26:16.321  1420  1420 I Dialer  : VvmTaskExecutor - com.android.voicemail.impl.ActivationTask@748373a added
-12-04 08:26:16.321  1420  1420 I Dialer  : VvmTaskExecutor - minimal wait time:5000
-12-04 08:26:16.322  1420  1420 I Dialer  : VvmTaskExecutor - sleep for 5000 millis
-12-04 08:26:16.322   509  1746 I ActivityManager: Killing 2111:com.android.deskclock/u0a108 (adj 985): empty #17
-12-04 08:26:16.337   279   279 I Zygote  : Process 2111 exited due to signal 9 (Killed)
-12-04 08:26:16.364   509   552 I libprocessgroup: Successfully killed process cgroup uid 10108 pid 2111 in 41ms
-12-04 08:26:16.383  3588  3588 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
-12-04 08:26:16.384  3588  3588 W app_process: type=1400 audit(0.0:247): avc: denied { read } for name="u:object_r:device_config_runtime_native_boot_prop:s0" dev="tmpfs" ino=1191 scontext=u:r:shell:s0 tcontext=u:object_r:device_config_runtime_native_boot_prop:s0 tclass=file permissive=0
+12-04 09:44:45.060  4315  4315 D app_process: I18n APEX ICU file found: /apex/com.android.i18n/etc/icu/icudt66l.dat
+12-04 09:44:45.062  4315  4315 W app_process: Unexpected CPU variant for X86 using defaults: x86_64
+12-04 09:44:45.063  4315  4315 I app_process: The ClassLoaderContext is a special shared library.
+12-04 09:44:45.071  4315  4315 W app_process: JNI RegisterNativeMethods: attempt to register 0 native methods for android.media.AudioAttributes
+12-04 09:44:45.073  4315  4315 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-04 09:44:45.079  4315  4315 D AndroidRuntime: Shutting down VM
+12-04 09:44:45.088   509  1841 I system_server: oneway function results will be dropped but finished with status OK and parcel size 4
 --------- beginning of kernel
-12-04 08:26:16.619     0     0 W audit   : audit_lost=10 audit_rate_limit=5 audit_backlog_limit=64
-12-04 08:26:16.619     0     0 E audit   : rate limit exceeded
-12-04 08:26:16.384  3588  3588 E libc    : Access denied finding property "persist.device_config.runtime_native_boot.profilebootclasspath"
-12-04 08:26:16.384  3588  3588 E libc    : Access denied finding property "persist.device_config.runtime_native_boot.enable_apex_image"
-12-04 08:26:16.384  3588  3588 I AndroidRuntime: Using default boot image
-12-04 08:26:16.393  3588  3588 E libc    : Access denied finding property "persist.device_config.runtime_native_boot.disable_lock_profiling"
-12-04 08:26:16.393  3588  3588 I AndroidRuntime: Leaving lock profiling enabled
-12-04 08:26:16.393  3588  3588 E libc    : Access denied finding property "persist.device_config.runtime_native_boot.enable_generational_cc"
-12-04 08:26:16.394  3588  3588 I app_process: Core platform API reporting enabled, enforcing=false
-12-04 08:26:16.384  3588  3588 W app_process: type=1400 audit(0.0:248): avc: denied { read } for name="u:object_r:device_config_runtime_native_boot_prop:s0" dev="tmpfs" ino=1191 scontext=u:r:shell:s0 tcontext=u:object_r:device_config_runtime_native_boot_prop:s0 tclass=file permissive=0
-12-04 08:26:16.427  3588  3588 D app_process: Time zone APEX ICU file found: /apex/com.android.tzdata/etc/icu/icu_tzdata.dat
-12-04 08:26:16.427  3588  3588 D app_process: I18n APEX ICU file found: /apex/com.android.i18n/etc/icu/icudt66l.dat
-12-04 08:26:16.429  3588  3588 W app_process: Unexpected CPU variant for X86 using defaults: x86_64
-12-04 08:26:16.430  3588  3588 I app_process: The ClassLoaderContext is a special shared library.
-12-04 08:26:16.435  3588  3588 W app_process: JNI RegisterNativeMethods: attempt to register 0 native methods for android.media.AudioAttributes
-12-04 08:26:16.437  3588  3588 D AndroidRuntime: Calling main entry com.android.commands.input.Input
-12-04 08:26:16.749  3588  3588 D AndroidRuntime: Shutting down VM
-12-04 08:26:17.220  3601  3601 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
-12-04 08:26:17.221  3601  3601 E libc    : Access denied finding property "persist.device_config.runtime_native_boot.profilebootclasspath"
-12-04 08:26:17.221  3601  3601 E libc    : Access denied finding property "persist.device_config.runtime_native_boot.enable_apex_image"
-12-04 08:26:17.221  3601  3601 I AndroidRuntime: Using default boot image
-12-04 08:26:17.221  3601  3601 E libc    : Access denied finding property "persist.device_config.runtime_native_boot.disable_lock_profiling"
-12-04 08:26:17.221  3601  3601 I AndroidRuntime: Leaving lock profiling enabled
-12-04 08:26:17.221  3601  3601 E libc    : Access denied finding property "persist.device_config.runtime_native_boot.enable_generational_cc"
-12-04 08:26:17.223  3601  3601 I app_process: Core platform API reporting enabled, enforcing=false
-12-04 08:26:17.220  3601  3601 W app_process: type=1400 audit(0.0:251): avc: denied { read } for name="u:object_r:device_config_runtime_native_boot_prop:s0" dev="tmpfs" ino=1191 scontext=u:r:shell:s0 tcontext=u:object_r:device_config_runtime_native_boot_prop:s0 tclass=file permissive=0
-12-04 08:26:17.220  3601  3601 W app_process: type=1400 audit(0.0:252): avc: denied { read } for name="u:object_r:device_config_runtime_native_boot_prop:s0" dev="tmpfs" ino=1191 scontext=u:r:shell:s0 tcontext=u:object_r:device_config_runtime_native_boot_prop:s0 tclass=file permissive=0
-12-04 08:26:17.274  3601  3601 D app_process: Time zone APEX ICU file found: /apex/com.android.tzdata/etc/icu/icu_tzdata.dat
-12-04 08:26:17.274  3601  3601 D app_process: I18n APEX ICU file found: /apex/com.android.i18n/etc/icu/icudt66l.dat
-12-04 08:26:17.220  3601  3601 W app_process: type=1400 audit(0.0:253): avc: denied { read } for name="u:object_r:device_config_runtime_native_boot_prop:s0" dev="tmpfs" ino=1191 scontext=u:r:shell:s0 tcontext=u:object_r:device_config_runtime_native_boot_prop:s0 tclass=file permissive=0
-12-04 08:26:17.276  3601  3601 W app_process: Unexpected CPU variant for X86 using defaults: x86_64
-12-04 08:26:17.277  3601  3601 I app_process: The ClassLoaderContext is a special shared library.
-12-04 08:26:17.285  3601  3601 W app_process: JNI RegisterNativeMethods: attempt to register 0 native methods for android.media.AudioAttributes
-12-04 08:26:17.288  3601  3601 D AndroidRuntime: Calling main entry com.android.commands.input.Input
-12-04 08:26:17.220  3601  3601 W app_process: type=1400 audit(0.0:254): avc: denied { read } for name="u:object_r:device_config_runtime_native_boot_prop:s0" dev="tmpfs" ino=1191 scontext=u:r:shell:s0 tcontext=u:object_r:device_config_runtime_native_boot_prop:s0 tclass=file permissive=0
-12-04 08:26:17.602  3601  3601 D AndroidRuntime: Shutting down VM
-12-04 08:26:17.679   509   893 I system_server: oneway function results will be dropped but finished with status OK and parcel size 4
-12-04 08:26:18.069  3614  3614 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
-12-04 08:26:18.306     0     0 W audit   : audit_lost=12 audit_rate_limit=5 audit_backlog_limit=64
-12-04 08:26:18.308     0     0 E audit   : rate limit exceeded
-12-04 08:26:18.070  3614  3614 E libc    : Access denied finding property "persist.device_config.runtime_native_boot.profilebootclasspath"
-12-04 08:26:18.072  3614  3614 E libc    : Access denied finding property "persist.device_config.runtime_native_boot.enable_apex_image"
-12-04 08:26:18.072  3614  3614 I AndroidRuntime: Using default boot image
-12-04 08:26:18.072  3614  3614 E libc    : Access denied finding property "persist.device_config.runtime_native_boot.disable_lock_profiling"
-12-04 08:26:18.072  3614  3614 I AndroidRuntime: Leaving lock profiling enabled
-12-04 08:26:18.073  3614  3614 E libc    : Access denied finding property "persist.device_config.runtime_native_boot.enable_generational_cc"
-12-04 08:26:18.073  3614  3614 I app_process: Core platform API reporting enabled, enforcing=false
-12-04 08:26:18.068  3614  3614 W app_process: type=1400 audit(0.0:255): avc: denied { read } for name="u:object_r:device_config_runtime_native_boot_prop:s0" dev="tmpfs" ino=1191 scontext=u:r:shell:s0 tcontext=u:object_r:device_config_runtime_native_boot_prop:s0 tclass=file permissive=0
-12-04 08:26:18.124  3614  3614 D app_process: Time zone APEX ICU file found: /apex/com.android.tzdata/etc/icu/icu_tzdata.dat
-12-04 08:26:18.124  3614  3614 D app_process: I18n APEX ICU file found: /apex/com.android.i18n/etc/icu/icudt66l.dat
-12-04 08:26:18.126  3614  3614 W app_process: Unexpected CPU variant for X86 using defaults: x86_64
-12-04 08:26:18.127  3614  3614 I app_process: The ClassLoaderContext is a special shared library.
-12-04 08:26:18.136  3614  3614 W app_process: JNI RegisterNativeMethods: attempt to register 0 native methods for android.media.AudioAttributes
-12-04 08:26:18.139  3614  3614 D AndroidRuntime: Calling main entry com.android.commands.input.Input
-12-04 08:26:18.447  3614  3614 D AndroidRuntime: Shutting down VM
-12-04 08:26:18.921  3627  3627 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
-12-04 08:26:18.923  3627  3627 E libc    : Access denied finding property "persist.device_config.runtime_native_boot.profilebootclasspath"
-12-04 08:26:18.923  3627  3627 E libc    : Access denied finding property "persist.device_config.runtime_native_boot.enable_apex_image"
-12-04 08:26:18.923  3627  3627 I AndroidRuntime: Using default boot image
-12-04 08:26:18.923  3627  3627 E libc    : Access denied finding property "persist.device_config.runtime_native_boot.disable_lock_profiling"
-12-04 08:26:18.923  3627  3627 I AndroidRuntime: Leaving lock profiling enabled
-12-04 08:26:18.923  3627  3627 E libc    : Access denied finding property "persist.device_config.runtime_native_boot.enable_generational_cc"
-12-04 08:26:18.925  3627  3627 I app_process: Core platform API reporting enabled, enforcing=false
-12-04 08:26:18.920  3627  3627 W app_process: type=1400 audit(0.0:259): avc: denied { read } for name="u:object_r:device_config_runtime_native_boot_prop:s0" dev="tmpfs" ino=1191 scontext=u:r:shell:s0 tcontext=u:object_r:device_config_runtime_native_boot_prop:s0 tclass=file permissive=0
-12-04 08:26:18.920  3627  3627 I chatty  : uid=2000(shell) app_process identical 2 lines
-12-04 08:26:18.920  3627  3627 W app_process: type=1400 audit(0.0:262): avc: denied { read } for name="u:object_r:device_config_runtime_native_boot_prop:s0" dev="tmpfs" ino=1191 scontext=u:r:shell:s0 tcontext=u:object_r:device_config_runtime_native_boot_prop:s0 tclass=file permissive=0
-12-04 08:26:18.982  3627  3627 D app_process: Time zone APEX ICU file found: /apex/com.android.tzdata/etc/icu/icu_tzdata.dat
-12-04 08:26:18.982  3627  3627 D app_process: I18n APEX ICU file found: /apex/com.android.i18n/etc/icu/icudt66l.dat
-12-04 08:26:18.984  3627  3627 W app_process: Unexpected CPU variant for X86 using defaults: x86_64
-12-04 08:26:18.985  3627  3627 I app_process: The ClassLoaderContext is a special shared library.
-12-04 08:26:18.985  3627  3627 I app_process: The ClassLoaderContext is a special shared library.
-12-04 08:26:18.991  3627  3627 W app_process: JNI RegisterNativeMethods: attempt to register 0 native methods for android.media.AudioAttributes
-12-04 08:26:18.994  3627  3627 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
-12-04 08:26:19.004  3627  3641 V UiAutomation: Init UiAutomation@e1c7751[id=25, flags=0]
-12-04 08:26:20.028  3627  3627 W AccessibilityNodeInfoDumper: Fetch time: 2ms
-12-04 08:26:20.029   509   893 W WindowManager: removeWindowToken: Attempted to remove non-existing token: android.os.Binder@1233317
-12-04 08:26:20.031  3627  3641 V UiAutomation: Init UiAutomation@e1c7751[id=-1, flags=0]
-12-04 08:26:20.032  3627  3627 D AndroidRuntime: Shutting down VM
-12-04 08:26:20.489  3647  3647 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
-12-04 08:26:20.490  3647  3647 E libc    : Access denied finding property "persist.device_config.runtime_native_boot.profilebootclasspath"
-12-04 08:26:20.490  3647  3647 E libc    : Access denied finding property "persist.device_config.runtime_native_boot.enable_apex_image"
-12-04 08:26:20.490  3647  3647 I AndroidRuntime: Using default boot image
-12-04 08:26:20.490  3647  3647 E libc    : Access denied finding property "persist.device_config.runtime_native_boot.disable_lock_profiling"
-12-04 08:26:20.490  3647  3647 I AndroidRuntime: Leaving lock profiling enabled
-12-04 08:26:20.490  3647  3647 E libc    : Access denied finding property "persist.device_config.runtime_native_boot.enable_generational_cc"
-12-04 08:26:20.491  3647  3647 I app_process: Core platform API reporting enabled, enforcing=false
-12-04 08:26:20.488  3647  3647 W app_process: type=1400 audit(0.0:263): avc: denied { read } for name="u:object_r:device_config_runtime_native_boot_prop:s0" dev="tmpfs" ino=1191 scontext=u:r:shell:s0 tcontext=u:object_r:device_config_runtime_native_boot_prop:s0 tclass=file permissive=0
-12-04 08:26:20.488  3647  3647 I chatty  : uid=2000(shell) app_process identical 2 lines
-12-04 08:26:20.488  3647  3647 W app_process: type=1400 audit(0.0:266): avc: denied { read } for name="u:object_r:device_config_runtime_native_boot_prop:s0" dev="tmpfs" ino=1191 scontext=u:r:shell:s0 tcontext=u:object_r:device_config_runtime_native_boot_prop:s0 tclass=file permissive=0
-12-04 08:26:20.523  3647  3647 D app_process: Time zone APEX ICU file found: /apex/com.android.tzdata/etc/icu/icu_tzdata.dat
-12-04 08:26:20.523  3647  3647 D app_process: I18n APEX ICU file found: /apex/com.android.i18n/etc/icu/icudt66l.dat
-12-04 08:26:20.525  3647  3647 W app_process: Unexpected CPU variant for X86 using defaults: x86_64
-12-04 08:26:20.525  3647  3647 I app_process: The ClassLoaderContext is a special shared library.
-12-04 08:26:20.530  3647  3647 W app_process: JNI RegisterNativeMethods: attempt to register 0 native methods for android.media.AudioAttributes
-12-04 08:26:20.532  3647  3647 D AndroidRuntime: Calling main entry com.android.commands.input.Input
-12-04 08:26:20.539   509  1557 I system_server: oneway function results will be dropped but finished with status OK and parcel size 4
-12-04 08:26:20.539   509  1557 I system_server: oneway function results will be dropped but finished with status OK and parcel size 4
-12-04 08:26:20.539   509  1746 I system_server: oneway function results will be dropped but finished with status OK and parcel size 4
-12-04 08:26:20.542  3647  3647 D AndroidRuntime: Shutting down VM
-12-04 08:26:20.673   509   789 I system_server: oneway function results will be dropped but finished with status OK and parcel size 4
-12-04 08:26:21.352  1420  1886 I Dialer  : VvmTaskExecutor - executing task com.android.voicemail.impl.ActivationTask@748373a
-12-04 08:26:21.352  1420  1886 I Dialer  : PreOMigrationHandler - ComponentInfo{com.android.phone/com.android.services.telephony.TelephonyConnectionService}, ***, UserHandle{0} already migrated
-12-04 08:26:21.360  2826  3642 I VoicemailNotifier: receivers for android.intent.action.PROVIDER_CHANGED :[]
-12-04 08:26:21.360  1420  1886 I Dialer  : VvmActivationTask - VVM content provider configured - vvm_type_cvvm
-12-04 08:26:21.360  1420  1886 I Dialer  : OmtpVvmCarrierCfgHlpr - OmtpEvent:CONFIG_ACTIVATING
-12-04 08:26:21.362  2826  3642 I VoicemailNotifier: receivers for android.intent.action.PROVIDER_CHANGED :[]
-12-04 08:26:21.366  1024  2010 D SmsNumberUtils: enter filterDestAddr. destAddr="[BajqU4K5_YhSYbs-7QUn0dOwcmI]"
-12-04 08:26:21.366  1024  2010 D SmsNumberUtils: destAddr is not formatted.
-12-04 08:26:21.366  1024  2010 D SmsNumberUtils: leave filterDestAddr, new destAddr="[BajqU4K5_YhSYbs-7QUn0dOwcmI]"
+12-04 09:44:45.844     0     0 W healthd : battery l=100 v=5000 t=25.0 h=2 st=2 c=900000 fc=300000 cc=10 chg=a
+12-04 09:44:45.221   509  1841 I system_server: oneway function results will be dropped but finished with status OK and parcel size 4
+12-04 09:44:46.053   704   704 E AvrcpMediaPlayerWrapper: Timeout while waiting for metadata to sync for fr.spotifeur
+12-04 09:44:46.056   704   704 E AvrcpMediaPlayerWrapper:   └ Current Metadata: { mediaId="currsong" title="UI test tone B" artist="HARSH MUSIC local QA" album="UI test album B" duration=89999 trackPosition=1/1 }
+12-04 09:44:46.057   704   704 E AvrcpMediaPlayerWrapper:   └ Current Playstate: PlaybackState {state=3, position=42273, buffered position=89999, speed=1.0, updated=253501, actions=7339995, custom actions=[], active item id=1, error=null}
+12-04 09:44:46.057   704   704 E AvrcpMediaPlayerWrapper:   └ QueueItem(0): { mediaId="NowPlayingId0" title="UI test tone A" artist="HARSH MUSIC local QA" album="" duration=0 trackPosition=1/2 }
+12-04 09:44:46.057   704   704 E AvrcpMediaPlayerWrapper:   └ QueueItem(1): { mediaId="NowPlayingId1" title="UI test tone B" artist="HARSH MUSIC local QA" album="" duration=0 trackPosition=2/2 }
+12-04 09:44:46.057   704   704 V AvrcpMediaPlayerWrapper: trySendMediaUpdate(): Metadata has been updated for fr.spotifeur
+12-04 09:44:46.057   704   704 D AvrcpMediaPlayerList: sendMediaUpdate
+12-04 09:44:46.057   704   704 D AvrcpMediaPlayerList: sendMediaUpdate state=PlaybackState {state=3, position=42273, buffered position=89999, speed=1.0, updated=253501, actions=7339995, custom actions=[], active item id=1, error=null}
+12-04 09:44:46.057   704   704 D AvrcpTargetService: onMediaUpdated: track_changed=false state=true queue=false
+12-04 09:44:46.057   704   704 D AvrcpNativeInterface: sendMediaUpdate: metadata=false playStatus=true queue=false
+12-04 09:44:46.057   704   704 D AvrcpTargetJni: sendMediaUpdateNative
+12-04 09:44:46.057   704   704 I bt_stack: [INFO:avrcp_service.cc(346)] virtual void bluetooth::avrcp::AvrcpService::SendMediaUpdate(bool, bool, bool) track_changed=0 :  play_state=1 :  queue=0
+12-04 09:44:46.491  4328  4328 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-04 09:44:46.499  4328  4328 E libc    : Access denied finding property "persist.device_config.runtime_native_boot.profilebootclasspath"
+12-04 09:44:46.499  4328  4328 E libc    : Access denied finding property "persist.device_config.runtime_native_boot.enable_apex_image"
+12-04 09:44:46.499  4328  4328 I AndroidRuntime: Using default boot image
+12-04 09:44:46.499  4328  4328 E libc    : Access denied finding property "persist.device_config.runtime_native_boot.disable_lock_profiling"
+12-04 09:44:46.499  4328  4328 I AndroidRuntime: Leaving lock profiling enabled
+12-04 09:44:46.500  4328  4328 E libc    : Access denied finding property "persist.device_config.runtime_native_boot.enable_generational_cc"
+12-04 09:44:46.501  4328  4328 I app_process: Core platform API reporting enabled, enforcing=false
+12-04 09:44:46.488  4328  4328 W app_process: type=1400 audit(0.0:443): avc: denied { read } for name="u:object_r:device_config_runtime_native_boot_prop:s0" dev="tmpfs" ino=8642 scontext=u:r:shell:s0 tcontext=u:object_r:device_config_runtime_native_boot_prop:s0 tclass=file permissive=0
+12-04 09:44:46.496  4328  4328 I chatty  : uid=2000(shell) app_process identical 2 lines
+12-04 09:44:46.496  4328  4328 W app_process: type=1400 audit(0.0:446): avc: denied { read } for name="u:object_r:device_config_runtime_native_boot_prop:s0" dev="tmpfs" ino=8642 scontext=u:r:shell:s0 tcontext=u:object_r:device_config_runtime_native_boot_prop:s0 tclass=file permissive=0
+12-04 09:44:46.583  4328  4328 D app_process: Time zone APEX ICU file found: /apex/com.android.tzdata/etc/icu/icu_tzdata.dat
+12-04 09:44:46.583  4328  4328 D app_process: I18n APEX ICU file found: /apex/com.android.i18n/etc/icu/icudt66l.dat
+12-04 09:44:46.586  4328  4328 W app_process: Unexpected CPU variant for X86 using defaults: x86_64
+12-04 09:44:46.588  4328  4328 I app_process: The ClassLoaderContext is a special shared library.
+12-04 09:44:46.590  4328  4328 I app_process: The ClassLoaderContext is a special shared library.
+12-04 09:44:46.599  4328  4328 W app_process: JNI RegisterNativeMethods: attempt to register 0 native methods for android.media.AudioAttributes
+12-04 09:44:46.608  4328  4328 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-04 09:44:46.616  4328  4341 V UiAutomation: Init UiAutomation@47c2a55[id=44, flags=0]
+12-04 09:44:46.884  2885  3682 D BufferPoolAccessor2.0: bufferpool2 0x70a0a7c5ddd8 : 4(32768 size) total buffers - 4(32768 size) used buffers - 0/5 (recycle/alloc) - 7/5007 (fetch/transfer)
+12-04 09:44:46.884   450  3687 D BufferPoolAccessor2.0: bufferpool2 0x7df9957d4a98 : 4(9216 size) total buffers - 1(2304 size) used buffers - 2500/2504 (recycle/alloc) - 21/2503 (fetch/transfer)
+12-04 09:44:47.054   704   704 V AvrcpMediaPlayerWrapper: onPlaybackStateChanged(): fr.spotifeur : PlaybackState {state=3, position=43124, buffered position=89999, speed=1.0, updated=254497, actions=7339995, custom actions=[], active item id=1, error=null}
+12-04 09:44:47.055   714   714 V MediaTimeout: processState: PlaybackState {state=3, position=43124, buffered position=89999, speed=1.0, updated=254497, actions=7339995, custom actions=[], active item id=1, error=null}
+12-04 09:44:47.270   451   451 E netmgr  : qemu_pipe_open_ns:62: Could not connect to the 'pipe:qemud:network' service: Invalid argument
+12-04 09:44:47.270   451   451 E netmgr  : Failed to open QEMU pipe 'qemud:network': Invalid argument
+12-04 09:44:47.315   470   470 E wifi_forwarder: qemu_pipe_open_ns:62: Could not connect to the 'pipe:qemud:wififorward' service: Invalid argument
+12-04 09:44:47.315   470   470 E wifi_forwarder: RemoteConnection failed to initialize: RemoteConnection failed to open pipe
+12-04 09:44:47.686  4328  4328 W AccessibilityNodeInfoDumper: Fetch time: 26ms
+--------- beginning of system
+12-04 09:44:47.686   509  2874 W WindowManager: removeWindowToken: Attempted to remove non-existing token: android.os.Binder@cad3d6b
+12-04 09:44:47.690  4328  4341 V UiAutomation: Init UiAutomation@47c2a55[id=-1, flags=0]
+12-04 09:44:47.699  4328  4328 D AndroidRuntime: Shutting down VM
+12-04 09:44:48.229  4347  4347 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-04 09:44:48.224  4347  4347 W app_process: type=1400 audit(0.0:447): avc: denied { read } for name="u:object_r:device_config_runtime_native_boot_prop:s0" dev="tmpfs" ino=8642 scontext=u:r:shell:s0 tcontext=u:object_r:device_config_runtime_native_boot_prop:s0 tclass=file permissive=0
+12-04 09:44:48.231  4347  4347 E libc    : Access denied finding property "persist.device_config.runtime_native_boot.profilebootclasspath"
+12-04 09:44:48.231  4347  4347 E libc    : Access denied finding property "persist.device_config.runtime_native_boot.enable_apex_image"
+12-04 09:44:48.231  4347  4347 I AndroidRuntime: Using default boot image
+12-04 09:44:48.231  4347  4347 E libc    : Access denied finding property "persist.device_config.runtime_native_boot.disable_lock_profiling"
+12-04 09:44:48.231  4347  4347 I AndroidRuntime: Leaving lock profiling enabled
+12-04 09:44:48.231  4347  4347 E libc    : Access denied finding property "persist.device_config.runtime_native_boot.enable_generational_cc"
+12-04 09:44:48.233  4347  4347 I app_process: Core platform API reporting enabled, enforcing=false
+12-04 09:44:48.228  4347  4347 W app_process: type=1400 audit(0.0:448): avc: denied { read } for name="u:object_r:device_config_runtime_native_boot_prop:s0" dev="tmpfs" ino=8642 scontext=u:r:shell:s0 tcontext=u:object_r:device_config_runtime_native_boot_prop:s0 tclass=file permissive=0
+12-04 09:44:48.228  4347  4347 I chatty  : uid=2000(shell) app_process identical 1 line
+12-04 09:44:48.228  4347  4347 W app_process: type=1400 audit(0.0:450): avc: denied { read } for name="u:object_r:device_config_runtime_native_boot_prop:s0" dev="tmpfs" ino=8642 scontext=u:r:shell:s0 tcontext=u:object_r:device_config_runtime_native_boot_prop:s0 tclass=file permissive=0
+12-04 09:44:48.308  4347  4347 D app_process: Time zone APEX ICU file found: /apex/com.android.tzdata/etc/icu/icu_tzdata.dat
+12-04 09:44:48.308  4347  4347 D app_process: I18n APEX ICU file found: /apex/com.android.i18n/etc/icu/icudt66l.dat
+12-04 09:44:48.311  4347  4347 W app_process: Unexpected CPU variant for X86 using defaults: x86_64
+12-04 09:44:48.312  4347  4347 I app_process: The ClassLoaderContext is a special shared library.
+12-04 09:44:48.322  4347  4347 W app_process: JNI RegisterNativeMethods: attempt to register 0 native methods for android.media.AudioAttributes
+12-04 09:44:48.327  4347  4347 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-04 09:44:48.335  4347  4347 D AndroidRuntime: Shutting down VM
+12-04 09:44:48.341   509  2475 I system_server: oneway function results will be dropped but finished with status OK and parcel size 4
+12-04 09:44:48.474   509  2475 I system_server: oneway function results will be dropped but finished with status OK and parcel size 4
+12-04 09:44:49.058   704   704 E AvrcpMediaPlayerWrapper: Timeout while waiting for metadata to sync for fr.spotifeur
+12-04 09:44:49.059   704   704 E AvrcpMediaPlayerWrapper:   └ Current Metadata: { mediaId="currsong" title="UI test tone B" artist="HARSH MUSIC local QA" album="UI test album B" duration=89999 trackPosition=1/1 }
+12-04 09:44:49.059   704   704 E AvrcpMediaPlayerWrapper:   └ Current Playstate: PlaybackState {state=3, position=45130, buffered position=89999, speed=1.0, updated=256503, actions=7339995, custom actions=[], active item id=1, error=null}
+12-04 09:44:49.059   704   704 E AvrcpMediaPlayerWrapper:   └ QueueItem(0): { mediaId="NowPlayingId0" title="UI test tone A" artist="HARSH MUSIC local QA" album="" duration=0 trackPosition=1/2 }
+12-04 09:44:49.059   704   704 E AvrcpMediaPlayerWrapper:   └ QueueItem(1): { mediaId="NowPlayingId1" title="UI test tone B" artist="HARSH MUSIC local QA" album="" duration=0 trackPosition=2/2 }
+12-04 09:44:49.060   704   704 V AvrcpMediaPlayerWrapper: trySendMediaUpdate(): Metadata has been updated for fr.spotifeur
+12-04 09:44:49.060   704   704 D AvrcpMediaPlayerList: sendMediaUpdate
+12-04 09:44:49.060   704   704 D AvrcpMediaPlayerList: sendMediaUpdate state=PlaybackState {state=3, position=45131, buffered position=89999, speed=1.0, updated=256504, actions=7339995, custom actions=[], active item id=1, error=null}
+12-04 09:44:49.060   704   704 D AvrcpTargetService: onMediaUpdated: track_changed=false state=true queue=false
+12-04 09:44:49.060   704   704 D AvrcpNativeInterface: sendMediaUpdate: metadata=false playStatus=true queue=false
+12-04 09:44:49.060   704   704 D AvrcpTargetJni: sendMediaUpdateNative
+12-04 09:44:49.060   704   704 I bt_stack: [INFO:avrcp_service.cc(346)] virtual void bluetooth::avrcp::AvrcpService::SendMediaUpdate(bool, bool, bool) track_changed=0 :  play_state=1 :  queue=0
+12-04 09:44:49.768  4360  4360 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-04 09:44:49.778  4360  4360 E libc    : Access denied finding property "persist.device_config.runtime_native_boot.profilebootclasspath"
+12-04 09:44:49.778  4360  4360 E libc    : Access denied finding property "persist.device_config.runtime_native_boot.enable_apex_image"
+12-04 09:44:49.778  4360  4360 I AndroidRuntime: Using default boot image
+12-04 09:44:49.778  4360  4360 E libc    : Access denied finding property "persist.device_config.runtime_native_boot.disable_lock_profiling"
+12-04 09:44:49.778  4360  4360 I AndroidRuntime: Leaving lock profiling enabled
+12-04 09:44:49.779  4360  4360 E libc    : Access denied finding property "persist.device_config.runtime_native_boot.enable_generational_cc"
+12-04 09:44:49.782  4360  4360 I app_process: Core platform API reporting enabled, enforcing=false
+12-04 09:44:49.764  4360  4360 W app_process: type=1400 audit(0.0:451): avc: denied { read } for name="u:object_r:device_config_runtime_native_boot_prop:s0" dev="tmpfs" ino=8642 scontext=u:r:shell:s0 tcontext=u:object_r:device_config_runtime_native_boot_prop:s0 tclass=file permissive=0
+12-04 09:44:49.776  4360  4360 I chatty  : uid=2000(shell) app_process identical 1 line
+12-04 09:44:49.776  4360  4360 W app_process: type=1400 audit(0.0:453): avc: denied { read } for name="u:object_r:device_config_runtime_native_boot_prop:s0" dev="tmpfs" ino=8642 scontext=u:r:shell:s0 tcontext=u:object_r:device_config_runtime_native_boot_prop:s0 tclass=file permissive=0
+12-04 09:44:49.849  4360  4360 D app_process: Time zone APEX ICU file found: /apex/com.android.tzdata/etc/icu/icu_tzdata.dat
+12-04 09:44:49.849  4360  4360 D app_process: I18n APEX ICU file found: /apex/com.android.i18n/etc/icu/icudt66l.dat
+12-04 09:44:49.852  4360  4360 W app_process: Unexpected CPU variant for X86 using defaults: x86_64
+12-04 09:44:49.852  4360  4360 I app_process: The ClassLoaderContext is a special shared library.
+12-04 09:44:49.776  4360  4360 W app_process: type=1400 audit(0.0:454): avc: denied { read } for name="u:object_r:device_config_runtime_native_boot_prop:s0" dev="tmpfs" ino=8642 scontext=u:r:shell:s0 tcontext=u:object_r:device_config_runtime_native_boot_prop:s0 tclass=file permissive=0
+12-04 09:44:49.882  4360  4360 W app_process: JNI RegisterNativeMethods: attempt to register 0 native methods for android.media.AudioAttributes
+12-04 09:44:49.885  4360  4360 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-04 09:44:49.898   509   541 D AutofillManagerService: onBackKeyPressed()
+12-04 09:44:49.899  4360  4360 D AndroidRuntime: Shutting down VM
+12-04 09:44:50.079   704   704 V AvrcpMediaPlayerWrapper: onPlaybackStateChanged(): fr.spotifeur : PlaybackState {state=3, position=46275, buffered position=89999, speed=1.0, updated=257522, actions=7339995, custom actions=[], active item id=1, error=null}
+12-04 09:44:50.079   714   714 V MediaTimeout: processState: PlaybackState {state=3, position=46275, buffered position=89999, speed=1.0, updated=257522, actions=7339995, custom actions=[], active item id=1, error=null}
+12-04 09:44:51.133  4373  4373 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-04 09:44:51.134  4373  4373 E libc    : Access denied finding property "persist.device_config.runtime_native_boot.profilebootclasspath"
+12-04 09:44:51.134  4373  4373 E libc    : Access denied finding property "persist.device_config.runtime_native_boot.enable_apex_image"
+12-04 09:44:51.134  4373  4373 I AndroidRuntime: Using default boot image
+12-04 09:44:51.134  4373  4373 E libc    : Access denied finding property "persist.device_config.runtime_native_boot.disable_lock_profiling"
+12-04 09:44:51.134  4373  4373 I AndroidRuntime: Leaving lock profiling enabled
+12-04 09:44:51.134  4373  4373 E libc    : Access denied finding property "persist.device_config.runtime_native_boot.enable_generational_cc"
+12-04 09:44:51.136  4373  4373 I app_process: Core platform API reporting enabled, enforcing=false
+12-04 09:44:51.128  4373  4373 W app_process: type=1400 audit(0.0:455): avc: denied { read } for name="u:object_r:device_config_runtime_native_boot_prop:s0" dev="tmpfs" ino=8642 scontext=u:r:shell:s0 tcontext=u:object_r:device_config_runtime_native_boot_prop:s0 tclass=file permissive=0
+12-04 09:44:51.128  4373  4373 I chatty  : uid=2000(shell) app_process identical 2 lines
+12-04 09:44:51.128  4373  4373 W app_process: type=1400 audit(0.0:458): avc: denied { read } for name="u:object_r:device_config_runtime_native_boot_prop:s0" dev="tmpfs" ino=8642 scontext=u:r:shell:s0 tcontext=u:object_r:device_config_runtime_native_boot_prop:s0 tclass=file permissive=0
+12-04 09:44:51.198  4373  4373 D app_process: Time zone APEX ICU file found: /apex/com.android.tzdata/etc/icu/icu_tzdata.dat
+12-04 09:44:51.198  4373  4373 D app_process: I18n APEX ICU file found: /apex/com.android.i18n/etc/icu/icudt66l.dat
+12-04 09:44:51.200  4373  4373 W app_process: Unexpected CPU variant for X86 using defaults: x86_64
+12-04 09:44:51.201  4373  4373 I app_process: The ClassLoaderContext is a special shared library.
+12-04 09:44:51.201  4373  4373 I app_process: The ClassLoaderContext is a special shared library.
+12-04 09:44:51.215  4373  4373 W app_process: JNI RegisterNativeMethods: attempt to register 0 native methods for android.media.AudioAttributes
+12-04 09:44:51.218  4373  4373 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-04 09:44:51.229  4373  4387 V UiAutomation: Init UiAutomation@1a92e62[id=45, flags=0]
+12-04 09:44:52.081   704   704 E AvrcpMediaPlayerWrapper: Timeout while waiting for metadata to sync for fr.spotifeur
+12-04 09:44:52.082   704   704 E AvrcpMediaPlayerWrapper:   └ Current Metadata: { mediaId="currsong" title="UI test tone B" artist="HARSH MUSIC local QA" album="UI test album B" duration=89999 trackPosition=1/1 }
+12-04 09:44:52.082   704   704 E AvrcpMediaPlayerWrapper:   └ Current Playstate: PlaybackState {state=3, position=48279, buffered position=89999, speed=1.0, updated=259526, actions=7339995, custom actions=[], active item id=1, error=null}
+12-04 09:44:52.082   704   704 E AvrcpMediaPlayerWrapper:   └ QueueItem(0): { mediaId="NowPlayingId0" title="UI test tone A" artist="HARSH MUSIC local QA" album="" duration=0 trackPosition=1/2 }
+12-04 09:44:52.082   704   704 E AvrcpMediaPlayerWrapper:   └ QueueItem(1): { mediaId="NowPlayingId1" title="UI test tone B" artist="HARSH MUSIC local QA" album="" duration=0 trackPosition=2/2 }
+12-04 09:44:52.083   704   704 V AvrcpMediaPlayerWrapper: trySendMediaUpdate(): Metadata has been updated for fr.spotifeur
+12-04 09:44:52.083   704   704 D AvrcpMediaPlayerList: sendMediaUpdate
+12-04 09:44:52.083   704   704 D AvrcpMediaPlayerList: sendMediaUpdate state=PlaybackState {state=3, position=48280, buffered position=89999, speed=1.0, updated=259527, actions=7339995, custom actions=[], active item id=1, error=null}
+12-04 09:44:52.083   704   704 D AvrcpTargetService: onMediaUpdated: track_changed=false state=true queue=false
+12-04 09:44:52.083   704   704 D AvrcpNativeInterface: sendMediaUpdate: metadata=false playStatus=true queue=false
+12-04 09:44:52.083   704   704 D AvrcpTargetJni: sendMediaUpdateNative
+12-04 09:44:52.083   704   704 I bt_stack: [INFO:avrcp_service.cc(346)] virtual void bluetooth::avrcp::AvrcpService::SendMediaUpdate(bool, bool, bool) track_changed=0 :  play_state=1 :  queue=0
+12-04 09:44:52.140  2885  3682 D BufferPoolAccessor2.0: bufferpool2 0x70a0a7c5ddd8 : 4(32768 size) total buffers - 4(32768 size) used buffers - 0/5 (recycle/alloc) - 7/5409 (fetch/transfer)
+12-04 09:44:52.141   450  3687 D BufferPoolAccessor2.0: bufferpool2 0x7df9957d4a98 : 4(9216 size) total buffers - 1(2304 size) used buffers - 2701/2705 (recycle/alloc) - 24/2704 (fetch/transfer)
+12-04 09:44:52.293  4373  4373 W AccessibilityNodeInfoDumper: Fetch time: 17ms
+12-04 09:44:52.294   509  1554 W WindowManager: removeWindowToken: Attempted to remove non-existing token: android.os.Binder@b37c25e
+12-04 09:44:52.294  4373  4387 V UiAutomation: Init UiAutomation@1a92e62[id=-1, flags=0]
+12-04 09:44:52.297  4373  4373 D AndroidRuntime: Shutting down VM
+12-04 09:44:52.779  4391  4391 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-04 09:44:52.781  4391  4391 E libc    : Access denied finding property "persist.device_config.runtime_native_boot.profilebootclasspath"
+12-04 09:44:52.781  4391  4391 E libc    : Access denied finding property "persist.device_config.runtime_native_boot.enable_apex_image"
+12-04 09:44:52.781  4391  4391 I AndroidRuntime: Using default boot image
+12-04 09:44:52.781  4391  4391 E libc    : Access denied finding property "persist.device_config.runtime_native_boot.disable_lock_profiling"
+12-04 09:44:52.781  4391  4391 I AndroidRuntime: Leaving lock profiling enabled
+12-04 09:44:52.781  4391  4391 E libc    : Access denied finding property "persist.device_config.runtime_native_boot.enable_generational_cc"
+12-04 09:44:52.782  4391  4391 I app_process: Core platform API reporting enabled, enforcing=false
+12-04 09:44:52.776  4391  4391 W app_process: type=1400 audit(0.0:459): avc: denied { read } for name="u:object_r:device_config_runtime_native_boot_prop:s0" dev="tmpfs" ino=8642 scontext=u:r:shell:s0 tcontext=u:object_r:device_config_runtime_native_boot_prop:s0 tclass=file permissive=0
+12-04 09:44:52.776  4391  4391 I chatty  : uid=2000(shell) app_process identical 2 lines
+12-04 09:44:52.776  4391  4391 W app_process: type=1400 audit(0.0:462): avc: denied { read } for name="u:object_r:device_config_runtime_native_boot_prop:s0" dev="tmpfs" ino=8642 scontext=u:r:shell:s0 tcontext=u:object_r:device_config_runtime_native_boot_prop:s0 tclass=file permissive=0
+12-04 09:44:52.832  4391  4391 D app_process: Time zone APEX ICU file found: /apex/com.android.tzdata/etc/icu/icu_tzdata.dat
+12-04 09:44:52.832  4391  4391 D app_process: I18n APEX ICU file found: /apex/com.android.i18n/etc/icu/icudt66l.dat
+12-04 09:44:52.834  4391  4391 W app_process: Unexpected CPU variant for X86 using defaults: x86_64
+12-04 09:44:52.835  4391  4391 I app_process: The ClassLoaderContext is a special shared library.
+12-04 09:44:52.842  4391  4391 W app_process: JNI RegisterNativeMethods: attempt to register 0 native methods for android.media.AudioAttributes
+12-04 09:44:52.844  4391  4391 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-04 09:44:52.852  4391  4391 D AndroidRuntime: Shutting down VM
+12-04 09:44:52.856   509   997 I system_server: oneway function results will be dropped but finished with status OK and parcel size 4
+12-04 09:44:52.989   509   997 I system_server: oneway function results will be dropped but finished with status OK and parcel size 4
+12-04 09:44:53.101   704   704 V AvrcpMediaPlayerWrapper: onPlaybackStateChanged(): fr.spotifeur : PlaybackState {state=3, position=49173, buffered position=89999, speed=1.0, updated=260544, actions=7339995, custom actions=[], active item id=1, error=null}
+12-04 09:44:53.101   714   714 V MediaTimeout: processState: PlaybackState {state=3, position=49173, buffered position=89999, speed=1.0, updated=260544, actions=7339995, custom actions=[], active item id=1, error=null}
+12-04 09:44:54.359  4404  4404 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-04 09:44:54.376  4404  4404 E libc    : Access denied finding property "persist.device_config.runtime_native_boot.profilebootclasspath"
+12-04 09:44:54.376  4404  4404 E libc    : Access denied finding property "persist.device_config.runtime_native_boot.enable_apex_image"
+12-04 09:44:54.376  4404  4404 I AndroidRuntime: Using default boot image
+12-04 09:44:54.376  4404  4404 E libc    : Access denied finding property "persist.device_config.runtime_native_boot.disable_lock_profiling"
+12-04 09:44:54.376  4404  4404 I AndroidRuntime: Leaving lock profiling enabled
+12-04 09:44:54.376  4404  4404 E libc    : Access denied finding property "persist.device_config.runtime_native_boot.enable_generational_cc"
+12-04 09:44:54.356  4404  4404 W app_process: type=1400 audit(0.0:463): avc: denied { read } for name="u:object_r:device_config_runtime_native_boot_prop:s0" dev="tmpfs" ino=8642 scontext=u:r:shell:s0 tcontext=u:object_r:device_config_runtime_native_boot_prop:s0 tclass=file permissive=0
+12-04 09:44:54.393  4404  4404 I app_process: Core platform API reporting enabled, enforcing=false
+12-04 09:44:54.372  4404  4404 W app_process: type=1400 audit(0.0:464): avc: denied { read } for name="u:object_r:device_config_runtime_native_boot_prop:s0" dev="tmpfs" ino=8642 scontext=u:r:shell:s0 tcontext=u:object_r:device_config_runtime_native_boot_prop:s0 tclass=file permissive=0
+12-04 09:44:54.372  4404  4404 I chatty  : uid=2000(shell) app_process identical 1 line
+12-04 09:44:54.372  4404  4404 W app_process: type=1400 audit(0.0:466): avc: denied { read } for name="u:object_r:device_config_runtime_native_boot_prop:s0" dev="tmpfs" ino=8642 scontext=u:r:shell:s0 tcontext=u:object_r:device_config_runtime_native_boot_prop:s0 tclass=file permissive=0
+12-04 09:44:54.483   361   467 D AudioFlinger: mixer(0x7ef6796f4040) throttle end: throttle time(9)
+12-04 09:44:54.515   361   467 D AudioFlinger: mixer(0x7ef6796f4040) throttle end: throttle time(1)
+12-04 09:44:54.549  4404  4404 D app_process: Time zone APEX ICU file found: /apex/com.android.tzdata/etc/icu/icu_tzdata.dat
+12-04 09:44:54.549  4404  4404 D app_process: I18n APEX ICU file found: /apex/com.android.i18n/etc/icu/icudt66l.dat
+12-04 09:44:54.568  4404  4404 W app_process: Unexpected CPU variant for X86 using defaults: x86_64
+12-04 09:44:54.581  4404  4404 I app_process: The ClassLoaderContext is a special shared library.
+12-04 09:44:54.581  4404  4404 I app_process: The ClassLoaderContext is a special shared library.
+12-04 09:44:54.599  4404  4404 W app_process: JNI RegisterNativeMethods: attempt to register 0 native methods for android.media.AudioAttributes
+12-04 09:44:54.613  4404  4404 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-04 09:44:54.633  4404  4418 V UiAutomation: Init UiAutomation@990fd9d[id=46, flags=0]
+12-04 09:44:55.103   704   704 E AvrcpMediaPlayerWrapper: Timeout while waiting for metadata to sync for fr.spotifeur
+12-04 09:44:55.105   704   704 E AvrcpMediaPlayerWrapper:   └ Current Metadata: { mediaId="currsong" title="UI test tone B" artist="HARSH MUSIC local QA" album="UI test album B" duration=89999 trackPosition=1/1 }
+12-04 09:44:55.106   704   704 E AvrcpMediaPlayerWrapper:   └ Current Playstate: PlaybackState {state=3, position=51179, buffered position=89999, speed=1.0, updated=262550, actions=7339995, custom actions=[], active item id=1, error=null}
+12-04 09:44:55.106   704   704 E AvrcpMediaPlayerWrapper:   └ QueueItem(0): { mediaId="NowPlayingId0" title="UI test tone A" artist="HARSH MUSIC local QA" album="" duration=0 trackPosition=1/2 }
+12-04 09:44:55.106   704   704 E AvrcpMediaPlayerWrapper:   └ QueueItem(1): { mediaId="NowPlayingId1" title="UI test tone B" artist="HARSH MUSIC local QA" album="" duration=0 trackPosition=2/2 }
+12-04 09:44:55.106   704   704 V AvrcpMediaPlayerWrapper: trySendMediaUpdate(): Metadata has been updated for fr.spotifeur
+12-04 09:44:55.106   704   704 D AvrcpMediaPlayerList: sendMediaUpdate
+12-04 09:44:55.106   704   704 D AvrcpMediaPlayerList: sendMediaUpdate state=PlaybackState {state=3, position=51179, buffered position=89999, speed=1.0, updated=262550, actions=7339995, custom actions=[], active item id=1, error=null}
+12-04 09:44:55.106   704   704 D AvrcpTargetService: onMediaUpdated: track_changed=false state=true queue=false
+12-04 09:44:55.106   704   704 D AvrcpNativeInterface: sendMediaUpdate: metadata=false playStatus=true queue=false
+12-04 09:44:55.106   704   704 D AvrcpTargetJni: sendMediaUpdateNative
+12-04 09:44:55.106   704   704 I bt_stack: [INFO:avrcp_service.cc(346)] virtual void bluetooth::avrcp::AvrcpService::SendMediaUpdate(bool, bool, bool) track_changed=0 :  play_state=1 :  queue=0
+12-04 09:44:55.817  4404  4404 W AccessibilityNodeInfoDumper: Fetch time: 96ms
+12-04 09:44:55.817   509   537 W WindowManager: removeWindowToken: Attempted to remove non-existing token: android.os.Binder@534010d
+12-04 09:44:55.825  4404  4404 D AndroidRuntime: Shutting down VM
+12-04 09:44:56.123   704   704 V AvrcpMediaPlayerWrapper: onPlaybackStateChanged(): fr.spotifeur : PlaybackState {state=3, position=52139, buffered position=89999, speed=1.0, updated=263564, actions=7339995, custom actions=[], active item id=1, error=null}
+12-04 09:44:56.124   714   714 V MediaTimeout: processState: PlaybackState {state=3, position=52139, buffered position=89999, speed=1.0, updated=263564, actions=7339995, custom actions=[], active item id=1, error=null}
+12-04 09:44:56.427  4422  4422 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-04 09:44:56.439  4422  4422 E libc    : Access denied finding property "persist.device_config.runtime_native_boot.profilebootclasspath"
+12-04 09:44:56.440  4422  4422 E libc    : Access denied finding property "persist.device_config.runtime_native_boot.enable_apex_image"
+12-04 09:44:56.440  4422  4422 I AndroidRuntime: Using default boot image
+12-04 09:44:56.440  4422  4422 E libc    : Access denied finding property "persist.device_config.runtime_native_boot.disable_lock_profiling"
+12-04 09:44:56.440  4422  4422 I AndroidRuntime: Leaving lock profiling enabled
+12-04 09:44:56.440  4422  4422 E libc    : Access denied finding property "persist.device_config.runtime_native_boot.enable_generational_cc"
+12-04 09:44:56.443  4422  4422 I app_process: Core platform API reporting enabled, enforcing=false
+12-04 09:44:56.424  4422  4422 W app_process: type=1400 audit(0.0:467): avc: denied { read } for name="u:object_r:device_config_runtime_native_boot_prop:s0" dev="tmpfs" ino=8642 scontext=u:r:shell:s0 tcontext=u:object_r:device_config_runtime_native_boot_prop:s0 tclass=file permissive=0
+12-04 09:44:56.520  4422  4422 D app_process: Time zone APEX ICU file found: /apex/com.android.tzdata/etc/icu/icu_tzdata.dat
+12-04 09:44:56.520  4422  4422 D app_process: I18n APEX ICU file found: /apex/com.android.i18n/etc/icu/icudt66l.dat
+12-04 09:44:56.523  4422  4422 W app_process: Unexpected CPU variant for X86 using defaults: x86_64
+12-04 09:44:56.525  4422  4422 I app_process: The ClassLoaderContext is a special shared library.
+12-04 09:44:56.436  4422  4422 W app_process: type=1400 audit(0.0:468): avc: denied { read } for name="u:object_r:device_config_runtime_native_boot_prop:s0" dev="tmpfs" ino=8642 scontext=u:r:shell:s0 tcontext=u:object_r:device_config_runtime_native_boot_prop:s0 tclass=file permissive=0
+12-04 09:44:56.538  4422  4422 W app_process: JNI RegisterNativeMethods: attempt to register 0 native methods for android.media.AudioAttributes
+12-04 09:44:56.542  4422  4422 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-04 09:44:56.436  4422  4422 W app_process: type=1400 audit(0.0:469): avc: denied { read } for name="u:object_r:device_config_runtime_native_boot_prop:s0" dev="tmpfs" ino=8642 scontext=u:r:shell:s0 tcontext=u:object_r:device_config_runtime_native_boot_prop:s0 tclass=file permissive=0
+12-04 09:44:56.436  4422  4422 W app_process: type=1400 audit(0.0:470): avc: denied { read } for name="u:object_r:device_config_runtime_native_boot_prop:s0" dev="tmpfs" ino=8642 scontext=u:r:shell:s0 tcontext=u:object_r:device_config_runtime_native_boot_prop:s0 tclass=file permissive=0
+12-04 09:44:56.563  4422  4422 D AndroidRuntime: Shutting down VM
+12-04 09:44:56.580   509  2475 I system_server: oneway function results will be dropped but finished with status OK and parcel size 4
+12-04 09:44:56.707   509  2475 I system_server: oneway function results will be dropped but finished with status OK and parcel size 4
+12-04 09:44:57.306   361   467 D AudioFlinger: mixer(0x7ef6796f4040) throttle end: throttle time(1)
+12-04 09:44:57.415   361   467 D AudioFlinger: mixer(0x7ef6796f4040) throttle end: throttle time(4)
+12-04 09:44:57.465  2885  3682 D BufferPoolAccessor2.0: bufferpool2 0x70a0a7c5ddd8 : 4(32768 size) total buffers - 4(32768 size) used buffers - 0/5 (recycle/alloc) - 7/5817 (fetch/transfer)
+12-04 09:44:57.466   450  3687 D BufferPoolAccessor2.0: bufferpool2 0x7df9957d4a98 : 4(9216 size) total buffers - 1(2304 size) used buffers - 2905/2909 (recycle/alloc) - 24/2908 (fetch/transfer)
+12-04 09:44:57.702   361   467 D AudioFlinger: mixer(0x7ef6796f4040) throttle end: throttle time(1)
+12-04 09:44:58.037   361   467 D AudioFlinger: mixer(0x7ef6796f4040) throttle end: throttle time(5)
+12-04 09:44:58.128   704   704 E AvrcpMediaPlayerWrapper: Timeout while waiting for metadata to sync for fr.spotifeur
+12-04 09:44:58.128   704   704 E AvrcpMediaPlayerWrapper:   └ Current Metadata: { mediaId="currsong" title="UI test tone B" artist="HARSH MUSIC local QA" album="UI test album B" duration=89999 trackPosition=1/1 }
+12-04 09:44:58.128   704   704 E AvrcpMediaPlayerWrapper:   └ Current Playstate: PlaybackState {state=3, position=54148, buffered position=89999, speed=1.0, updated=265573, actions=7339995, custom actions=[], active item id=1, error=null}
+12-04 09:44:58.129   704   704 E AvrcpMediaPlayerWrapper:   └ QueueItem(0): { mediaId="NowPlayingId0" title="UI test tone A" artist="HARSH MUSIC local QA" album="" duration=0 trackPosition=1/2 }
+12-04 09:44:58.129   704   704 E AvrcpMediaPlayerWrapper:   └ QueueItem(1): { mediaId="NowPlayingId1" title="UI test tone B" artist="HARSH MUSIC local QA" album="" duration=0 trackPosition=2/2 }
+12-04 09:44:58.129   704   704 V AvrcpMediaPlayerWrapper: trySendMediaUpdate(): Metadata has been updated for fr.spotifeur
+12-04 09:44:58.129   704   704 D AvrcpMediaPlayerList: sendMediaUpdate
+12-04 09:44:58.129   704   704 D AvrcpMediaPlayerList: sendMediaUpdate state=PlaybackState {state=3, position=54148, buffered position=89999, speed=1.0, updated=265573, actions=7339995, custom actions=[], active item id=1, error=null}
+12-04 09:44:58.129   704   704 D AvrcpTargetService: onMediaUpdated: track_changed=false state=true queue=false
+12-04 09:44:58.129   704   704 D AvrcpNativeInterface: sendMediaUpdate: metadata=false playStatus=true queue=false
+12-04 09:44:58.129   704   704 D AvrcpTargetJni: sendMediaUpdateNative
+12-04 09:44:58.129   704   704 I bt_stack: [INFO:avrcp_service.cc(346)] virtual void bluetooth::avrcp::AvrcpService::SendMediaUpdate(bool, bool, bool) track_changed=0 :  play_state=1 :  queue=0
+12-04 09:44:58.256   361   467 D AudioFlinger: mixer(0x7ef6796f4040) throttle end: throttle time(3)
+12-04 09:44:58.433   361   467 D AudioFlinger: mixer(0x7ef6796f4040) throttle end: throttle time(2)
+12-04 09:44:58.632   361   467 D AudioFlinger: mixer(0x7ef6796f4040) throttle end: throttle time(6)
+12-04 09:44:59.164   714   714 V MediaTimeout: processState: PlaybackState {state=3, position=55358, buffered position=89999, speed=1.0, updated=266607, actions=7339995, custom actions=[], active item id=1, error=null}
+12-04 09:44:59.164   704   704 V AvrcpMediaPlayerWrapper: onPlaybackStateChanged(): fr.spotifeur : PlaybackState {state=3, position=55358, buffered position=89999, speed=1.0, updated=266607, actions=7339995, custom actions=[], active item id=1, error=null}
+12-04 09:44:59.185   361   467 D AudioFlinger: mixer(0x7ef6796f4040) throttle end: throttle time(9)
