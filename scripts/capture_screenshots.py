@@ -35,6 +35,14 @@ def shot(name):
         actual=png_pixel(p,2,480);results.setdefault('rendered_palette_rgb',{})[name]=actual
         assert max(abs(a-b) for a,b in zip(actual,expected))<=16, f'{name} rendered {actual}, expected {expected}'
     return p
+def artwork_pixels(path, second=None):
+    command=['ffmpeg','-loglevel','error']
+    if second is not None:command+=['-ss',str(second)]
+    command+=['-i',str(path),'-vf','scale=480:960,crop=240:240:120:160','-frames:v','1','-f','rawvideo','-pix_fmt','rgb24','-']
+    return subprocess.check_output(command)
+def artwork_delta(a,b):
+    assert len(a)==len(b) and len(a)>1000
+    return sum(abs(x-y) for x,y in zip(a,b))/len(a)
 def start():
     adb('shell','am','force-stop',PKG);adb('shell','am','start','-W','-n',PKG+'/.MainActivity')
 def nodes():
@@ -125,10 +133,21 @@ try:
     assert re.search(r'state=3\b',sessions), 'Android media session did not report actual playing state'
     adb('shell','screenrecord','--time-limit','6','--bit-rate','1500000','/sdcard/harsh-player-motion.mp4')
     adb('pull','/sdcard/harsh-player-motion.mp4',str(OUT/'player-motion.mp4'))
-    assert click('Pause');time.sleep(1);shot('player-anime-dark-paused')
+    video=OUT/'player-motion.mp4'
+    moving=artwork_delta(artwork_pixels(video,.5),artwork_pixels(video,4.5))
+    assert moving>.03, f'Artwork did not rotate during actual playback: {moving}'
+    assert click('Pause');time.sleep(1);paused1=shot('player-anime-dark-paused')
+    time.sleep(1.3);paused2=shot('player-paused-still')
+    frozen=artwork_delta(artwork_pixels(paused1),artwork_pixels(paused2))
+    assert frozen<.02, f'Artwork did not freeze after smooth pause: {frozen}'
     sessions=adb('shell','dumpsys','media_session').decode(errors='replace');(OUT/'media-session-paused.txt').write_text(sessions)
     assert re.search(r'state=2\b',sessions),'Pause did not reach Android media session'
-    assert click('Play');time.sleep(1)
+    assert click('Play');time.sleep(1);resumed1=shot('player-resumed-one')
+    time.sleep(1.3);resumed2=shot('player-resumed-two')
+    resumed=artwork_delta(artwork_pixels(resumed1),artwork_pixels(resumed2))
+    assert resumed>.03, f'Artwork failed to resume rotating: {resumed}'
+    results['artwork_frame_delta']={'playing':moving,'paused':frozen,'resumed':resumed}
+    results['actual_artwork_rotation_freezes_and_resumes']=True
     results['real_local_audio_play_pause_and_media_session']=True
     # Verify existing next/previous actions stay connected to queue, without fabricating song changes.
     click('Next');time.sleep(1)
