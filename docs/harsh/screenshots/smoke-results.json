@@ -1,0 +1,26 @@
+{
+  "source_revision": "8d8961cde5c50ab5f7dd9cd6410e9a5036892f99",
+  "first_run_popup_checkbox_and_profile_saved": true,
+  "existing_guest_home_navigation": true,
+  "explicit_hindi_selection_and_dont_show_again_after_relaunch": true,
+  "re_enabling_popup_applies_only_on_next_fresh_launch": true,
+  "about_page_and_explicit_language_selection": true,
+  "preferences_edit_screen_reachable": true,
+  "profile_persisted_after_fresh_activity_launches": {
+    "language": "hi",
+    "hideWelcome": true,
+    "setupComplete": true,
+    "musicLanguages": [
+      "Hindi"
+    ],
+    "artists": [
+      "Arijit Singh"
+    ],
+    "moods": [
+      "Chill"
+    ]
+  },
+  "playback_tested": false,
+  "catalogue_tracks_or_releases_fabricated": false,
+  "apk_mode": "engine-free UI build from the tested source revision"
+}
