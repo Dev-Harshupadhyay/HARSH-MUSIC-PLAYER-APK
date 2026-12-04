@@ -16,3 +16,7 @@ local.properties
 
 # Release output
 dist/
+
+# Python screenshot tooling
+__pycache__/
+*.pyc
