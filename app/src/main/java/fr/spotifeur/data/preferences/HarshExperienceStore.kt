@@ -17,18 +17,18 @@ data class HarshExperience(
     val musicLanguages: List<String> = emptyList(),
     val artists: List<String> = emptyList(),
     val moods: List<String> = emptyList(),
-    val appearance: String = "anime_dark",
+    val appearance: String = "green_dark",
     val classicArtwork: Boolean = false,
     val welcomeRequested: Boolean = false,
 ) {
-    val dark: Boolean get() = appearance != "green_light" && appearance != "anime_light"
+    val dark: Boolean get() = appearance != "anime_light"
     val green: Boolean get() = appearance.startsWith("green_")
     val hindi: Boolean get() = language == "hi"
     /** Display language and welcome dismissal must not restart catalogue queries. */
     val profileKey: String get() = listOf(musicLanguages, artists, moods).joinToString("|") { it.joinToString(",") }
 
     fun normalized() = copy(
-        appearance = appearance.takeIf { it in APPEARANCES } ?: "anime_dark",
+        appearance = if (appearance == "green_light") "green_dark" else appearance.takeIf { it in APPEARANCES } ?: "green_dark",
         language = if (hindi) "hi" else "en",
         musicLanguages = musicLanguages.filter { it in MUSIC_LANGUAGES }.distinct().take(8),
         artists = normalizeArtists(artists.joinToString(",")),
@@ -42,7 +42,7 @@ data class HarshExperience(
     }
 
     companion object {
-        val APPEARANCES = listOf("green_light", "green_dark", "anime_dark", "anime_light")
+        val APPEARANCES = listOf("green_dark", "anime_dark", "anime_light")
         val MUSIC_LANGUAGES = listOf("Hindi", "Punjabi", "English", "Tamil", "Telugu", "Bengali", "Marathi", "Bhojpuri")
         val MOODS = listOf("Chill", "Romantic", "Workout", "Party", "Focus", "Devotional")
         fun normalizeArtists(text: String): List<String> = text.split(',', '\n').map { it.trim().take(60) }
@@ -53,7 +53,7 @@ data class HarshExperience(
                 (0 until a.length()).mapNotNull { a.opt(it) as? String }
             }.orEmpty()
             return HarshExperience(language = json.optString("language", "en"),
-                appearance = json.optString("appearance", "anime_dark"), classicArtwork = json.optBoolean("classicArtwork"), welcomeRequested = json.optBoolean("welcomeRequested"),
+                appearance = json.optString("appearance", "green_dark"), classicArtwork = json.optBoolean("classicArtwork"), welcomeRequested = json.optBoolean("welcomeRequested"),
                 hideWelcome = json.optBoolean("hideWelcome"), setupComplete = json.optBoolean("setupComplete"),
                 musicLanguages = strings("musicLanguages"), artists = strings("artists"), moods = strings("moods")).normalized()
         }

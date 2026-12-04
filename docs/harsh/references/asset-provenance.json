@@ -1,0 +1,35 @@
+{
+  "green": {
+    "source": "references/green.png",
+    "sha256": "3976ea41e76f9c64e1eb548139212cb13771c5c00ce5d3cba4144dcd8896e9b4",
+    "crop": [
+      556,
+      218,
+      984,
+      440
+    ],
+    "operation": "Lossless pixel crop only; no AI edits or replacement artwork."
+  },
+  "light": {
+    "source": "references/light.png",
+    "sha256": "9baa9ca7964d294189e44e54e9f1c01f32d373aa051700ca587c2bdf77650787",
+    "crop": [
+      554,
+      216,
+      984,
+      442
+    ],
+    "operation": "Lossless pixel crop only; no AI edits or replacement artwork."
+  },
+  "dark": {
+    "source": "references/dark.png",
+    "sha256": "762d241796fd21479bbf648f57df12244203b3b84fd7b71271926a6e6e293cce",
+    "crop": [
+      568,
+      223,
+      976,
+      438
+    ],
+    "operation": "Lossless pixel crop only; no AI edits or replacement artwork."
+  }
+}

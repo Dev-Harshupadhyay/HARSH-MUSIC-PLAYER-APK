@@ -1,14 +1,4 @@
-<vector xmlns:android="http://schemas.android.com/apk/res/android"
-    android:width="108dp" android:height="108dp"
-    android:viewportWidth="160" android:viewportHeight="160">
-    <group android:pivotX="80" android:pivotY="80" android:scaleX="0.64" android:scaleY="0.64">
-    <path android:fillColor="#140C24" android:pathData="M80,4 A76,76 0,1 1,79.99 4Z" />
-    <path android:fillColor="#211334" android:strokeColor="#70469E" android:strokeWidth="1"
-        android:pathData="M80,14 A66,66 0,1 1,79.99 14Z" />
-    <path android:fillColor="#00000000" android:strokeColor="#AA75EE" android:strokeWidth="3"
-        android:strokeLineCap="round" android:pathData="M35,73 L35,87 M45,63 L45,97 M55,52 L55,108" />
-    <path android:fillColor="#D9BCFF" android:pathData="M87,43 L120,35 L120,88 C120,99 99,105 95,94 C92,85 103,78 112,80 L112,55 L87,61 L87,102 C87,114 64,120 61,108 C59,99 70,93 79,95 L79,53 Q79,45 87,43Z" />
-    <path android:fillColor="#00000000" android:strokeColor="#C89BFF" android:strokeWidth="2"
-        android:strokeLineCap="round" android:pathData="M59,129 Q80,140 103,128" />
-    </group>
-</vector>
+<?xml version="1.0" encoding="utf-8"?>
+<inset xmlns:android="http://schemas.android.com/apk/res/android" android:insetLeft="17%" android:insetRight="17%" android:insetTop="17%" android:insetBottom="17%">
+    <bitmap android:src="@drawable/harsh_approved_logo_green" android:gravity="fill" android:filter="true" />
+</inset>

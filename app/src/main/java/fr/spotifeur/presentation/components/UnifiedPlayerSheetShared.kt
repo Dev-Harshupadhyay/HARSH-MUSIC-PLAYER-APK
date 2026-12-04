@@ -89,18 +89,9 @@ internal fun MiniPlayerContentInternal(
     ) {
         val albumArtModel = song.albumArtUriString?.takeIf { it.isNotBlank() }
         Box(contentAlignment = Alignment.Center) {
-            key(song.id) {
-                SmartImage(
-                    model = albumArtModel,
-                    contentDescription = "Cover of ${song.title}",
-                    shape = CircleShape,
-                    targetSize = Size(150, 150),
-                    modifier = Modifier.size(44.dp),
-                    placeholderModel = if (albumArtModel?.startsWith("telegram_art") == true) {
-                        "$albumArtModel?quality=thumb"
-                    } else null
-                )
-            }
+            fr.spotifeur.presentation.components.player.RotatingMiniArtwork(
+                song, isPlaying && !isPreparingPlayback && !isCastConnecting, canScroll,
+                Modifier.size(44.dp))
             if (isCastConnecting) {
                 CircularProgressIndicator(
                     modifier = Modifier.size(24.dp),

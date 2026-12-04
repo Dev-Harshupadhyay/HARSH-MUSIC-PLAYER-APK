@@ -54,12 +54,12 @@ internal object HarshMotion {
     fun bar(index: Int, phase: Float): Float = (.16f + .84f * kotlin.math.abs(sin(index * 1.81f + phase) * sin(index * .31f - phase * .67f))).coerceIn(.12f, 1f)
 }
 
-/** Frame work exists only while visible/resumed. Angle survives pause, recomposition and rotation. */
-@Composable internal fun VinylArtwork(song: Song, playing: Boolean, visible: Boolean,
-    onOpenAlbum: () -> Unit, onSwipe: (Boolean) -> Unit, modifier: Modifier = Modifier) {
+/** One draw-phase motion clock per visible artwork. Never owns or creates audio playback. */
+@Composable
+private fun rememberPlaybackAngle(playing: Boolean, visible: Boolean): State<Float> {
     val lifecycle by LocalLifecycleOwner.current.lifecycle.currentStateAsState()
     val active = visible && lifecycle.isAtLeast(Lifecycle.State.RESUMED)
-    var angle by rememberSaveable { mutableFloatStateOf(0f) }
+    val angle = rememberSaveable { mutableFloatStateOf(0f) }
     val velocity = remember { Animatable(0f) }
     val latestPlaying by rememberUpdatedState(playing)
     LaunchedEffect(playing, active) { velocity.animateTo(if (playing && active) 1f else 0f, tween(380)) }
@@ -69,30 +69,51 @@ internal object HarshMotion {
         while (isActive && (latestPlaying || velocity.value > .001f)) {
             if ((currentCoroutineContext()[MotionDurationScale]?.scaleFactor ?: 1f) == 0f) break
             withFrameNanos { now ->
-                angle = HarshMotion.advance(angle, (now - previous) / 1_000_000L, velocity.value)
+                angle.floatValue = HarshMotion.advance(angle.floatValue, (now - previous) / 1_000_000L, velocity.value)
                 previous = now
             }
         }
     }
+    return angle
+}
+
+@Composable internal fun RotatingMiniArtwork(song: Song, playing: Boolean, visible: Boolean, modifier: Modifier = Modifier) {
+    val angle = rememberPlaybackAngle(playing, visible)
+    val accent = LocalMaterialTheme.current.primary
+    Box(modifier.shadow(if (playing) 7.dp else 2.dp, CircleShape, ambientColor = accent, spotColor = accent)
+        .border(1.dp, accent.copy(alpha=.65f), CircleShape).padding(2.dp).clip(CircleShape)
+        .graphicsLayer { rotationZ = angle.value }) {
+        fr.spotifeur.presentation.components.SmartImage(
+            model = song.albumArtUriString,
+            contentDescription = "Cover of ${song.title}", shape = CircleShape,
+            targetSize = coil.size.Size(150,150), modifier = Modifier.fillMaxSize())
+    }
+}
+
+/** Reference-style circular art and luminous moving ring, keeping original album/swipe actions. */
+@Composable internal fun VinylArtwork(song: Song, playing: Boolean, visible: Boolean,
+    onOpenAlbum: () -> Unit, onSwipe: (Boolean) -> Unit, modifier: Modifier = Modifier) {
+    val angle = rememberPlaybackAngle(playing, visible)
     val accent = LocalMaterialTheme.current.primary
     var drag by remember { mutableFloatStateOf(0f) }
-    Box(modifier.fillMaxWidth().aspectRatio(1f).padding(14.dp), contentAlignment = Alignment.Center) {
-        Box(Modifier.fillMaxSize().shadow(if (playing) 20.dp else 6.dp, CircleShape, ambientColor = accent, spotColor = accent)
-            .border(1.dp, accent.copy(alpha = .45f), CircleShape).padding(8.dp)
+    Box(modifier.fillMaxWidth().aspectRatio(1f).padding(12.dp), contentAlignment = Alignment.Center) {
+        Box(Modifier.fillMaxSize().shadow(if (playing) 18.dp else 5.dp, CircleShape, ambientColor = accent, spotColor = accent)
+            .border(1.dp, accent.copy(alpha=.4f), CircleShape).padding(10.dp)
             .pointerInput(song.id) {
-                detectHorizontalDragGestures(onDragStart = { drag = 0f }, onHorizontalDrag = { change, amount -> change.consume(); drag += amount }, onDragEnd = { if (kotlin.math.abs(drag) > 60.dp.toPx()) onSwipe(drag < 0f) })
-            }.clip(CircleShape).clickable(onClickLabel = "Open album", onClick = onOpenAlbum)
-            .graphicsLayer { rotationZ = angle }
-            .background(Brush.radialGradient(listOf(Color(0xFF30223F), Color(0xFF050409), Color(0xFF17121F))))) {
-            Canvas(Modifier.fillMaxSize()) {
-                for (i in 1..15) drawCircle(Color.White.copy(alpha = .035f), size.minDimension * (.19f + i * .018f), style = Stroke(1.dp.toPx()))
+                detectHorizontalDragGestures(onDragStart={drag=0f}, onHorizontalDrag={change,amount->change.consume();drag+=amount}, onDragEnd={if(kotlin.math.abs(drag)>60.dp.toPx())onSwipe(drag<0f)})
+            }.clip(CircleShape).clickable(onClickLabel="Open album",onClick=onOpenAlbum)) {
+            Crossfade(song.albumArtUriString, animationSpec=tween(420), modifier=Modifier.fillMaxSize().clip(CircleShape)
+                .graphicsLayer { rotationZ = angle.value }, label="Actual song artwork") { uri ->
+                if (uri.isNullOrBlank()) Box(Modifier.fillMaxSize().background(LocalMaterialTheme.current.surfaceContainerHigh),contentAlignment=Alignment.Center) {
+                    Icon(Icons.Rounded.MusicNote,song.title,Modifier.size(64.dp),tint=accent)
+                } else OptimizedAlbumArt(uri,song.title,Modifier.fillMaxSize())
             }
-            Crossfade(song.albumArtUriString, animationSpec = tween(420), modifier = Modifier.fillMaxSize(.76f).align(Alignment.Center).clip(CircleShape), label = "Actual song artwork") { uri ->
-                if (uri.isNullOrBlank()) Box(Modifier.fillMaxSize().background(Brush.linearGradient(listOf(accent.copy(alpha = .65f), Color(0xFF171025)))), contentAlignment = Alignment.Center) {
-                    Icon(Icons.Rounded.MusicNote, song.title, Modifier.size(64.dp), tint = Color.White)
-                } else OptimizedAlbumArt(uri, song.title, Modifier.fillMaxSize())
-            }
-            Box(Modifier.size(12.dp).align(Alignment.Center).clip(CircleShape).background(Color(0xFF09070D)).border(2.dp, Color.White.copy(alpha = .45f), CircleShape))
+        }
+        Canvas(Modifier.fillMaxSize()) {
+            val stroke=4.dp.toPx(); val inset=stroke*1.2f
+            drawArc(accent.copy(alpha=.16f),0f,360f,false,topLeft=Offset(inset,inset),size=Size(size.width-inset*2,size.height-inset*2),style=Stroke(1.dp.toPx()))
+            drawArc(Brush.sweepGradient(listOf(accent.copy(alpha=.04f),accent,Color.White,accent)),angle.value-90f,258f,false,
+                topLeft=Offset(inset,inset),size=Size(size.width-inset*2,size.height-inset*2),style=Stroke(stroke,cap=StrokeCap.Round))
         }
     }
 }

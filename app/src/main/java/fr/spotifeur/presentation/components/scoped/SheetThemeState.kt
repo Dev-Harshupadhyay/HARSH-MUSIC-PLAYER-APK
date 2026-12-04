@@ -66,7 +66,8 @@ internal fun rememberSheetThemeState(
     preparingSongId: String?,
     systemColorScheme: ColorScheme
 ): SheetThemeState {
-    val isAlbumArtTheme = playerThemePreference == ThemePreference.ALBUM_ART && fr.spotifeur.ui.theme.LocalHarshAppearance.current.classicArtwork
+    // Song artwork never owns the app/player background, including classic presentation.
+    val isAlbumArtTheme = false
     val hasAlbumArt = !currentSong?.albumArtUriString.isNullOrBlank()
 
     val activePlayerScheme = remember(activePlayerSchemePair, isDarkTheme) {
@@ -153,8 +154,8 @@ internal fun rememberSheetThemeState(
 
     val miniReadyAlpha = miniAppearProgress.value
     val miniAppearScale = lerp(0.985f, 1f, miniAppearProgress.value)
-    val playerAreaBackground = miniPlayerScheme.primaryContainer
-    val playerAreaGlow = lerp(playerAreaBackground, miniPlayerScheme.primary, PLAYER_GLOW_FRACTION)
+    val playerAreaBackground = miniPlayerScheme.background
+    val playerAreaGlow = lerp(playerAreaBackground, miniPlayerScheme.primary, 0.035f)
 
     // NOTE: miniAlpha and effectivePlayerAreaElevation are no longer computed here.
     // They were driven by the expansion fraction via the Transition API, which

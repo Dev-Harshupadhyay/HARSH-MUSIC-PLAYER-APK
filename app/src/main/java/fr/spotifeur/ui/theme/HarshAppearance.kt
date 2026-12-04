@@ -13,11 +13,11 @@ val LocalHarshAppearance = staticCompositionLocalOf { HarshExperience() }
 fun harshColorScheme(profile: HarshExperience): ColorScheme {
     val dark = profile.dark
     val green = profile.green
-    val accent = Color(if (green) 0xFF1DB954 else if (dark) 0xFFC084FC else 0xFF8B5CF6)
-    val control = Color(if (green) 0xFF1DB954 else 0xFFA855F7)
-    val background = Color(if (dark) { if (green) 0xFF000000 else 0xFF080510 } else { if (green) 0xFFFFFFFF else 0xFFFAF7FF })
-    val surface = Color(if (dark) { if (green) 0xFF121212 else 0xFF171025 } else 0xFFFFFFFF)
-    val raised = Color(if (dark) { if (green) 0xFF202420 else 0xFF241735 } else { if (green) 0xFFF0F6F1 else 0xFFF0E7FC })
+    val accent = Color(if (green) 0xFF1ED760 else if (dark) 0xFFB52CFF else 0xFF780AF4)
+    val control = Color(if (green) 0xFF1ED760 else 0xFF8B00FF)
+    val background = Color(if (dark) { if (green) 0xFF000804 else 0xFF05020C } else { if (green) 0xFFFFFFFF else 0xFFFCF8FF })
+    val surface = Color(if (dark) { if (green) 0xFF07130D else 0xFF10091C } else 0xFFFFFFFF)
+    val raised = Color(if (dark) { if (green) 0xFF102019 else 0xFF201332 } else { if (green) 0xFFF0F6F1 else 0xFFF0E7FC })
     val text = Color(if (dark) 0xFFF9F7FF else 0xFF16111E)
     val secondary = Color(if (dark) 0xFFBDB5C9 else 0xFF645C70)
     val base = if (dark) darkColorScheme() else lightColorScheme()

@@ -66,7 +66,7 @@ class WelcomeViewModel(private val saved: SavedStateHandle) : ViewModel() {
 }
 
 internal object WelcomeTiming {
-    const val DURATION_MS = 2_500L
+    const val DURATION_MS = 900L
     fun remaining(currentMs: Long, elapsedMs: Long): Long =
         (currentMs - elapsedMs.coerceAtLeast(0L)).coerceAtLeast(0L)
 }
@@ -99,53 +99,7 @@ fun WelcomeGate(model: WelcomeViewModel, onLanguage: (Boolean) -> Unit, content:
 
 @Composable
 private fun WelcomeScreen(hindi: Boolean, onLanguage: (Boolean) -> Unit) {
-    val state by LocalLifecycleOwner.current.lifecycle.currentStateAsState()
-    val active = state.isAtLeast(Lifecycle.State.RESUMED)
-    val entrance = remember { Animatable(0f) }
-    LaunchedEffect(active) {
-        if (active) entrance.animateTo(1f, tween(700))
-    }
-    val colors = MaterialTheme.colorScheme
-    val violet = colors.primary
-    Box(
-        Modifier.fillMaxSize().background(Brush.verticalGradient(listOf(colors.background, colors.surfaceContainerHigh, colors.background)))
-    ) {
-        // Removing this composable when paused disposes its infinite animation clock.
-        if (active) AnimatedMusicGlow() else MusicGlow(0f)
-        Column(
-            Modifier.fillMaxSize().safeDrawingPadding().padding(horizontal = 28.dp, vertical = 20.dp),
-            horizontalAlignment = Alignment.CenterHorizontally,
-        ) {
-            Text(stringResource(R.string.app_name), color = colors.onBackground, fontWeight = FontWeight.Bold,
-                fontSize = 14.sp, letterSpacing = 2.sp)
-            ExperienceLanguageSelector(hindi, onLanguage, dark = true)
-            Box(Modifier.weight(1f).fillMaxWidth(), contentAlignment = Alignment.Center) {
-            Column(
-                Modifier.widthIn(max = 440.dp).verticalScroll(rememberScrollState())
-                    .padding(vertical = 16.dp).graphicsLayer {
-                    alpha = entrance.value
-                    scaleX = 0.88f + entrance.value * 0.12f
-                    scaleY = scaleX
-                }, horizontalAlignment = Alignment.CenterHorizontally,
-            ) {
-                androidx.compose.material3.Icon(
-                    painterResource(R.drawable.ic_harsh_music), null,
-                    Modifier.size(160.dp), tint = if (fr.spotifeur.ui.theme.LocalHarshAppearance.current.green) colors.primary else Color.Unspecified,
-                )
-                Spacer(Modifier.height(40.dp))
-                Text(stringResource(if (hindi) R.string.welcome_heading_hi else R.string.welcome_heading),
-                    color = colors.onBackground, fontSize = 29.sp, lineHeight = 38.sp,
-                    letterSpacing = 1.5.sp, fontWeight = FontWeight.Bold, textAlign = TextAlign.Center)
-                Spacer(Modifier.height(16.dp))
-                Text(stringResource(if (hindi) R.string.welcome_supporting_hi else R.string.welcome_supporting),
-                    color = colors.onSurfaceVariant, fontSize = 17.sp, textAlign = TextAlign.Center)
-            }
-            }
-            Text(stringResource(if (hindi) R.string.welcome_credit_hi else R.string.welcome_credit),
-                color = violet, fontSize = 11.sp, letterSpacing = 3.sp, textAlign = TextAlign.Center)
-            Spacer(Modifier.height(12.dp))
-        }
-    }
+    ReferenceStartupContent(firstUse = false, onContinue = {}, hindi = hindi, onLanguage = onLanguage)
 }
 
 @Composable

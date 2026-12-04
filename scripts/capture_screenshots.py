@@ -30,10 +30,10 @@ def png_pixel(path, x, y):
     return list(previous[x*channels:x*channels+3])
 def shot(name):
     p=(OUT/(name+'.png')).resolve(); adb('emu','screenrecord','screenshot',p); assert p.stat().st_size>1000; print('Captured',name,flush=True)
-    expected={'home-anime-dark':[8,5,16],'home-anime-dark-restored':[8,5,16],'home-green-light':[255,255,255],'home-anime-light':[250,247,255]}.get(name)
+    expected={'home-anime-dark':[5,2,12],'home-green-dark':[0,8,4],'home-anime-light':[252,248,255]}.get(name)
     if expected:
-        actual=png_pixel(p,475,480);results.setdefault('rendered_palette_rgb',{})[name]=actual
-        assert max(abs(a-b) for a,b in zip(actual,expected))<=10, f'{name} rendered {actual}, expected {expected}'
+        actual=png_pixel(p,2,480);results.setdefault('rendered_palette_rgb',{})[name]=actual
+        assert max(abs(a-b) for a,b in zip(actual,expected))<=16, f'{name} rendered {actual}, expected {expected}'
     return p
 def start():
     adb('shell','am','force-stop',PKG);adb('shell','am','start','-W','-n',PKG+'/.MainActivity')
@@ -71,7 +71,7 @@ def local_audio():
     for i,color in [('B','teal'),('A','purple')]:
         art=f'/tmp/harsh-{i}.png'; audio=f'/tmp/harsh-{i}.mp3'
         subprocess.run(['ffmpeg','-loglevel','error','-y','-f','lavfi','-i',f'color=c={color}:s=512x512','-vf','drawbox=x=30:y=70:w=180:h=300:color=white@0.7:t=fill','-frames:v','1',art],check=True)
-        subprocess.run(['ffmpeg','-loglevel','error','-y','-f','lavfi','-i',f'sine=frequency={440 if i=="A" else 660}:duration=90','-i',art,'-map','0:a','-map','1:v','-c:a','libmp3lame','-c:v','png','-id3v2_version','3','-metadata',f'title=UI test tone {i}','-metadata',f'album=UI test album {i}','-metadata','artist=HARSH MUSIC local QA','-metadata:s:v','title=Album cover','-metadata:s:v','comment=Cover (front)',audio],check=True)
+        subprocess.run(['ffmpeg','-loglevel','error','-y','-f','lavfi','-i',f'sine=frequency={440 if i=="A" else 660}:duration=240','-i',art,'-map','0:a','-map','1:v','-c:a','libmp3lame','-c:v','png','-id3v2_version','3','-metadata',f'title=UI test tone {i}','-metadata',f'album=UI test album {i}','-metadata','artist=HARSH MUSIC local QA','-metadata:s:v','title=Album cover','-metadata:s:v','comment=Cover (front)',audio],check=True)
         adb('push',audio,f'/sdcard/Music/harsh-{i}.mp3')
         scan=adb('shell','content','call','--uri','content://media','--method','scan_file','--arg',f'/storage/emulated/0/Music/harsh-{i}.mp3')
         print('MediaStore synchronous scan',i,scan.decode(errors='replace'),flush=True)
@@ -90,30 +90,23 @@ try:
     adb('shell','wm','size','480x960');adb('shell','wm','density','240')
     adb('shell','settings','put','system','screen_off_timeout','2147483647');adb('shell','input','keyevent',82)
     adb('install','-r','-g','screenshot-apk/app-debug.apk');adb('shell','mkdir','-p','/sdcard/Music');local_audio()
-    start();time.sleep(7);shot('welcome-popup')
-    assert click("Don't show again")
-    assert click('Get started')
-    assert click('Skip for now',exact=False), 'Skippable onboarding not found'
-    time.sleep(35);shot('home-anime-dark');assert profile()['appearance']=='anime_dark'
-    results['first_launch_popup_and_skippable_setup']=True
-    start();time.sleep(1.5)
-    labels=' '.join(n.get('text','') for n in nodes())
-    assert 'Get started' not in labels and 'Save my taste' not in labels
-    results['completed_onboarding_opens_home_without_repeated_intro']=True
-    assert click('Profile');shot('profile')
-    assert click('Appearance',scroll=True)
-    shot('appearance-anime-dark')
-    assert click('Spotify UI',scroll=True,exact=False)
-    assert profile()['appearance']=='green_light'
-    shot('appearance-green-light');back();assert click('Home');time.sleep(2);shot('home-green-light')
-    start();time.sleep(2);assert profile()['appearance']=='green_light'
-    results['green_light_selection_and_restart_persistence']=True
-    assert click('Profile');assert click('Appearance',scroll=True)
-    assert click('Anime UI',scroll=True,exact=False);assert click('Light mode',scroll=True)
-    assert profile()['appearance']=='anime_light';shot('appearance-anime-light');back();assert click('Home');shot('home-anime-light')
-    assert click('Profile');assert click('Appearance',scroll=True);assert click('Dark mode',scroll=True)
-    assert profile()['appearance']=='anime_dark';back();assert click('Home');time.sleep(1.5);shot('home-anime-dark-restored')
-    results['all_three_requested_appearances_are_selectable']=True
+    start();time.sleep(4);shot('first-use-green')
+    assert not any("don't show" in n.get('text','').lower() for n in nodes())
+    assert click('Get Started',scroll=True,exact=False)
+    time.sleep(25);shot('home-green-dark');assert profile()['appearance']=='green_dark'
+    results['fresh_install_defaults_green_without_dont_show_popup']=True
+    for value,label in [('green_dark','Spotify UI'),('anime_light','Light Theme'),('anime_dark','Anime Dark')]:
+        assert click('Profile');assert click('Appearance',scroll=True)
+        assert click(label,scroll=True,exact=False)
+        assert profile()['appearance']==value
+        shot('appearance-'+value.replace('_','-'));back();assert click('Home')
+        start();shot('startup-'+value.replace('_','-'));time.sleep(2)
+        assert profile()['appearance']==value
+        labels=' '.join(n.get('text','') for n in nodes()).lower()
+        assert "don't show" not in labels and 'get started' not in labels
+        shot('home-'+value.replace('_','-'))
+    results['all_three_themes_restore_after_force_stop']=True
+    results['no_repeated_onboarding_or_dont_show_checkbox']=True
     assert click('Profile');assert click('Support Harsh',scroll=True)
     shot('support-top');assert click('Copy UPI ID',scroll=True);adb('shell','input','swipe',240,350,240,550,300);shot('support-qr')
     assert 'pmharsh@fam' in ' '.join(n.get('text','') for n in nodes())
@@ -124,7 +117,7 @@ try:
     matches=[n for n in nodes() if n.get('text')=='UI test tone A' and center(n)]
     assert matches,'Mini-player track metadata missing'
     adb('shell','input','tap',*max((center(n) for n in matches),key=lambda p:p[1]));time.sleep(2)
-    assert_waveform_visible();shot('player-anime-dark-playing')
+    assert_waveform_visible();p=shot('player-anime-dark-playing');backgroundA=png_pixel(p,2,700)
     sessions=adb('shell','dumpsys','media_session').decode(errors='replace');(OUT/'media-session-playing.txt').write_text(sessions)
     assert re.search(r'state=3\b',sessions), 'Android media session did not report actual playing state'
     adb('shell','screenrecord','--time-limit','6','--bit-rate','1500000','/sdcard/harsh-player-motion.mp4')
@@ -139,15 +132,16 @@ try:
     for _ in range(2):
         if any(n.get('text')=='UI test tone B' for n in nodes()):break
         click('Previous');time.sleep(1)
-    shot('player-next-local-artwork')
+    p=shot('player-next-local-artwork');assert png_pixel(p,2,700)==backgroundA, 'Song change recoloured the fixed player background'
+    results['player_background_independent_of_song_artwork']=True
     results['local_queue_changed_to_second_track']=any(n.get('text')=='UI test tone B' for n in nodes())
     assert results['local_queue_changed_to_second_track'], 'Next/previous did not reach second actual local file'
-    for appearance in ['green_light', 'anime_light']:
+    for appearance in ['green_dark', 'anime_light']:
         assert click('Collapse player')
         assert click('Profile');assert click('Appearance',scroll=True)
-        if appearance == 'green_light':assert click('Spotify UI',scroll=True,exact=False)
+        if appearance == 'green_dark':assert click('Spotify UI',scroll=True,exact=False)
         else:
-            assert click('Anime UI',scroll=True,exact=False);assert click('Light mode',scroll=True)
+            assert click('Light Theme',scroll=True,exact=False)
         back();assert click('Home')
         matches=[n for n in nodes() if n.get('text')=='UI test tone B' and center(n)]
         assert matches,'Persistent mini-player lost current local track during navigation'

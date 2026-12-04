@@ -11,6 +11,7 @@ import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
@@ -45,64 +46,53 @@ internal fun ExperienceLanguageSelector(hindi: Boolean, onSelected: (Boolean) ->
 @Composable
 fun StartupExperience(model: SpotifeurModel, launch: WelcomeViewModel, content: @Composable () -> Unit) {
     val profile by model.experience.state.collectAsStateWithLifecycle()
-    val dismissed by launch.popupDismissed.collectAsStateWithLifecycle()
-    val setLanguage: (Boolean) -> Unit = { hindi ->
-        launch.selectLanguage(hindi)
-        model.experience.update { it.copy(language = if (hindi) "hi" else "en") }
-    }
-    when {
-        !dismissed -> {
-            Box(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background))
-            WelcomeMessage(profile.hindi, setLanguage, onContinue = { hide ->
-                model.experience.update { it.copy(hideWelcome = hide) }; model.continueWithoutAccount()
-                launch.dismissPopup()
-            }, onDismiss = launch::dismissPopup)
-        }
-        !profile.setupComplete -> Surface(Modifier.fillMaxSize()) {
-            Column(Modifier.fillMaxSize().safeDrawingPadding().verticalScroll(rememberScrollState()).padding(24.dp)) {
-                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
-                    ExperienceLanguageSelector(profile.hindi, setLanguage)
-                    TextButton(onClick = { model.experience.update { it.copy(setupComplete = true) } }) {
-                        Text(experienceString(R.string.hx_skip, R.string.hx_skip_hi, profile.hindi))
-                    }
-                }
-                ListeningProfileForm(profile,
-                    onSave = { saved -> model.experience.update { saved.copy(setupComplete = true) } },
-                    onSkip = { model.experience.update { it.copy(setupComplete = true) } })
-            }
-        }
-        else -> content()
-    }
+    if (profile.setupComplete) content() else ReferenceStartupContent(firstUse = true, onContinue = {
+        model.continueWithoutAccount()
+        model.experience.update { it.copy(setupComplete = true, hideWelcome = true, welcomeRequested = false) }
+    }, hindi = profile.hindi, onLanguage = { selected ->
+        launch.selectLanguage(selected)
+        model.experience.update { it.copy(language = if (selected) "hi" else "en") }
+    })
 }
 
+/** Existing first-use entry, without the rejected popup/checkbox or forced taste form. */
 @Composable
-private fun WelcomeMessage(hindi: Boolean, onLanguage: (Boolean) -> Unit, onContinue: (Boolean) -> Unit, onDismiss: () -> Unit) {
-    var hide by rememberSaveable { mutableStateOf(false) }
-    val violet = MaterialTheme.colorScheme.primary
-    AlertDialog(
-        onDismissRequest = onDismiss,
-        containerColor = MaterialTheme.colorScheme.surfaceContainerHigh, titleContentColor = MaterialTheme.colorScheme.onSurface, textContentColor = MaterialTheme.colorScheme.onSurfaceVariant,
-        icon = { Icon(painterResource(R.drawable.ic_harsh_music), null, Modifier.size(76.dp), tint = Color.Unspecified) },
-        title = { Text(experienceString(R.string.hx_popup_title, R.string.hx_popup_title_hi, hindi), fontWeight = FontWeight.Bold) },
-        text = {
-            Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                ExperienceLanguageSelector(hindi, onLanguage)
-                Text(experienceString(R.string.hx_popup_body, R.string.hx_popup_body_hi, hindi))
-                Text(experienceString(R.string.hx_popup_credit, R.string.hx_popup_credit_hi, hindi), color = violet)
-                Row(Modifier.fillMaxWidth().toggleable(hide, role = Role.Checkbox, onValueChange = { hide = it }).padding(vertical = 6.dp),
-                    verticalAlignment = Alignment.CenterVertically) {
-                    Checkbox(checked = hide, onCheckedChange = null,
-                        colors = CheckboxDefaults.colors(checkedColor = violet, checkmarkColor = MaterialTheme.colorScheme.onPrimary, uncheckedColor = violet))
-                    Text(experienceString(R.string.hx_dont_show, R.string.hx_dont_show_hi, hindi), Modifier.padding(start = 12.dp))
+internal fun ReferenceStartupContent(firstUse: Boolean, onContinue: () -> Unit, hindi: Boolean, onLanguage: (Boolean) -> Unit) {
+    var entered by remember { mutableStateOf(false) }
+    LaunchedEffect(Unit) { entered = true }
+    val entrance by androidx.compose.animation.core.animateFloatAsState(if (entered) 1f else .92f,
+        androidx.compose.animation.core.tween(400), label = "Theme startup entrance")
+    val profile = fr.spotifeur.ui.theme.LocalHarshAppearance.current
+    val colors = MaterialTheme.colorScheme
+    Box(Modifier.fillMaxSize().background(colors.background)) {
+        fr.spotifeur.ui.theme.HarshThemeBackdrop(Modifier.fillMaxSize())
+        Column(Modifier.fillMaxSize().safeDrawingPadding().verticalScroll(rememberScrollState()).padding(28.dp),
+            horizontalAlignment = Alignment.CenterHorizontally) {
+            if (firstUse) ExperienceLanguageSelector(hindi, onLanguage)
+            Spacer(Modifier.height(if (firstUse) 32.dp else 72.dp))
+            androidx.compose.foundation.Image(painterResource(if (profile.green) R.drawable.harsh_approved_logo_green else R.drawable.harsh_approved_logo),
+                "HARSH MUSIC logo", Modifier.size(160.dp).graphicsLayer { scaleX = entrance; scaleY = entrance; alpha = entrance })
+            Spacer(Modifier.height(28.dp))
+            Text("HARSH MUSIC", style = MaterialTheme.typography.headlineLarge, fontWeight = FontWeight.Bold, color = colors.primary)
+            Text("Your Music. Your World.", style = MaterialTheme.typography.titleMedium, color = colors.onBackground)
+            Spacer(Modifier.height(24.dp))
+            if (firstUse) {
+                Text(if (hindi) "संगीत खोजें, सुनें और महसूस करें।" else "Discover, Play and Feel the Music", color = colors.onSurfaceVariant)
+                Spacer(Modifier.height(28.dp))
+                listOf("♫  High Quality Audio" to "Crystal clear sound", "♡  Smart Playlists" to "Your mood, your mix", "↓  Offline Mode" to "Listen anytime, anywhere").forEach { (title, detail) ->
+                    Column(Modifier.fillMaxWidth().padding(vertical = 8.dp, horizontal = 16.dp)) {
+                        Text(title, fontWeight = FontWeight.SemiBold, color = colors.onBackground)
+                        Text(detail, style = MaterialTheme.typography.bodySmall, color = colors.onSurfaceVariant)
+                    }
+                }
+                Button(onClick = onContinue, modifier = Modifier.fillMaxWidth().padding(top = 24.dp).height(56.dp)) {
+                    Text(if (hindi) "शुरू करें →" else "Get Started →")
                 }
             }
-        },
-        confirmButton = {
-            Button(onClick = { onContinue(hide) }) {
-                Text(experienceString(R.string.hx_get_started, R.string.hx_get_started_hi, hindi))
-            }
-        },
-    )
+            Spacer(Modifier.height(28.dp))
+            Text("Made by Harsh", color = colors.primary, style = MaterialTheme.typography.bodySmall)
+        }
+    }
 }
 
 @OptIn(ExperimentalLayoutApi::class)

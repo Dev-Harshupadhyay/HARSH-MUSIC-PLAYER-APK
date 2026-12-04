@@ -4,8 +4,8 @@ import org.junit.Assert.assertEquals
 import org.junit.Test
 
 class WelcomeTimingTest {
-    @Test fun launchHasTwoAndAHalfSecondBudget() {
-        assertEquals(2_500L, WelcomeTiming.DURATION_MS)
+    @Test fun launchHasShortAutomaticThemeStartupBudget() {
+        assertEquals(900L, WelcomeTiming.DURATION_MS)
     }
 
     @Test fun foregroundTimeConsumesOnlyRemainingBudget() {

@@ -29,6 +29,8 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.contentDescription
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NavHostController
 import fr.spotifeur.BuildConfig
@@ -46,35 +48,25 @@ import fr.spotifeur.ui.theme.LocalHarshAppearance
     val profile by model.experience.state.collectAsStateWithLifecycle()
     Text(hr("Customize Your Experience", "अपना अनुभव चुनें"), style = MaterialTheme.typography.headlineSmall,
         modifier = Modifier.padding(vertical = 16.dp), fontWeight = FontWeight.Bold)
-    @Composable fun identity(title: String, caption: String, green: Boolean) {
-        val selected = profile.green == green
-        val color = if (green) Color(0xFF1DB954) else Color(0xFFA855F7)
-        Card(onClick = { model.experience.update { it.copy(appearance = if (green) "green_light" else "anime_dark") } },
+    @Composable fun identity(title: String, value: String, caption: String, color: Color) {
+        val selected = profile.appearance == value
+        Card(onClick = { model.experience.update { it.copy(appearance = value) } },
             modifier = Modifier.fillMaxWidth().padding(vertical = 6.dp).border(if (selected) 2.dp else 0.dp, if (selected) color else Color.Transparent, RoundedCornerShape(24.dp)),
             shape = RoundedCornerShape(24.dp), colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerHigh)) {
-            Row(Modifier.padding(18.dp), verticalAlignment = Alignment.CenterVertically) {
-                Box(Modifier.size(68.dp).clip(RoundedCornerShape(18.dp)).background(if (green) Color.White else Color(0xFF171025)), contentAlignment = Alignment.Center) {
-                    Icon(Icons.Rounded.PlayCircle, null, Modifier.size(44.dp), tint = color)
-                }
+            Row(Modifier.padding(16.dp), verticalAlignment = Alignment.CenterVertically) {
+                Image(painterResource(if (value == "green_dark") R.drawable.harsh_approved_logo_green else R.drawable.harsh_approved_logo), null,
+                    Modifier.size(60.dp).clip(RoundedCornerShape(16.dp)))
                 Column(Modifier.weight(1f).padding(start = 16.dp)) {
-                    Text(title, fontWeight = FontWeight.Bold, style = MaterialTheme.typography.titleLarge)
+                    Text(title, fontWeight = FontWeight.Bold, style = MaterialTheme.typography.titleMedium)
                     Text(caption, style = MaterialTheme.typography.bodySmall)
                 }
                 RadioButton(selected, onClick = null)
             }
         }
     }
-    identity("Spotify UI · Green", hr("Clean, modern and green", "साफ़, आधुनिक और हरा"), true)
-    identity("Anime UI", hr("Cinematic, expressive and purple", "सिनेमाई और खूबसूरत बैंगनी"), false)
-    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-        listOf(false, true).forEach { dark ->
-            val value = (if (profile.green) "green_" else "anime_") + if (dark) "dark" else "light"
-            FilterChip(selected = profile.appearance == value,
-                onClick = { model.experience.update { it.copy(appearance = value) } },
-                label = { Text(if (dark) hr("Dark mode", "डार्क मोड") else hr("Light mode", "लाइट मोड")) },
-                leadingIcon = { Icon(if (dark) Icons.Rounded.DarkMode else Icons.Rounded.LightMode, null, Modifier.size(18.dp)) })
-        }
-    }
+    identity("Spotify UI · Green", "green_dark", hr("Black with neon green", "काला और निऑन हरा"), Color(0xFF1ED760))
+    identity("Anime Dark", "anime_dark", hr("Black with neon purple", "काला और निऑन बैंगनी"), Color(0xFFB52CFF))
+    identity("Light Theme", "anime_light", hr("White, lavender and purple", "सफ़ेद, लैवेंडर और बैंगनी"), Color(0xFF780AF4))
     SwitchSettingItem(hr("Classic artwork carousel", "क्लासिक आर्टवर्क कैरोसेल"),
         hr("Keep the original swipeable album presentation instead of vinyl", "विनाइल की जगह पुराना स्वाइप करने वाला एल्बम लेआउट रखें"),
         profile.classicArtwork, { checked -> model.experience.update { it.copy(classicArtwork = checked) } })
@@ -94,14 +86,19 @@ import fr.spotifeur.ui.theme.LocalHarshAppearance
                 Text(hr("Search songs, artists, albums…", "गाने, कलाकार, एल्बम खोजें…"), Modifier.padding(start = 12.dp), color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
         }
-        Box(Modifier.fillMaxWidth().height(196.dp).clip(RoundedCornerShape(28.dp))) {
-            Image(painterResource(R.drawable.harsh_anime_banner), null, Modifier.fillMaxSize(), contentScale = ContentScale.Crop)
-            Box(Modifier.fillMaxSize().background(Brush.horizontalGradient(listOf(Color(0xE0080510), Color(0x60080510), Color.Transparent))))
-            Column(Modifier.padding(22.dp).fillMaxHeight(), verticalArrangement = Arrangement.Center) {
-                Text(hr("Keep Listening", "सुनते रहें"), color = Color.White, style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold)
-                Text(hr("Music makes life better.", "संगीत से ज़िंदगी और खूबसूरत।"), color = Color(0xFFE8E0F1), style = MaterialTheme.typography.bodySmall)
-                Spacer(Modifier.height(18.dp))
-                Button(enabled = canPlay, onClick = {
+        val banner = when (LocalHarshAppearance.current.appearance) {
+            "green_dark" -> R.drawable.harsh_reference_banner_green
+            "anime_light" -> R.drawable.harsh_reference_banner_light
+            else -> R.drawable.harsh_reference_banner_dark
+        }
+        // Exact crop from the user's original reference, including its fixed banner copy.
+        // Only the CTA is interactive; this never becomes the current song's artwork.
+        Box(Modifier.fillMaxWidth().aspectRatio(1.94f).clip(RoundedCornerShape(22.dp))) {
+            Image(painterResource(banner), "Keep Listening. Music makes life better.", Modifier.fillMaxSize(), contentScale = ContentScale.FillBounds)
+            Box(Modifier.align(Alignment.BottomStart).padding(start = 18.dp, bottom = 16.dp)
+                .width(112.dp).height(40.dp).clip(RoundedCornerShape(24.dp))
+                .clickable(enabled = canPlay, role = androidx.compose.ui.semantics.Role.Button,
+                    onClickLabel = "Play Now") {
                     when {
                         player.currentSong != null -> { if (!player.isPlaying) model.ui.playPause(); model.ui.togglePlayerSheetState() }
                         else -> {
@@ -109,15 +106,14 @@ import fr.spotifeur.ui.theme.LocalHarshAppearance
                             tracks.firstOrNull()?.let { model.ui.playSongs(tracks.map { it.toSong() }, it.toSong(), "Keep Listening") }
                         }
                     }
-                }) { Icon(Icons.Rounded.PlayArrow, null); Text(hr("Play Now", "अभी सुनें")) }
-            }
+                }.then(Modifier.semantics { contentDescription = "Play Now" }))
         }
     }
 }
 
 @Composable fun HarshProfileScreen(model: SpotifeurModel, navController: NavHostController) {
     SettingsScaffold(hr("Profile", "प्रोफ़ाइल"), navController) {
-        Icon(painterResource(R.drawable.ic_harsh_music), null, Modifier.padding(16.dp).size(80.dp), tint = if (LocalHarshAppearance.current.green) MaterialTheme.colorScheme.primary else Color.Unspecified)
+        Image(painterResource(if (LocalHarshAppearance.current.green) R.drawable.harsh_approved_logo_green else R.drawable.harsh_approved_logo), null, Modifier.padding(16.dp).size(80.dp))
         Text("HARSH MUSIC", style = MaterialTheme.typography.headlineLarge, fontWeight = FontWeight.Bold)
         Text("Your Music. Your World.", color = MaterialTheme.colorScheme.onSurfaceVariant)
         Spacer(Modifier.height(20.dp))

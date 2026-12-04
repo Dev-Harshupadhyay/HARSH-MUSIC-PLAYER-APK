@@ -6,23 +6,23 @@ import org.junit.Assert.*
 import org.junit.Test
 
 class HarshAppearanceTest {
-    @Test fun greenIdentityDoesNotLeakPurpleFixedRoles() {
-        val p = harshColorScheme(HarshExperience(appearance = "green_light"))
-        assertEquals(Color(0xFF1DB954), p.primary)
+    @Test fun greenIdentityHasBlackBackgroundAndNoPurpleFixedRoles() {
+        val p = harshColorScheme(HarshExperience(appearance = "green_dark"))
+        assertEquals(Color(0xFF1ED760), p.primary)
         assertEquals(p.primary, p.tertiaryFixedDim)
         assertEquals(p.primary, p.secondaryFixedDim)
-        assertEquals(Color.White, p.background)
+        assertEquals(Color(0xFF000804), p.background)
     }
     @Test fun animeDarkUsesCinematicBackgroundAndReadableText() {
-        val p = harshColorScheme(HarshExperience())
-        assertEquals(Color(0xFF080510), p.background)
-        assertEquals(Color(0xFF171025), p.surface)
+        val p = harshColorScheme(HarshExperience(appearance = "anime_dark"))
+        assertEquals(Color(0xFF05020C), p.background)
+        assertEquals(Color(0xFF10091C), p.surface)
         assertEquals(p.onSurface, p.onPrimaryContainer)
     }
     @Test fun animeLightKeepsThePurpleIdentityWithLightSurfaces() {
         val p = harshColorScheme(HarshExperience(appearance = "anime_light"))
-        assertEquals(Color(0xFFFAF7FF), p.background)
-        assertEquals(Color(0xFF8B5CF6), p.primary)
+        assertEquals(Color(0xFFFCF8FF), p.background)
+        assertEquals(Color(0xFF780AF4), p.primary)
         assertEquals(Color.White, p.surface)
     }
 }

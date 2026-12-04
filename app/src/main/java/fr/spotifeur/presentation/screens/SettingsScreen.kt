@@ -246,23 +246,8 @@ private fun AppearanceSettings(model: SpotifeurModel, navController: NavHostCont
             SwitchSettingItem(stringResource(R.string.settings_source_badges_title), stringResource(R.string.settings_source_badges_subtitle), s.showSourceBadges, { v -> update { it.copy(showSourceBadges = v) } }, leadingIcon = { Icon(Icons.Outlined.Style, null, tint = MaterialTheme.colorScheme.secondary) })
         }
         SettingsSection(title = stringResource(R.string.settings_now_playing_section), icon = {}) {
-            ThemeSelectorItem(
-                label = stringResource(R.string.settings_player_theme_title), description = "",
-                options = mapOf(
-                    ThemePreference.ALBUM_ART to stringResource(R.string.settings_player_theme_album),
-                    ThemePreference.GLOBAL to stringResource(R.string.settings_player_theme_app),
-                ),
-                selectedKey = s.playerTheme,
-                onSelectionChanged = { key -> update { it.copy(playerTheme = key) } },
-                leadingIcon = { Icon(Icons.Outlined.PlayCircle, null, tint = MaterialTheme.colorScheme.secondary) },
-            )
-            ThemeSelectorItem(
-                label = stringResource(R.string.settings_album_art_palette_title), description = "",
-                options = AlbumArtPaletteStyle.entries.associate { it.storageKey to it.label },
-                selectedKey = s.palette,
-                onSelectionChanged = { key -> update { it.copy(palette = key) } },
-                leadingIcon = { Icon(Icons.Outlined.Style, null, tint = MaterialTheme.colorScheme.secondary) },
-            )
+            Text(hr("Player background follows your selected theme, never the song artwork.", "प्लेयर का बैकग्राउंड चुनी हुई थीम से आता है, गाने की तस्वीर से नहीं।"),
+                Modifier.padding(16.dp), style = MaterialTheme.typography.bodySmall)
             ThemeSelectorItem(
                 label = stringResource(R.string.settings_carousel_style_title), description = "",
                 options = mapOf(
@@ -786,9 +771,6 @@ private fun AboutHarshSettings(model: SpotifeurModel, navController: NavHostCont
         SettingsSection(title = experienceString(R.string.hx_about_app, R.string.hx_about_app_hi, hindi), icon = {}) {
             Text(experienceString(R.string.hx_about_app_body, R.string.hx_about_app_body_hi, hindi), Modifier.padding(16.dp))
         }
-        SwitchSettingItem(experienceString(R.string.hx_show_popup, R.string.hx_show_popup_hi, hindi),
-            experienceString(R.string.hx_show_popup_description, R.string.hx_show_popup_description_hi, hindi), profile.welcomeRequested,
-            { show -> model.experience.update { it.copy(hideWelcome = !show, welcomeRequested = show) } })
         CategoryRow(stringResource(R.string.developer_portfolio), stringResource(R.string.developer_subtitle),
             Icons.AutoMirrored.Rounded.ArrowForward) { navController.navigateSafely(Screen.SettingsCategory.createRoute("developer")) }
     }

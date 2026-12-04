@@ -5,7 +5,7 @@ import org.junit.Assert.*
 import org.junit.Test
 
 class HarshExperienceTest {
-    @Test fun firstInstallShowsPopupAndOptionalSetupInEnglish() {
+    @Test fun firstInstallRetainsEmptyMusicPreferencesInEnglish() {
         val profile = HarshExperience()
         assertFalse(profile.hideWelcome)
         assertFalse(profile.setupComplete)
@@ -43,11 +43,11 @@ class HarshExperienceTest {
         assertTrue(skipped.artists.isEmpty())
         assertTrue(skipped.moods.isEmpty())
     }
-    @Test fun freshInstallDefaultsToAnimeDark() {
+    @Test fun freshInstallDefaultsToGreenDark() {
         val p = HarshExperience.fromJson(JSONObject("{}"))
-        assertEquals("anime_dark", p.appearance)
+        assertEquals("green_dark", p.appearance)
         assertTrue(p.dark)
-        assertFalse(p.green)
+        assertTrue(p.green)
     }
     @Test fun allAppearanceChoicesPersistWithoutLosingMusicPreferences() {
         for (choice in HarshExperience.APPEARANCES) {
@@ -57,13 +57,24 @@ class HarshExperienceTest {
     }
     @Test fun invalidAppearanceFallsBackWithoutClearingUserData() {
         val p = HarshExperience.fromJson(JSONObject("""{"appearance":"invalid","artists":["A"],"setupComplete":true}"""))
-        assertEquals("anime_dark", p.appearance)
+        assertEquals("green_dark", p.appearance)
         assertEquals(listOf("A"), p.artists)
         assertTrue(p.setupComplete)
     }
     @Test fun changingAppearanceDoesNotChangeCatalogueCacheKey() {
         val p = HarshExperience(artists = listOf("A"))
         assertEquals(p.profileKey, p.copy(appearance = "green_light").profileKey)
+    }
+
+    @Test fun exactlyThreeFinalThemesAreAvailable() {
+        assertEquals(listOf("green_dark", "anime_dark", "anime_light"), HarshExperience.APPEARANCES)
+    }
+    @Test fun legacyGreenLightMigratesToRequestedBlackGreenWithoutDataLoss() {
+        val p=HarshExperience.fromJson(JSONObject("""{"appearance":"green_light","artists":["A"],"setupComplete":true}"""))
+        assertEquals("green_dark",p.appearance)
+        assertTrue(p.dark)
+        assertEquals(listOf("A"),p.artists)
+        assertTrue(p.setupComplete)
     }
 
 }

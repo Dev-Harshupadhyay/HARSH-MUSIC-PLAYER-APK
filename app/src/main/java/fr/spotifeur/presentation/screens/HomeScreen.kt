@@ -156,7 +156,9 @@ fun HomeScreen(model: SpotifeurModel, navController: NavHostController, paddingV
     val openLibrary: () -> Unit = { navController.navigateToTopLevelSafely(Screen.Library.route) }
 
     Box(Modifier.fillMaxSize()) {
+        fr.spotifeur.ui.theme.HarshThemeBackdrop(Modifier.fillMaxSize())
         Scaffold(
+            containerColor = Color.Transparent,
             modifier = Modifier.fillMaxSize(),
             topBar = {
                 HomeGradientTopBar(
@@ -169,7 +171,7 @@ fun HomeScreen(model: SpotifeurModel, navController: NavHostController, paddingV
             PullToRefreshBox(
                 isRefreshing = library.loading && content != null,
                 onRefresh = { model.refreshLibrary(); model.refreshHomeSuggestions(force = true) },
-                modifier = Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background),
+                modifier = Modifier.fillMaxSize(),
             ) {
                 LazyColumn(
                     state = listState,
