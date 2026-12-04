@@ -5,7 +5,7 @@ Verification date: **4 December 2026**. This is the existing Android application
 ## Exact build and evidence
 
 - Android implementation: `2295240a0d692e93a56ccc2900614c8d5066cfdb`.
-- Release: `harsh-v1.8.1`; app version **1.8.0**, version code **32**, package **fr.spotifeur**.
+- Release: `harsh-v1.8.1`; app version **1.8.1**, version code **32**, package **fr.spotifeur**.
 - Subsequent capture/documentation commits do not change the tested Android implementation.
 
 | Check | Actual result | Evidence |
