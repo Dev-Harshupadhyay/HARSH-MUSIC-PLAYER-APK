@@ -1,0 +1,183 @@
+Fetching distribution.
+Downloading https://services.gradle.org/distributions/gradle-9.8.2-bin.zip
+..............10%..............20%...............30%..............40%...............50%..............60%...............70%..............80%...............90%..............100%
+
+Welcome to Gradle 9.8.2!
+
+Here are the highlights of this release:
+ - Java 27 support
+ - Maven mirror settings reuse
+ - Linked problem locations in build output
+
+For more details see https://docs.gradle.org/9.8.2/release-notes.html
+
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/9.8.2/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+
+> Configure project :app
+w: file:///home/runner/work/HARSH-MUSIC-PLAYER-APK/HARSH-MUSIC-PLAYER-APK/app/build.gradle.kts:41:45: 'fun srcDir(srcDir: Any): Any' is deprecated. Use `directories` mutable set instead.
+w: file:///home/runner/work/HARSH-MUSIC-PLAYER-APK/HARSH-MUSIC-PLAYER-APK/app/build.gradle.kts:42:46: 'fun srcDir(srcDir: Any): Any' is deprecated. Use `directories` mutable set instead.
+
+> Task :app:prepareSpotifyRuntime
+> Task :app:prepareNativeBootstrap
+> Task :app:preBuild
+> Task :app:preDebugBuild
+> Task :app:mergeDebugJniLibFolders
+> Task :app:mergeDebugNativeLibs
+> Task :app:mergeDebugArtProfile
+> Task :app:desugarDebugFileDependencies
+> Task :app:generateDebugBuildConfig
+> Task :app:generateDebugResources
+
+> Task :app:stripDebugDebugSymbols
+Unable to strip the following libraries, packaging them as they are: libandroidx.graphics.path.so, libdatastore_shared_counter.so, liborbit-jni-spotify.so. Run with --info option to learn more.
+
+> Task :app:packageDebugResources
+> Task :app:extractDebugNativeSymbolTables
+> Task :app:processDebugNavigationResources
+> Task :app:mergeDebugNativeDebugMetadata NO-SOURCE
+> Task :app:javaPreCompileDebug
+> Task :app:parseDebugLocalResources
+> Task :app:checkDebugAarMetadata
+> Task :app:mapDebugSourceSetPaths
+> Task :app:generateDebugRFile
+> Task :app:compileDebugNavigationResources
+> Task :app:mergeDebugResources
+> Task :app:createDebugCompatibleScreenManifests
+> Task :app:extractDeepLinksDebug
+> Task :app:processDebugMainManifest
+> Task :app:processDebugManifest
+> Task :app:processDebugManifestForPackage
+> Task :app:processDebugResources
+> Task :app:checkDebugDuplicateClasses
+> Task :app:mergeDebugStartupProfile
+> Task :app:compileDebugKotlin
+> Task :app:mergeExtDexDebug
+
+> Task :app:compileDebugKotlin
+w: file:///home/runner/work/HARSH-MUSIC-PLAYER-APK/HARSH-MUSIC-PLAYER-APK/app/src/main/java/fr/spotifeur/BottomNavItem.kt:9:5 This annotation is currently applied to the value parameter only, but in the future it will also be applied to field.
+- To opt in to applying to both value parameter and field, add '-Xannotation-default-target=param-property' to your compiler arguments.
+- To keep applying to the value parameter only, use the '@param:' annotation target.
+
+See https://youtrack.jetbrains.com/issue/KT-73255 for more details.
+w: file:///home/runner/work/HARSH-MUSIC-PLAYER-APK/HARSH-MUSIC-PLAYER-APK/app/src/main/java/fr/spotifeur/BottomNavItem.kt:10:5 This annotation is currently applied to the value parameter only, but in the future it will also be applied to field.
+- To opt in to applying to both value parameter and field, add '-Xannotation-default-target=param-property' to your compiler arguments.
+- To keep applying to the value parameter only, use the '@param:' annotation target.
+
+See https://youtrack.jetbrains.com/issue/KT-73255 for more details.
+w: file:///home/runner/work/HARSH-MUSIC-PLAYER-APK/HARSH-MUSIC-PLAYER-APK/app/src/main/java/fr/spotifeur/BottomNavItem.kt:11:5 This annotation is currently applied to the value parameter only, but in the future it will also be applied to field.
+- To opt in to applying to both value parameter and field, add '-Xannotation-default-target=param-property' to your compiler arguments.
+- To keep applying to the value parameter only, use the '@param:' annotation target.
+
+See https://youtrack.jetbrains.com/issue/KT-73255 for more details.
+w: file:///home/runner/work/HARSH-MUSIC-PLAYER-APK/HARSH-MUSIC-PLAYER-APK/app/src/main/java/fr/spotifeur/data/model/LibraryTabId.kt:8:49 This annotation is currently applied to the value parameter only, but in the future it will also be applied to field.
+- To opt in to applying to both value parameter and field, add '-Xannotation-default-target=param-property' to your compiler arguments.
+- To keep applying to the value parameter only, use the '@param:' annotation target.
+
+See https://youtrack.jetbrains.com/issue/KT-73255 for more details.
+w: file:///home/runner/work/HARSH-MUSIC-PLAYER-APK/HARSH-MUSIC-PLAYER-APK/app/src/main/java/fr/spotifeur/data/model/SortOption.kt:18:5 This annotation is currently applied to the value parameter only, but in the future it will also be applied to field.
+- To opt in to applying to both value parameter and field, add '-Xannotation-default-target=param-property' to your compiler arguments.
+- To keep applying to the value parameter only, use the '@param:' annotation target.
+
+See https://youtrack.jetbrains.com/issue/KT-73255 for more details.
+w: file:///home/runner/work/HARSH-MUSIC-PLAYER-APK/HARSH-MUSIC-PLAYER-APK/app/src/main/java/fr/spotifeur/data/model/SortOption.kt:20:5 This annotation is currently applied to the value parameter only, but in the future it will also be applied to field.
+- To opt in to applying to both value parameter and field, add '-Xannotation-default-target=param-property' to your compiler arguments.
+- To keep applying to the value parameter only, use the '@param:' annotation target.
+
+See https://youtrack.jetbrains.com/issue/KT-73255 for more details.
+w: file:///home/runner/work/HARSH-MUSIC-PLAYER-APK/HARSH-MUSIC-PLAYER-APK/app/src/main/java/fr/spotifeur/playback/DownloadCenter.kt:273:45 'static fun forMediaItem(p0: Context, p1: MediaItem, p2: RenderersFactory?, p3: DataSource.Factory?): DownloadHelper' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/HARSH-MUSIC-PLAYER-APK/HARSH-MUSIC-PLAYER-APK/app/src/main/java/fr/spotifeur/playback/NativeAudioProvider.kt:145:109 'static field ERROR_NO_KEY: Int' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/HARSH-MUSIC-PLAYER-APK/HARSH-MUSIC-PLAYER-APK/app/src/main/java/fr/spotifeur/playback/NativeHlsExtractor.kt:16:28 'constructor(p0: Int, p1: TimestampAdjuster?): FragmentedMp4Extractor' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/HARSH-MUSIC-PLAYER-APK/HARSH-MUSIC-PLAYER-APK/app/src/main/java/fr/spotifeur/playback/SpotifeurPlaybackService.kt:70:22 'fun setEnableAudioTrackPlaybackParams(p0: Boolean): DefaultAudioSink.Builder' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/HARSH-MUSIC-PLAYER-APK/HARSH-MUSIC-PLAYER-APK/app/src/main/java/fr/spotifeur/presentation/components/AddTracksSheet.kt:92:65 'fun rememberModalBottomSheetState(skipPartiallyExpanded: Boolean = ..., confirmValueChange: (SheetValue) -> Boolean = ...): SheetState' is deprecated. Use rememberBottomSheetState with Hidden initial value.
+w: file:///home/runner/work/HARSH-MUSIC-PLAYER-APK/HARSH-MUSIC-PLAYER-APK/app/src/main/java/fr/spotifeur/presentation/components/CastBottomSheet.kt:335:22 'fun rememberModalBottomSheetState(skipPartiallyExpanded: Boolean = ..., confirmValueChange: (SheetValue) -> Boolean = ...): SheetState' is deprecated. Use rememberBottomSheetState with Hidden initial value.
+w: file:///home/runner/work/HARSH-MUSIC-PLAYER-APK/HARSH-MUSIC-PLAYER-APK/app/src/main/java/fr/spotifeur/presentation/components/CastBottomSheet.kt:1424:17 'fun Slider(value: Float, onValueChange: (Float) -> Unit, modifier: Modifier = ..., enabled: Boolean = ..., valueRange: ClosedFloatingPointRange<Float> = ..., steps: Int = ..., onValueChangeFinished: (() -> Unit)? = ..., colors: SliderColors = ..., interactionSource: MutableInteractionSource = ...): Unit' is deprecated. Use the Slider overload that accepts SliderState, onValueChange, and onValueChangeFinished instead.
+w: file:///home/runner/work/HARSH-MUSIC-PLAYER-APK/HARSH-MUSIC-PLAYER-APK/app/src/main/java/fr/spotifeur/presentation/components/CustomPresetsSheet.kt:54:22 'fun rememberModalBottomSheetState(skipPartiallyExpanded: Boolean = ..., confirmValueChange: (SheetValue) -> Boolean = ...): SheetState' is deprecated. Use rememberBottomSheetState with Hidden initial value.
+w: file:///home/runner/work/HARSH-MUSIC-PLAYER-APK/HARSH-MUSIC-PLAYER-APK/app/src/main/java/fr/spotifeur/presentation/components/LibrarySortBottomSheet.kt:80:22 'fun rememberModalBottomSheetState(skipPartiallyExpanded: Boolean = ..., confirmValueChange: (SheetValue) -> Boolean = ...): SheetState' is deprecated. Use rememberBottomSheetState with Hidden initial value.
+w: file:///home/runner/work/HARSH-MUSIC-PLAYER-APK/HARSH-MUSIC-PLAYER-APK/app/src/main/java/fr/spotifeur/presentation/components/LibrarySortBottomSheet.kt:477:22 'fun rememberModalBottomSheetState(skipPartiallyExpanded: Boolean = ..., confirmValueChange: (SheetValue) -> Boolean = ...): SheetState' is deprecated. Use rememberBottomSheetState with Hidden initial value.
+w: file:///home/runner/work/HARSH-MUSIC-PLAYER-APK/HARSH-MUSIC-PLAYER-APK/app/src/main/java/fr/spotifeur/presentation/components/LocalPlaylistSheets.kt:111:65 'fun rememberModalBottomSheetState(skipPartiallyExpanded: Boolean = ..., confirmValueChange: (SheetValue) -> Boolean = ...): SheetState' is deprecated. Use rememberBottomSheetState with Hidden initial value.
+w: file:///home/runner/work/HARSH-MUSIC-PLAYER-APK/HARSH-MUSIC-PLAYER-APK/app/src/main/java/fr/spotifeur/presentation/components/LyricsSheet.kt:457:26 'fun rememberModalBottomSheetState(skipPartiallyExpanded: Boolean = ..., confirmValueChange: (SheetValue) -> Boolean = ...): SheetState' is deprecated. Use rememberBottomSheetState with Hidden initial value.
+w: file:///home/runner/work/HARSH-MUSIC-PLAYER-APK/HARSH-MUSIC-PLAYER-APK/app/src/main/java/fr/spotifeur/presentation/components/SongInfoBottomSheet.kt:145:22 'fun rememberModalBottomSheetState(skipPartiallyExpanded: Boolean = ..., confirmValueChange: (SheetValue) -> Boolean = ...): SheetState' is deprecated. Use rememberBottomSheetState with Hidden initial value.
+w: file:///home/runner/work/HARSH-MUSIC-PLAYER-APK/HARSH-MUSIC-PLAYER-APK/app/src/main/java/fr/spotifeur/presentation/components/SongInfoBottomSheet.kt:340:22 'fun rememberModalBottomSheetState(skipPartiallyExpanded: Boolean = ..., confirmValueChange: (SheetValue) -> Boolean = ...): SheetState' is deprecated. Use rememberBottomSheetState with Hidden initial value.
+w: file:///home/runner/work/HARSH-MUSIC-PLAYER-APK/HARSH-MUSIC-PLAYER-APK/app/src/main/java/fr/spotifeur/presentation/components/SongInfoBottomSheet.kt:463:9 'fun ListItem(headlineContent: ComposableFunction0<Unit>, modifier: Modifier = ..., overlineContent: ComposableFunction0<Unit>? = ..., supportingContent: ComposableFunction0<Unit>? = ..., leadingContent: ComposableFunction0<Unit>? = ..., trailingContent: ComposableFunction0<Unit>? = ..., colors: ListItemColors = ..., tonalElevation: Dp = ..., shadowElevation: Dp = ...): Unit' is deprecated. Use the overload where `headlineContent` is now a trailing `content` lambda.
+w: file:///home/runner/work/HARSH-MUSIC-PLAYER-APK/HARSH-MUSIC-PLAYER-APK/app/src/main/java/fr/spotifeur/presentation/components/TimerOptionsBottomSheet.kt:78:22 'fun rememberModalBottomSheetState(skipPartiallyExpanded: Boolean = ..., confirmValueChange: (SheetValue) -> Boolean = ...): SheetState' is deprecated. Use rememberBottomSheetState with Hidden initial value.
+w: file:///home/runner/work/HARSH-MUSIC-PLAYER-APK/HARSH-MUSIC-PLAYER-APK/app/src/main/java/fr/spotifeur/presentation/components/TimerOptionsBottomSheet.kt:173:21 'fun Slider(value: Float, onValueChange: (Float) -> Unit, modifier: Modifier = ..., enabled: Boolean = ..., valueRange: ClosedFloatingPointRange<Float> = ..., steps: Int = ..., onValueChangeFinished: (() -> Unit)? = ..., colors: SliderColors = ..., interactionSource: MutableInteractionSource = ...): Unit' is deprecated. Use the Slider overload that accepts SliderState, onValueChange, and onValueChangeFinished instead.
+w: file:///home/runner/work/HARSH-MUSIC-PLAYER-APK/HARSH-MUSIC-PLAYER-APK/app/src/main/java/fr/spotifeur/presentation/components/TimerOptionsBottomSheet.kt:247:21 'fun Slider(value: Float, onValueChange: (Float) -> Unit, modifier: Modifier = ..., enabled: Boolean = ..., valueRange: ClosedFloatingPointRange<Float> = ..., steps: Int = ..., onValueChangeFinished: (() -> Unit)? = ..., colors: SliderColors = ..., interactionSource: MutableInteractionSource = ...): Unit' is deprecated. Use the Slider overload that accepts SliderState, onValueChange, and onValueChangeFinished instead.
+w: file:///home/runner/work/HARSH-MUSIC-PLAYER-APK/HARSH-MUSIC-PLAYER-APK/app/src/main/java/fr/spotifeur/presentation/components/player/FullPlayerContent.kt:800:34 'fun rememberModalBottomSheetState(skipPartiallyExpanded: Boolean = ..., confirmValueChange: (SheetValue) -> Boolean = ...): SheetState' is deprecated. Use rememberBottomSheetState with Hidden initial value.
+w: file:///home/runner/work/HARSH-MUSIC-PLAYER-APK/HARSH-MUSIC-PLAYER-APK/app/src/main/java/fr/spotifeur/presentation/components/subcomps/LyricsMoreBottomSheet.kt:142:21 'fun ListItem(headlineContent: ComposableFunction0<Unit>, modifier: Modifier = ..., overlineContent: ComposableFunction0<Unit>? = ..., supportingContent: ComposableFunction0<Unit>? = ..., leadingContent: ComposableFunction0<Unit>? = ..., trailingContent: ComposableFunction0<Unit>? = ..., colors: ListItemColors = ..., tonalElevation: Dp = ..., shadowElevation: Dp = ...): Unit' is deprecated. Use the overload where `headlineContent` is now a trailing `content` lambda.
+w: file:///home/runner/work/HARSH-MUSIC-PLAYER-APK/HARSH-MUSIC-PLAYER-APK/app/src/main/java/fr/spotifeur/presentation/components/subcomps/LyricsMoreBottomSheet.kt:175:17 'fun ListItem(headlineContent: ComposableFunction0<Unit>, modifier: Modifier = ..., overlineContent: ComposableFunction0<Unit>? = ..., supportingContent: ComposableFunction0<Unit>? = ..., leadingContent: ComposableFunction0<Unit>? = ..., trailingContent: ComposableFunction0<Unit>? = ..., colors: ListItemColors = ..., tonalElevation: Dp = ..., shadowElevation: Dp = ...): Unit' is deprecated. Use the overload where `headlineContent` is now a trailing `content` lambda.
+w: file:///home/runner/work/HARSH-MUSIC-PLAYER-APK/HARSH-MUSIC-PLAYER-APK/app/src/main/java/fr/spotifeur/presentation/components/subcomps/LyricsMoreBottomSheet.kt:336:25 'fun ListItem(headlineContent: ComposableFunction0<Unit>, modifier: Modifier = ..., overlineContent: ComposableFunction0<Unit>? = ..., supportingContent: ComposableFunction0<Unit>? = ..., leadingContent: ComposableFunction0<Unit>? = ..., trailingContent: ComposableFunction0<Unit>? = ..., colors: ListItemColors = ..., tonalElevation: Dp = ..., shadowElevation: Dp = ...): Unit' is deprecated. Use the overload where `headlineContent` is now a trailing `content` lambda.
+w: file:///home/runner/work/HARSH-MUSIC-PLAYER-APK/HARSH-MUSIC-PLAYER-APK/app/src/main/java/fr/spotifeur/presentation/components/subcomps/LyricsMoreBottomSheet.kt:376:25 'fun ListItem(headlineContent: ComposableFunction0<Unit>, modifier: Modifier = ..., overlineContent: ComposableFunction0<Unit>? = ..., supportingContent: ComposableFunction0<Unit>? = ..., leadingContent: ComposableFunction0<Unit>? = ..., trailingContent: ComposableFunction0<Unit>? = ..., colors: ListItemColors = ..., tonalElevation: Dp = ..., shadowElevation: Dp = ...): Unit' is deprecated. Use the overload where `headlineContent` is now a trailing `content` lambda.
+w: file:///home/runner/work/HARSH-MUSIC-PLAYER-APK/HARSH-MUSIC-PLAYER-APK/app/src/main/java/fr/spotifeur/presentation/components/subcomps/LyricsMoreBottomSheet.kt:417:25 'fun ListItem(headlineContent: ComposableFunction0<Unit>, modifier: Modifier = ..., overlineContent: ComposableFunction0<Unit>? = ..., supportingContent: ComposableFunction0<Unit>? = ..., leadingContent: ComposableFunction0<Unit>? = ..., trailingContent: ComposableFunction0<Unit>? = ..., colors: ListItemColors = ..., tonalElevation: Dp = ..., shadowElevation: Dp = ...): Unit' is deprecated. Use the overload where `headlineContent` is now a trailing `content` lambda.
+w: file:///home/runner/work/HARSH-MUSIC-PLAYER-APK/HARSH-MUSIC-PLAYER-APK/app/src/main/java/fr/spotifeur/presentation/components/subcomps/LyricsMoreBottomSheet.kt:459:25 'fun ListItem(headlineContent: ComposableFunction0<Unit>, modifier: Modifier = ..., overlineContent: ComposableFunction0<Unit>? = ..., supportingContent: ComposableFunction0<Unit>? = ..., leadingContent: ComposableFunction0<Unit>? = ..., trailingContent: ComposableFunction0<Unit>? = ..., colors: ListItemColors = ..., tonalElevation: Dp = ..., shadowElevation: Dp = ...): Unit' is deprecated. Use the overload where `headlineContent` is now a trailing `content` lambda.
+w: file:///home/runner/work/HARSH-MUSIC-PLAYER-APK/HARSH-MUSIC-PLAYER-APK/app/src/main/java/fr/spotifeur/presentation/components/subcomps/LyricsMoreBottomSheet.kt:503:25 'fun ListItem(headlineContent: ComposableFunction0<Unit>, modifier: Modifier = ..., overlineContent: ComposableFunction0<Unit>? = ..., supportingContent: ComposableFunction0<Unit>? = ..., leadingContent: ComposableFunction0<Unit>? = ..., trailingContent: ComposableFunction0<Unit>? = ..., colors: ListItemColors = ..., tonalElevation: Dp = ..., shadowElevation: Dp = ...): Unit' is deprecated. Use the overload where `headlineContent` is now a trailing `content` lambda.
+w: file:///home/runner/work/HARSH-MUSIC-PLAYER-APK/HARSH-MUSIC-PLAYER-APK/app/src/main/java/fr/spotifeur/presentation/screens/ConvertScreen.kt:107:65 'fun rememberModalBottomSheetState(skipPartiallyExpanded: Boolean = ..., confirmValueChange: (SheetValue) -> Boolean = ...): SheetState' is deprecated. Use rememberBottomSheetState with Hidden initial value.
+w: file:///home/runner/work/HARSH-MUSIC-PLAYER-APK/HARSH-MUSIC-PLAYER-APK/app/src/main/java/fr/spotifeur/presentation/screens/ConvertScreen.kt:349:65 'fun rememberModalBottomSheetState(skipPartiallyExpanded: Boolean = ..., confirmValueChange: (SheetValue) -> Boolean = ...): SheetState' is deprecated. Use rememberBottomSheetState with Hidden initial value.
+w: file:///home/runner/work/HARSH-MUSIC-PLAYER-APK/HARSH-MUSIC-PLAYER-APK/app/src/main/java/fr/spotifeur/presentation/screens/EqualizerScreen.kt:1479:9 'fun Slider(value: Float, onValueChange: (Float) -> Unit, modifier: Modifier = ..., enabled: Boolean = ..., valueRange: ClosedFloatingPointRange<Float> = ..., steps: Int = ..., onValueChangeFinished: (() -> Unit)? = ..., colors: SliderColors = ..., interactionSource: MutableInteractionSource = ...): Unit' is deprecated. Use the Slider overload that accepts SliderState, onValueChange, and onValueChangeFinished instead.
+w: file:///home/runner/work/HARSH-MUSIC-PLAYER-APK/HARSH-MUSIC-PLAYER-APK/app/src/main/java/fr/spotifeur/presentation/screens/EqualizerScreen.kt:1529:21 'fun Slider(value: Float, onValueChange: (Float) -> Unit, modifier: Modifier = ..., enabled: Boolean = ..., valueRange: ClosedFloatingPointRange<Float> = ..., steps: Int = ..., onValueChangeFinished: (() -> Unit)? = ..., colors: SliderColors = ..., interactionSource: MutableInteractionSource = ...): Unit' is deprecated. Use the Slider overload that accepts SliderState, onValueChange, and onValueChangeFinished instead.
+w: file:///home/runner/work/HARSH-MUSIC-PLAYER-APK/HARSH-MUSIC-PLAYER-APK/app/src/main/java/fr/spotifeur/presentation/screens/EqualizerScreen.kt:1744:40 'fun Slider(value: Float, onValueChange: (Float) -> Unit, modifier: Modifier = ..., enabled: Boolean = ..., valueRange: ClosedFloatingPointRange<Float> = ..., steps: Int = ..., onValueChangeFinished: (() -> Unit)? = ..., colors: SliderColors = ..., interactionSource: MutableInteractionSource = ...): Unit' is deprecated. Use the Slider overload that accepts SliderState, onValueChange, and onValueChangeFinished instead.
+w: file:///home/runner/work/HARSH-MUSIC-PLAYER-APK/HARSH-MUSIC-PLAYER-APK/app/src/main/java/fr/spotifeur/presentation/screens/HomeScreen.kt:532:22 'fun rememberModalBottomSheetState(skipPartiallyExpanded: Boolean = ..., confirmValueChange: (SheetValue) -> Boolean = ...): SheetState' is deprecated. Use rememberBottomSheetState with Hidden initial value.
+w: file:///home/runner/work/HARSH-MUSIC-PLAYER-APK/HARSH-MUSIC-PLAYER-APK/app/src/main/java/fr/spotifeur/presentation/screens/SearchScreen.kt:171:21 'fun DockedSearchBar(inputField: ComposableFunction0<Unit>, expanded: Boolean, onExpandedChange: (Boolean) -> Unit, modifier: Modifier = ..., shape: Shape = ..., colors: SearchBarColors = ..., tonalElevation: Dp = ..., shadowElevation: Dp = ..., content: ComposableFunction1<ColumnScope, Unit>): Unit' is deprecated. Use SearchBar with SearchBarState, and ExpandedDockedSearchBar to display results.
+w: file:///home/runner/work/HARSH-MUSIC-PLAYER-APK/HARSH-MUSIC-PLAYER-APK/app/src/main/java/fr/spotifeur/presentation/screens/SearchScreen.kt:173:47 'fun InputField(query: String, onQueryChange: (String) -> Unit, onSearch: (String) -> Unit, expanded: Boolean, onExpandedChange: (Boolean) -> Unit, modifier: Modifier = ..., enabled: Boolean = ..., placeholder: ComposableFunction0<Unit>? = ..., leadingIcon: ComposableFunction0<Unit>? = ..., trailingIcon: ComposableFunction0<Unit>? = ..., colors: TextFieldColors = ..., interactionSource: MutableInteractionSource? = ...): Unit' is deprecated. Use SearchBarDefaults.InputField with TextFieldState and SearchBarState.
+w: file:///home/runner/work/HARSH-MUSIC-PLAYER-APK/HARSH-MUSIC-PLAYER-APK/app/src/main/java/fr/spotifeur/presentation/screens/SettingsComponents.kt:412:13 'fun Slider(value: Float, onValueChange: (Float) -> Unit, modifier: Modifier = ..., enabled: Boolean = ..., valueRange: ClosedFloatingPointRange<Float> = ..., steps: Int = ..., onValueChangeFinished: (() -> Unit)? = ..., colors: SliderColors = ..., interactionSource: MutableInteractionSource = ...): Unit' is deprecated. Use the Slider overload that accepts SliderState, onValueChange, and onValueChangeFinished instead.
+w: file:///home/runner/work/HARSH-MUSIC-PLAYER-APK/HARSH-MUSIC-PLAYER-APK/app/src/main/java/fr/spotifeur/presentation/screens/SettingsScreen.kt:431:83 This declaration needs opt-in. Its usage should be marked with '@coil.annotation.ExperimentalCoilApi' or '@OptIn(coil.annotation.ExperimentalCoilApi::class)'
+w: file:///home/runner/work/HARSH-MUSIC-PLAYER-APK/HARSH-MUSIC-PLAYER-APK/app/src/main/java/fr/spotifeur/presentation/screens/SettingsScreen.kt:460:82 This declaration needs opt-in. Its usage should be marked with '@coil.annotation.ExperimentalCoilApi' or '@OptIn(coil.annotation.ExperimentalCoilApi::class)'
+
+> Task :app:compileDebugJavaWithJavac
+> Task :app:dexBuilderDebug
+> Task :app:mergeDebugGlobalSynthetics
+> Task :app:generateDebugAssets UP-TO-DATE
+> Task :app:mergeDebugAssets
+> Task :app:compressDebugAssets
+> Task :app:extractDebugVersionControlInfo
+> Task :app:extractProguardFiles
+> Task :app:generateDebugLintVitalReportModel
+> Task :app:mergeDexDebug
+> Task :app:compileDebugArtProfile
+> Task :app:processDebugJavaRes
+> Task :app:mergeDebugJavaResource
+> Task :app:optimizeDebugResources
+> Task :app:collectDebugDependencies
+> Task :app:sdkDebugDependencyData
+> Task :app:validateSigningDebug
+> Task :app:writeDebugAppMetadata
+> Task :app:writeDebugSigningConfigVersions
+> Task :app:bundleDebugClassesToRuntimeJar
+> Task :app:bundleDebugClassesToCompileJar
+> Task :app:preDebugUnitTestBuild
+> Task :app:compileDebugUnitTestKotlin
+> Task :app:javaPreCompileDebugUnitTest
+> Task :app:compileDebugUnitTestJavaWithJavac NO-SOURCE
+> Task :app:processDebugUnitTestJavaRes
+> Task :app:lintVitalAnalyzeDebug
+> Task :app:testDebugUnitTest
+> Task :app:preDebugAndroidTestBuild SKIPPED
+> Task :app:generateDebugAndroidTestLintModel
+> Task :app:generateDebugLintReportModel
+> Task :app:generateDebugUnitTestLintModel
+> Task :app:lintVitalReportDebug SKIPPED
+> Task :app:lintVitalDebug SKIPPED
+> Task :app:lintAnalyzeDebug
+> Task :app:packageDebug
+> Task :app:createDebugApkListingFileRedirect
+> Task :app:assembleDebug
+> Task :app:lintAnalyzeDebugAndroidTest
+> Task :app:lintAnalyzeDebugUnitTest
+
+> Task :app:lintReportDebug
+Wrote HTML report to file:///home/runner/work/HARSH-MUSIC-PLAYER-APK/HARSH-MUSIC-PLAYER-APK/app/build/reports/lint-results-debug.html
+
+> Task :app:lintDebug
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_3-1796365354677.json
+
+[Incubating] Problems report is available at: file:///home/runner/work/HARSH-MUSIC-PLAYER-APK/HARSH-MUSIC-PLAYER-APK/build/reports/problems/problems-report.html
+
+Deprecated Gradle features were used in this build, making it incompatible with Gradle 10.
+
+You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.
+
+For more on this, please refer to https://docs.gradle.org/9.8.2/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
+
+BUILD SUCCESSFUL in 5m 46s
+64 actionable tasks: 64 executed
+Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.8.2/userguide/configuration_cache_enabling.html

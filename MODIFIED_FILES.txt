@@ -1,12 +1,16 @@
-Compared with upstream Spotifeur v1.7.1 (a03746699354e3d0a577ce36a085732f0d6ff537).
-Unmodified upstream source is also included in this repository.
+HARSH MUSIC — complete modified/added file list
+Compared with Spotifeur v1.7.1 (a03746699354e3d0a577ce36a085732f0d6ff537).
+Unchanged upstream source is included as well. Runtime payloads are published in the APK, not committed to Git.
 
 MODIFIED .github/workflows/build.yml
 ADDED    .github/workflows/publish-harsh.yml
+ADDED    .github/workflows/screenshots.yml
 ADDED    HARSH_MUSIC.md
+ADDED    MODIFIED_FILES.txt
 MODIFIED README.md
 ADDED    RELEASE_NOTES_HARSH.md
 ADDED    UPSTREAM_README.md
+ADDED    VERIFICATION.md
 MODIFIED app/build.gradle.kts
 MODIFIED app/src/main/java/fr/spotifeur/MainActivity.kt
 MODIFIED app/src/main/java/fr/spotifeur/presentation/components/UnifiedPlayerSheetV2.kt
@@ -29,3 +33,38 @@ ADDED    app/src/main/res/values/welcome_strings.xml
 ADDED    app/src/test/java/fr/spotifeur/presentation/screens/WelcomeTimingTest.kt
 ADDED    app/src/test/java/fr/spotifeur/presentation/screens/WelcomeViewModelTest.kt
 ADDED    docs/harsh/logo.svg
+ADDED    docs/harsh/screenshots/account.png
+ADDED    docs/harsh/screenshots/developer.png
+ADDED    docs/harsh/screenshots/home.png
+ADDED    docs/harsh/screenshots/settings.png
+ADDED    docs/harsh/screenshots/welcome-english.png
+ADDED    docs/harsh/screenshots/welcome-hindi.png
+ADDED    docs/harsh/verification/TEST-fr.spotifeur.data.AccountAudioQualityTest.xml
+ADDED    docs/harsh/verification/TEST-fr.spotifeur.data.AudioFingerprintTest.xml
+ADDED    docs/harsh/verification/TEST-fr.spotifeur.data.ListeningHistoryTest.xml
+ADDED    docs/harsh/verification/TEST-fr.spotifeur.data.LocalAndLyricsTest.xml
+ADDED    docs/harsh/verification/TEST-fr.spotifeur.data.MultiServiceTest.xml
+ADDED    docs/harsh/verification/TEST-fr.spotifeur.data.OfflineCacheTest.xml
+ADDED    docs/harsh/verification/TEST-fr.spotifeur.data.PinnedStoreTest.xml
+ADDED    docs/harsh/verification/TEST-fr.spotifeur.data.PlaylistConverterTest.xml
+ADDED    docs/harsh/verification/TEST-fr.spotifeur.data.ReportedIssuesTest.xml
+ADDED    docs/harsh/verification/TEST-fr.spotifeur.data.SkibidisongFallbackCasesTest.xml
+ADDED    docs/harsh/verification/TEST-fr.spotifeur.data.SkibidisongTest.xml
+ADDED    docs/harsh/verification/TEST-fr.spotifeur.data.SpotifyCatalogTest.xml
+ADDED    docs/harsh/verification/TEST-fr.spotifeur.data.SpotifyLibraryTest.xml
+ADDED    docs/harsh/verification/TEST-fr.spotifeur.data.SpotifyPlaylistProtocolTest.xml
+ADDED    docs/harsh/verification/TEST-fr.spotifeur.data.SpotifyRadioTest.xml
+ADDED    docs/harsh/verification/TEST-fr.spotifeur.data.SpotifySearchTest.xml
+ADDED    docs/harsh/verification/TEST-fr.spotifeur.data.TrackRelinkingTest.xml
+ADDED    docs/harsh/verification/TEST-fr.spotifeur.data.YouTubeAccountTest.xml
+ADDED    docs/harsh/verification/TEST-fr.spotifeur.playback.DownloadCollectionTest.xml
+ADDED    docs/harsh/verification/TEST-fr.spotifeur.playback.NativeAudioTest.xml
+ADDED    docs/harsh/verification/TEST-fr.spotifeur.presentation.screens.HistorySwipeTest.xml
+ADDED    docs/harsh/verification/TEST-fr.spotifeur.presentation.screens.WelcomeTimingTest.xml
+ADDED    docs/harsh/verification/TEST-fr.spotifeur.presentation.screens.WelcomeViewModelTest.xml
+ADDED    docs/harsh/verification/TEST-fr.spotifeur.ui.theme.ExpressiveColorsTest.xml
+ADDED    docs/harsh/verification/TEST-fr.spotifeur.update.GitHubReleaseTest.xml
+ADDED    docs/harsh/verification/TEST-fr.spotifeur.update.UpdateReminderTest.xml
+ADDED    docs/harsh/verification/lint-results-debug.xml
+ADDED    docs/harsh/verification/native-build.log
+ADDED    scripts/capture_screenshots.py

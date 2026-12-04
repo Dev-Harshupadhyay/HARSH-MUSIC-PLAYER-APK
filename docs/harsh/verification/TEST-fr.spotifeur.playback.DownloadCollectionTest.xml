@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="fr.spotifeur.playback.DownloadCollectionTest" tests="8" skipped="0" failures="0" errors="0" timestamp="2026-12-04T06:26:24.652Z" hostname="runnervm5g69j" time="0.009">
+  <properties/>
+  <testcase name="unknownManifestDoesNotLookCompleteAndOfflineHasNoEta" classname="fr.spotifeur.playback.DownloadCollectionTest" time="0.002"/>
+  <testcase name="cancellationPreservesSharedRequestsWithoutInventingExtraSingles" classname="fr.spotifeur.playback.DownloadCollectionTest" time="0.0"/>
+  <testcase name="requestIdentityAndDuplicateOrderSurviveRestart" classname="fr.spotifeur.playback.DownloadCollectionTest" time="0.001"/>
+  <testcase name="cancellationKeepsCompletedSongsAsSinglesAndDropsTheRemainder" classname="fr.spotifeur.playback.DownloadCollectionTest" time="0.003"/>
+  <testcase name="truncatedTransferCannotFillTheDownloadButton" classname="fr.spotifeur.playback.DownloadCollectionTest" time="0.001"/>
+  <testcase name="enormousQueueKeepsOnlyTheConfiguredWindow" classname="fr.spotifeur.playback.DownloadCollectionTest" time="0.001"/>
+  <testcase name="sharedTrackCountsForEachOccurrenceWithoutCreatingLooseSingles" classname="fr.spotifeur.playback.DownloadCollectionTest" time="0.0"/>
+  <testcase name="cancellationBeforeAnyCompletionLeavesNoDownloadRequest" classname="fr.spotifeur.playback.DownloadCollectionTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

@@ -18,7 +18,7 @@
 
 **HARSH MUSIC is a customization of the existing [Spotifeur](https://github.com/jean-voila/Spotifeur) Android application.** It adds a premium launch experience and developer section without replacing the app's navigation or rewriting its playback engines. Original project attribution and third-party service notices are preserved.
 
-> **Build honesty:** a release is published only after APK assembly, JVM unit tests, Android lint and APK signature verification succeed. An absent release means no verified APK has been published yet. Device streaming/account validation is separate from a successful build.
+> **Verified release:** native-runtime debug APK built successfully on GitHub Actions. **150 JVM tests passed**; lint passed with **0 errors** (213 warnings, 16 hints). [View verification evidence](VERIFICATION.md) · [Download APK](https://github.com/Dev-Harshupadhyay/HARSH-MUSIC-PLAYER-APK/releases/download/harsh-v1.7.1.1/HARSH-MUSIC-v1.7.1-harsh.1-debug.apk). Physical-device streaming/account testing is not claimed.
 
 ## The welcome experience
 
@@ -46,9 +46,29 @@ The language button changes only the welcome text—not the rest of the app's la
 
 ## Screenshots
 
-Customized-build captures are being verified. The following is an **upstream Spotifeur reference image**, not a screenshot of the new HARSH MUSIC welcome screen:
+**Actual Android emulator captures—not mockups or AI-generated screens.**
 
-![Upstream Spotifeur interface reference, credited to jean-voila](docs/assets/img/preview-listening.png)
+<table>
+  <tr>
+    <th>Welcome · English</th>
+    <th>Welcome · हिन्दी</th>
+    <th>Developer & portfolio</th>
+  </tr>
+  <tr>
+    <td><img src="docs/harsh/screenshots/welcome-english.png" width="240" alt="Actual HARSH MUSIC English welcome screen"></td>
+    <td><img src="docs/harsh/screenshots/welcome-hindi.png" width="240" alt="Actual HARSH MUSIC Hindi welcome screen"></td>
+    <td><img src="docs/harsh/screenshots/developer.png" width="240" alt="Actual Developer settings screen with portfolio and upstream credits"></td>
+  </tr>
+</table>
+<table>
+  <tr><th>Existing sign-in & guest choices</th><th>Existing Settings · new Developer entry</th></tr>
+  <tr>
+    <td><img src="docs/harsh/screenshots/account.png" width="240" alt="HARSH MUSIC branding on the existing account screen"></td>
+    <td><img src="docs/harsh/screenshots/settings.png" width="240" alt="Existing app Settings categories"></td>
+  </tr>
+</table>
+
+Captured on an **Android 11 / API 30 emulator**, using the tested engine-free UI APK from the same Android source revision as the native-runtime release. No account, playlists or music library were fabricated. The unchanged 2.5-second welcome was used for these captures. [Capture workflow evidence](https://github.com/Dev-Harshupadhyay/HARSH-MUSIC-PLAYER-APK/actions/runs/47282874702).
 
 ## Existing music features retained
 
@@ -76,7 +96,7 @@ HARSH MUSIC's branding/welcome customization is by **Harsh**. The original Spoti
 
 ## Download & install
 
-1. Open [Releases](https://github.com/Dev-Harshupadhyay/HARSH-MUSIC-PLAYER-APK/releases) and download the HARSH MUSIC `.apk` asset when available.
+1. Open [Releases](https://github.com/Dev-Harshupadhyay/HARSH-MUSIC-PLAYER-APK/releases) and download the HARSH MUSIC `.apk` asset.
 2. Use an **ARM64 Android 8.0+** phone for the native-engine build.
 3. Open the APK in Files. If prompted, allow **Install unknown apps** for your installer.
 4. Install and launch **HARSH MUSIC**.
@@ -150,7 +170,7 @@ For a separate test installation without replacing an existing app:
 - JVM tests for duration boundaries, default language, toggling and saved-state restoration
 - Native-runtime release workflow gates publication on build, unit tests, lint and APK signature verification
 
-See [implementation and manual device checklist](HARSH_MUSIC.md) and the [release workflow](.github/workflows/publish-harsh.yml). Automated tests are not a replacement for physical-device playback testing.
+See [actual build/test/lint results](VERIFICATION.md), [implementation and manual device checklist](HARSH_MUSIC.md), and the [release workflow](.github/workflows/publish-harsh.yml). Automated tests are not a replacement for physical-device playback testing.
 
 ### Upstream updates
 

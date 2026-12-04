@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="fr.spotifeur.data.AudioFingerprintTest" tests="6" skipped="0" failures="0" errors="0" timestamp="2026-12-04T06:26:23.200Z" hostname="runnervm5g69j" time="0.802">
+  <properties/>
+  <testcase name="fftFindsASingleTone" classname="fr.spotifeur.data.AudioFingerprintTest" time="0.002"/>
+  <testcase name="frameTransformMatchesTheGenericOne" classname="fr.spotifeur.data.AudioFingerprintTest" time="0.087"/>
+  <testcase name="quietIntroWithOneAccentIsStillCompared" classname="fr.spotifeur.data.AudioFingerprintTest" time="0.31"/>
+  <testcase name="silenceIsNotComparable" classname="fr.spotifeur.data.AudioFingerprintTest" time="0.129"/>
+  <testcase name="anotherRecordingDoesNotMatch" classname="fr.spotifeur.data.AudioFingerprintTest" time="0.146"/>
+  <testcase name="sameRecordingAtAnotherRateAndOffsetMatches" classname="fr.spotifeur.data.AudioFingerprintTest" time="0.127"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

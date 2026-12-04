@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="fr.spotifeur.presentation.screens.WelcomeTimingTest" tests="5" skipped="0" failures="0" errors="0" timestamp="2026-12-04T06:26:24.714Z" hostname="runnervm5g69j" time="0.0">
+  <properties/>
+  <testcase name="clockCannotIncreaseBudget" classname="fr.spotifeur.presentation.screens.WelcomeTimingTest" time="0.0"/>
+  <testcase name="launchHasTwoAndAHalfSecondBudget" classname="fr.spotifeur.presentation.screens.WelcomeTimingTest" time="0.0"/>
+  <testcase name="foregroundTimeConsumesOnlyRemainingBudget" classname="fr.spotifeur.presentation.screens.WelcomeTimingTest" time="0.0"/>
+  <testcase name="delayedFrameClampsToComplete" classname="fr.spotifeur.presentation.screens.WelcomeTimingTest" time="0.0"/>
+  <testcase name="completedWelcomeNeverRestarts" classname="fr.spotifeur.presentation.screens.WelcomeTimingTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>
