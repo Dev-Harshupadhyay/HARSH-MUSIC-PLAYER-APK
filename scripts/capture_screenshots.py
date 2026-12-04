@@ -1,13 +1,40 @@
 """Real installed app smoke checks. Synthetic LOCAL audio is explicitly labelled QA audio, not catalogue music."""
-import json, pathlib, re, subprocess, time, traceback, xml.etree.ElementTree as ET
+import json, pathlib, re, subprocess, time, traceback, xml.etree.ElementTree as ET, struct, zlib
 OUT=pathlib.Path('docs/harsh/screenshots'); OUT.mkdir(parents=True,exist_ok=True)
 for p in OUT.iterdir():
     if p.is_file(): p.unlink()
 PKG='fr.spotifeur'
 results={'capture_revision':subprocess.check_output(['git','rev-parse','HEAD'],text=True).strip(), 'apk_mode':'engine-free UI and real local-playback verification; not native Spotify validation'}
 def adb(*args): return subprocess.check_output(['adb',*map(str,args)],timeout=60)
+def png_pixel(path, x, y):
+    data=path.read_bytes(); pos=8; packed=b''
+    while pos<len(data):
+        count=struct.unpack('>I',data[pos:pos+4])[0];kind=data[pos+4:pos+8];chunk=data[pos+8:pos+8+count];pos+=12+count
+        if kind==b'IHDR':width,height,depth,ctype,*_=struct.unpack('>IIBBBBB',chunk)
+        elif kind==b'IDAT':packed+=chunk
+    x=int(x*width/480);y=int(y*height/960)
+    assert depth==8 and ctype in (2,6)
+    channels=3 if ctype==2 else 4;stride=width*channels;raw=zlib.decompress(packed);previous=bytearray(stride)
+    for row_index in range(y+1):
+        offset=row_index*(stride+1);kind=raw[offset];row=bytearray(raw[offset+1:offset+1+stride])
+        for j in range(stride):
+            a=row[j-channels] if j>=channels else 0;b=previous[j];c=previous[j-channels] if j>=channels else 0
+            if kind==1:predict=a
+            elif kind==2:predict=b
+            elif kind==3:predict=(a+b)//2
+            elif kind==4:
+                v=a+b-c;pa,pb,pc=abs(v-a),abs(v-b),abs(v-c);predict=a if pa<=pb and pa<=pc else (b if pb<=pc else c)
+            else:predict=0
+            row[j]=(row[j]+predict)&255
+        previous=row
+    return list(previous[x*channels:x*channels+3])
 def shot(name):
-    p=(OUT/(name+'.png')).resolve(); adb('emu','screenrecord','screenshot',p); assert p.stat().st_size>1000; print('Captured',name,flush=True);return p
+    p=(OUT/(name+'.png')).resolve(); adb('emu','screenrecord','screenshot',p); assert p.stat().st_size>1000; print('Captured',name,flush=True)
+    expected={'home-anime-dark':[8,5,16],'home-anime-dark-restored':[8,5,16],'home-green-light':[255,255,255],'home-anime-light':[250,247,255]}.get(name)
+    if expected:
+        actual=png_pixel(p,475,480);results.setdefault('rendered_palette_rgb',{})[name]=actual
+        assert max(abs(a-b) for a,b in zip(actual,expected))<=10, f'{name} rendered {actual}, expected {expected}'
+    return p
 def start():
     adb('shell','am','force-stop',PKG);adb('shell','am','start','-W','-n',PKG+'/.MainActivity')
 def nodes():
@@ -40,13 +67,16 @@ def local_audio():
         subprocess.run(['ffmpeg','-loglevel','error','-y','-f','lavfi','-i',f'color=c={color}:s=512x512','-vf','drawbox=x=30:y=70:w=180:h=300:color=white@0.7:t=fill','-frames:v','1',art],check=True)
         subprocess.run(['ffmpeg','-loglevel','error','-y','-f','lavfi','-i',f'sine=frequency={440 if i=="A" else 660}:duration=90','-i',art,'-map','0:a','-map','1:v','-c:a','libmp3lame','-c:v','png','-id3v2_version','3','-metadata',f'title=UI test tone {i}','-metadata',f'album=UI test album {i}','-metadata','artist=HARSH MUSIC local QA','-metadata:s:v','title=Album cover','-metadata:s:v','comment=Cover (front)',audio],check=True)
         adb('push',audio,f'/sdcard/Music/harsh-{i}.mp3')
+        scan=adb('shell','content','call','--uri','content://media','--method','scan_file','--arg',f'/storage/emulated/0/Music/harsh-{i}.mp3')
+        print('MediaStore synchronous scan',i,scan.decode(errors='replace'),flush=True)
         adb('shell','am','broadcast','-a','android.intent.action.MEDIA_SCANNER_SCAN_FILE','-d',f'file:///sdcard/Music/harsh-{i}.mp3');time.sleep(3)
     # Wait for the actual media database, not just asynchronous broadcast acknowledgement.
     for attempt in range(10):
-        index=adb('shell','content','query','--uri','content://media/external/audio/media','--projection','_id:_display_name:title:album:is_music').decode(errors='replace')
+        index=adb('shell','content','query','--uri','content://media/external/audio/media','--projection','_id:_display_name:title:album:is_music:is_pending').decode(errors='replace')
         (OUT/'local-media-index.txt').write_text(index)
         if 'UI test tone A' in index and 'UI test tone B' in index:break
         for i in ['A','B']:
+            adb('shell','content','call','--uri','content://media','--method','scan_file','--arg',f'/storage/emulated/0/Music/harsh-{i}.mp3')
             adb('shell','am','broadcast','-a','android.intent.action.MEDIA_SCANNER_SCAN_FILE','-d',f'file:///sdcard/Music/harsh-{i}.mp3')
         time.sleep(2)
     (OUT/'local-files.txt').write_bytes(adb('shell','ls','-l','/sdcard/Music'))
@@ -76,7 +106,7 @@ try:
     assert click('Anime UI',scroll=True,exact=False);assert click('Light mode',scroll=True)
     assert profile()['appearance']=='anime_light';shot('appearance-anime-light');back();assert click('Home');shot('home-anime-light')
     assert click('Profile');assert click('Appearance',scroll=True);assert click('Dark mode',scroll=True)
-    assert profile()['appearance']=='anime_dark';back();assert click('Home')
+    assert profile()['appearance']=='anime_dark';back();assert click('Home');time.sleep(1.5);shot('home-anime-dark-restored')
     results['all_three_requested_appearances_are_selectable']=True
     assert click('Profile');assert click('Support Harsh',scroll=True)
     shot('support-top');assert click('Copy UPI ID',scroll=True);adb('shell','input','swipe',240,350,240,550,300);shot('support-qr')
