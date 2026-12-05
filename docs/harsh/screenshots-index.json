@@ -1,0 +1,232 @@
+{
+  "version": "1.10.0",
+  "real_android_run": 47550649845,
+  "capture_revision": "d473655693c584f43c1ee75e65a069d4b3ad0672",
+  "files": [
+    {
+      "path": "screenshots/after-recents-media-session.txt",
+      "bytes": 1171,
+      "sha256": "947dfc06bf985a834af6c3223bf4f5ad810b816592b3236f3ca80256f7174467"
+    },
+    {
+      "path": "screenshots/after-recents-notifications.txt",
+      "bytes": 63692,
+      "sha256": "94e9d9001d97f80a44cdcbbecbe6bacb33bc359454f7c045d56129540e284369"
+    },
+    {
+      "path": "screenshots/after-recents-services.txt",
+      "bytes": 66,
+      "sha256": "e9990d2b9ce9e862271712ca1ecd0c280ac8cd7a2fd48fc18fb69623521c33b0"
+    },
+    {
+      "path": "screenshots/app-icon-anime-purple.png",
+      "bytes": 165404,
+      "sha256": "39f0e44541fdec7762b4085487779f6755ee9d4c0603be320ea8187f7985711f"
+    },
+    {
+      "path": "screenshots/app-icon-aurora.png",
+      "bytes": 168175,
+      "sha256": "d9e4c950e9f2fa27b8978d92431ec2676ff6ac98d862cd9d4aea674bbe609d2a"
+    },
+    {
+      "path": "screenshots/app-icon-liquid-glass.png",
+      "bytes": 167637,
+      "sha256": "f3ce100b93dc4957529e257bd6be1e85a593c8b2c6f5b70fa4c09fe9943f7798"
+    },
+    {
+      "path": "screenshots/app-icon-original.png",
+      "bytes": 166018,
+      "sha256": "bb3dbdc53bf934c3b34d472c6050917cf642dd3413b7a2b08dc20a53a408a091"
+    },
+    {
+      "path": "screenshots/appearance-anime-dark.png",
+      "bytes": 104254,
+      "sha256": "62ebb9fc6fc6e1765502175ef9eb3f1a9574972a820c972898b4e8e2fa95db1c"
+    },
+    {
+      "path": "screenshots/appearance-anime-light.png",
+      "bytes": 102740,
+      "sha256": "72b1d285af0a49b8ae5a78f897b30c6413b02cda3054c94c9f9064e0090e229d"
+    },
+    {
+      "path": "screenshots/appearance-green-dark.png",
+      "bytes": 103256,
+      "sha256": "ff7db675f402a8b2c8f3bcfba3cb7c204c31da3b0a3a00b3ba7e93075d4b480c"
+    },
+    {
+      "path": "screenshots/appearance-liquid-glass.png",
+      "bytes": 156335,
+      "sha256": "398b8c1a524a7d0d18d9dbf95ef1bc3c02ff10d6937c0bebed7e4266e86fb8bd"
+    },
+    {
+      "path": "screenshots/device-log.txt",
+      "bytes": 34192,
+      "sha256": "8ba0819155658247545b7c8cbb6a9f5016c36b1084487aee934f4e7cf58a4c39"
+    },
+    {
+      "path": "screenshots/first-use-green.png",
+      "bytes": 119772,
+      "sha256": "b06c164ed719f7f56b9e5ffada3dfce0dd8d1c09fc8f8e78af708e1e406d52c5"
+    },
+    {
+      "path": "screenshots/home-anime-dark.png",
+      "bytes": 396706,
+      "sha256": "7a09c53eaa52a3740cf84649a7021f1c0db1b68a8a7ca4e709e856fb0684cdbc"
+    },
+    {
+      "path": "screenshots/home-anime-light.png",
+      "bytes": 352566,
+      "sha256": "cc85e43e3c145bed59d655bdd6c461254f42f9255e3fae3196271892ed461efd"
+    },
+    {
+      "path": "screenshots/home-green-dark.png",
+      "bytes": 368636,
+      "sha256": "cf5fb4aabd66388518b85540987f6774dde929a43fe3d40af85bfaee7fa7d677"
+    },
+    {
+      "path": "screenshots/home-liquid-glass.png",
+      "bytes": 429348,
+      "sha256": "45854fe08cc00008934860aed2058fead8f43c06710ce67e478ca5c1a4b1899c"
+    },
+    {
+      "path": "screenshots/home-timezone-refreshed.png",
+      "bytes": 398900,
+      "sha256": "b4fd47f96e17639c0d5d04d79997c159f94cca311d408e1fe326c30f7ea769be"
+    },
+    {
+      "path": "screenshots/local-files.txt",
+      "bytes": 143,
+      "sha256": "14b915e35cb6fa91f257b7b445f9461c6afc6978a66761f99de5c32112b1419c"
+    },
+    {
+      "path": "screenshots/local-media-index.txt",
+      "bytes": 224,
+      "sha256": "b3c93d18e7c01127ce84db87b41b46fc62ac1a72cf217167eb3ca8bb981a9bfd"
+    },
+    {
+      "path": "screenshots/media-session-paused.txt",
+      "bytes": 2262,
+      "sha256": "a1f9bfcbfe1347a1219648c2fbb0126fc83d315f8b0d335645a98f47464cca2d"
+    },
+    {
+      "path": "screenshots/media-session-playing.txt",
+      "bytes": 2262,
+      "sha256": "e1c4eff6bf3d084ba9ad2d435094fd0572ec4a3a8fd1b4532d8f91c3e547699a"
+    },
+    {
+      "path": "screenshots/mini-player-motion.mp4",
+      "bytes": 360197,
+      "sha256": "ba32f9b516f51bed73e6921eba3cdc0cb93271fad09356e84cc87587a4ae0b46"
+    },
+    {
+      "path": "screenshots/mini-player-playing.png",
+      "bytes": 106406,
+      "sha256": "a0870e72debaaff59c7274001f632f296e905860bced46f7b54f0d5626493963"
+    },
+    {
+      "path": "screenshots/notification-after-recents-remove.png",
+      "bytes": 99167,
+      "sha256": "fc6aa066646f25e7e430051c44c75b971be20c659f319d51e184266838470197"
+    },
+    {
+      "path": "screenshots/player-anime-dark-paused.png",
+      "bytes": 104726,
+      "sha256": "a047a19afcb109c500304391f10635c57b60f801c221489332098b25b5acc3c8"
+    },
+    {
+      "path": "screenshots/player-anime-dark-playing.png",
+      "bytes": 116780,
+      "sha256": "e6def1e70dcf96500f548f289fb48cb2f637cfe4bfb00088ef853276bb7860f3"
+    },
+    {
+      "path": "screenshots/player-anime-light.png",
+      "bytes": 112839,
+      "sha256": "078e978fae31ee8407b17a95c1090e24b5ab286208b9b3144c6626c950b84007"
+    },
+    {
+      "path": "screenshots/player-green-dark.png",
+      "bytes": 106989,
+      "sha256": "1780cb2637237d29eaacf1a993f3473e84065c3f2191f61157a501e4732d58a3"
+    },
+    {
+      "path": "screenshots/player-liquid-glass.png",
+      "bytes": 99953,
+      "sha256": "3e9c49ee605043657fd9f408694d342a377400f2bed795550b233760eb5d3d54"
+    },
+    {
+      "path": "screenshots/player-motion.mp4",
+      "bytes": 662962,
+      "sha256": "8906c31eea7b0cf0fc6339f784cd4e32a601b040cb9506ec7e828c3f962fc17f"
+    },
+    {
+      "path": "screenshots/player-next-local-artwork.png",
+      "bytes": 114033,
+      "sha256": "d13408da14618db4228aef310623f0228d2b7fcb46242f569965851cf20e7621"
+    },
+    {
+      "path": "screenshots/player-paused-still.png",
+      "bytes": 104723,
+      "sha256": "6a610b6241d0aa6a908455e81c15e5bf5d4409618316e2354e774f743d8b0b3d"
+    },
+    {
+      "path": "screenshots/player-resumed-one.png",
+      "bytes": 116869,
+      "sha256": "43d5c94bbffc4c5943a84cab8c1b81effb9ab4112bc37363a950472444658969"
+    },
+    {
+      "path": "screenshots/player-resumed-two.png",
+      "bytes": 114749,
+      "sha256": "822eb665a2c6bc5aae2b7b3463fb46c372947a6c5002e0273a5bf3ad59173de9"
+    },
+    {
+      "path": "screenshots/recently-played-after-offline-restart.png",
+      "bytes": 286266,
+      "sha256": "cdd668118f4117f91fd6495cdc630286ea15a376276f9d0da28d75473f2444ed"
+    },
+    {
+      "path": "screenshots/recently-played-offline-visible-titles.png",
+      "bytes": 117103,
+      "sha256": "0e624c5cbe35af1d4f1242a5b11a30c82a7a3771fd992a4adf4eaf040ddca2b9"
+    },
+    {
+      "path": "screenshots/recents-before-remove.png",
+      "bytes": 198799,
+      "sha256": "b89e6d5122deee1fbde542751ce987725eb5407e913302c7586bedfda2df4d03"
+    },
+    {
+      "path": "screenshots/smoke-results.json",
+      "bytes": 3244,
+      "sha256": "5503af3f0e2e996f850687ece8318f190f50fdaf5dfa90d4be0032f2ada5aed2"
+    },
+    {
+      "path": "screenshots/startup-anime-dark.png",
+      "bytes": 85946,
+      "sha256": "a5a55286b8f521d7a5e5073a2bd6bca4a8ed67cb7cf63e2617d8467ad212bd5c"
+    },
+    {
+      "path": "screenshots/startup-anime-light.png",
+      "bytes": 88513,
+      "sha256": "f996347c7196b2066ba50d5ab6d61f3efa9e7362ed4e6f2afaca0d0d1054ac50"
+    },
+    {
+      "path": "screenshots/startup-green-dark.png",
+      "bytes": 84479,
+      "sha256": "86e41dbe1615c25200668e0ca018cabd8fc71e60c78c951fc6df088366300ea8"
+    },
+    {
+      "path": "screenshots/startup-liquid-glass.png",
+      "bytes": 105524,
+      "sha256": "f9b76e7e904559412d3c6522d3afdf32105d6d5af91740f1b851a8eac00f882d"
+    },
+    {
+      "path": "screenshots/support-qr.png",
+      "bytes": 48243,
+      "sha256": "bc25242e1e54b35329b4ab2e0d141082243c6b9bf7a1f7511c534e2d10338136"
+    },
+    {
+      "path": "screenshots/support-top.png",
+      "bytes": 72852,
+      "sha256": "74dff3f51030efae804dc972204c7c4bb4006d69b41e4b0dca7a12db4b006782"
+    }
+  ]
+}
