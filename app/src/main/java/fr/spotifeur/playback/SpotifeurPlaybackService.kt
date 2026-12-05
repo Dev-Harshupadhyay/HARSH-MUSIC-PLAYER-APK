@@ -127,20 +127,34 @@ class SpotifeurPlaybackService : MediaSessionService() {
     }
     override fun onGetSession(controllerInfo: MediaSession.ControllerInfo): MediaSession? = mediaSession
     override fun onTaskRemoved(rootIntent: Intent?) {
-        val keepPlaying = SettingsStore.get(this).settings.value.keepPlayingInBackground
-        if (!keepPlaying) mediaSession?.player?.pause()
-        if (!keepPlaying || mediaSession?.player?.playWhenReady != true) stopSelf()
+        // Swiping away is an explicit stop, unlike Home/screen-off. Never consult the
+        // background-playback preference here: that used to leave audio running.
+        // Cancel helpers before stopping so recovery cannot re-prepare the queue.
+        releasePlayback()
+        stopForeground(STOP_FOREGROUND_REMOVE)
+        stopSelf()
     }
-    override fun onDestroy() {
+
+    private fun releasePlayback() {
         behavior?.close(); behavior = null
         preloader?.close(); preloader = null
         recovery?.close(); recovery = null
         effectsScope.cancel()
         EqualizerRuntime.setAudioSessionId(0)
         nativeAudio?.cancelPending()
-        mediaSession?.run { player.release(); release() }; mediaSession = null
+        mediaSession?.run {
+            player.pause()
+            player.stop()
+            player.release()
+            release()
+        }
+        mediaSession = null
         nativeAudio?.close(); nativeAudio = null
+        currentNativeAudio = null
         source?.close(); source = null
+    }
+    override fun onDestroy() {
+        releasePlayback()
         super.onDestroy()
     }
 

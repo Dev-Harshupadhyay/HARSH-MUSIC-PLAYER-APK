@@ -88,6 +88,10 @@ class ListeningHistoryStore(context: Context) {
     }
 }
 
+/** Home shows real, newest-first, distinct plays without a network round-trip. */
+internal fun recentHistoryTracks(entries: List<HistoryEntry>): List<Music> =
+    entries.asSequence().map { it.track }.distinctBy { it.id }.take(12).toList()
+
 /** A context Spotify remembers as played, with the last track played in it. */
 internal data class SpotifyRecentPlay(val context: String, val track: String, val playedAt: Long)
 

@@ -15,22 +15,25 @@ object LauncherIconManager {
 
     fun apply(context: Context, iconKey: String): Boolean {
         val selectedSuffix = aliases[iconKey] ?: return false
-        val selected = context.packageName + selectedSuffix
         val packageManager = context.packageManager
         return runCatching {
-            // Turn on the destination first so launcher refreshes never leave the app without an icon.
-            packageManager.setComponentEnabledSetting(
-                ComponentName(context.packageName, selected),
-                PackageManager.COMPONENT_ENABLED_STATE_ENABLED,
-                PackageManager.DONT_KILL_APP,
-            )
-            aliases.values.filterNot { it == selectedSuffix }.forEach { suffix ->
-                packageManager.setComponentEnabledSetting(
-                    ComponentName(context.packageName, context.packageName + suffix),
-                    PackageManager.COMPONENT_ENABLED_STATE_DISABLED,
+            fun setIfNeeded(suffix: String, enabled: Boolean) {
+                val component = ComponentName(context.packageName, context.packageName + suffix)
+                val state = packageManager.getComponentEnabledSetting(component)
+                val effective = when (state) {
+                    PackageManager.COMPONENT_ENABLED_STATE_DEFAULT -> suffix == aliases["original"]
+                    PackageManager.COMPONENT_ENABLED_STATE_ENABLED -> true
+                    else -> false
+                }
+                if (effective != enabled) packageManager.setComponentEnabledSetting(
+                    component,
+                    if (enabled) PackageManager.COMPONENT_ENABLED_STATE_ENABLED else PackageManager.COMPONENT_ENABLED_STATE_DISABLED,
                     PackageManager.DONT_KILL_APP,
                 )
             }
+            // Enable destination first: never leave the package without a launcher entry.
+            setIfNeeded(selectedSuffix, true)
+            aliases.values.filterNot { it == selectedSuffix }.forEach { setIfNeeded(it, false) }
         }.isSuccess
     }
 }

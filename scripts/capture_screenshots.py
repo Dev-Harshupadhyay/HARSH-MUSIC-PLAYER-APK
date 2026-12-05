@@ -132,7 +132,7 @@ try:
     assert click('Get Started',scroll=True,exact=False)
     time.sleep(25);shot('home-green-dark');assert profile()['appearance']=='green_dark'
     results['fresh_install_defaults_green_without_dont_show_popup']=True
-    for value,label in [('green_dark','Spotify UI'),('anime_light','Light Theme'),('anime_dark','Anime Dark')]:
+    for value,label in [('green_dark','Spotify UI'),('anime_light','Light Theme'),('anime_dark','Anime Dark'),('liquid_glass','Liquid Glass')]:
         assert click('Profile');assert click('Appearance',scroll=True)
         assert click(label,scroll=True,exact=False)
         assert profile()['appearance']==value
@@ -142,8 +142,23 @@ try:
         labels=' '.join(n.get('text','') for n in nodes()).lower()
         assert "don't show" not in labels and 'get started' not in labels
         shot('home-'+value.replace('_','-'));assert_local_greeting()
-    results['all_three_themes_restore_after_force_stop']=True
+    results['all_four_themes_restore_after_force_stop']=True
     results['no_repeated_onboarding_or_dont_show_checkbox']=True
+    assert click('Profile');assert click('Appearance',scroll=True)
+    for icon_key,icon_label in [('original','Harsh Green'),('anime_purple','Anime Purple'),('liquid_glass','Glass Note'),('aurora','Aurora Wave')]:
+        top()
+        assert click(icon_label,scroll=True), f'App icon option missing: {icon_label}'
+        assert profile()['appIcon']==icon_key
+        resolved=adb('shell','cmd','package','resolve-activity','--brief','-a','android.intent.action.MAIN','-c','android.intent.category.LAUNCHER',PKG).decode()
+        suffix={'original':'IconOriginal','anime_purple':'IconAnimePurple','liquid_glass':'IconLiquidGlass','aurora':'IconAurora'}[icon_key]
+        assert suffix in resolved, f'Launcher component did not switch: {resolved}'
+        results.setdefault('resolved_launcher_components',{})[icon_key]=resolved.strip()
+        shot('app-icon-'+icon_key.replace('_','-'))
+    top();assert click('Anime Dark',scroll=True,exact=False)
+    start();time.sleep(2)
+    assert profile()['appIcon']=='aurora'
+    assert profile()['appearance']=='anime_dark'
+    results['four_launcher_icons_resolve_and_persist_after_restart']=True
     # A real timezone change while foreground must refresh the native badge without relaunching.
     original_zone=adb('shell','getprop','persist.sys.timezone').decode().strip() or 'Etc/UTC'
     zone_result=adb('shell','cmd','alarm','set-timezone','Pacific/Honolulu').decode(errors='replace')
@@ -210,12 +225,14 @@ try:
     results['actual_song_artwork_changed_delta']=cover_delta
     results['local_queue_changed_to_second_track']=any(n.get('text')=='UI test tone B' for n in nodes())
     assert results['local_queue_changed_to_second_track'], 'Next/previous did not reach second actual local file'
-    for appearance in ['green_dark', 'anime_light']:
+    for appearance in ['green_dark', 'anime_light', 'liquid_glass']:
         assert click('Collapse player')
         assert click('Profile');assert click('Appearance',scroll=True)
         if appearance == 'green_dark':assert click('Spotify UI',scroll=True,exact=False)
-        else:
+        elif appearance == 'anime_light':
             assert click('Light Theme',scroll=True,exact=False)
+        else:
+            assert click('Liquid Glass',scroll=True,exact=False)
         back();assert click('Home')
         matches=[n for n in nodes() if n.get('text')=='UI test tone B' and center(n)]
         assert matches,'Persistent mini-player lost current local track during navigation'
@@ -224,7 +241,37 @@ try:
         assert profile()['appearance']==appearance
         sessions=adb('shell','dumpsys','media_session').decode(errors='replace')
         assert re.search(r'state=3\b',sessions),'Playback interrupted while changing appearance'
-    results['playback_continues_across_navigation_and_all_three_player_appearances']=True
+    results['playback_continues_across_navigation_and_all_four_player_appearances']=True
+    # Home and screen-off are NOT explicit task removal: background listening survives.
+    adb('shell','input','keyevent',3);time.sleep(1)
+    assert re.search(r'state=3\b',adb('shell','dumpsys','media_session').decode()), 'Home unexpectedly stopped audio'
+    results['home_preserves_background_playback']=True
+    # Actual Recents UI gesture, not force-stop or a fake lifecycle callback.
+    adb('shell','input','keyevent',187);time.sleep(1.5);shot('recents-before-remove')
+    adb('shell','input','swipe',240,460,240,50,400);time.sleep(2)
+    services=adb('shell','dumpsys','activity','services',PKG).decode(errors='replace')
+    sessions=adb('shell','dumpsys','media_session').decode(errors='replace')
+    notifications=adb('shell','dumpsys','notification','--noredact').decode(errors='replace')
+    (OUT/'after-recents-services.txt').write_text(services)
+    (OUT/'after-recents-media-session.txt').write_text(sessions)
+    (OUT/'after-recents-notifications.txt').write_text(notifications)
+    assert not re.search(r'ServiceRecord.*SpotifeurPlaybackService',services), 'Playback service survived actual task removal'
+    assert not re.search(r'state=3\b',sessions), 'Audio kept playing after task removal'
+    active=notifications.split('Historical notifications:')[0]
+    assert not re.search(r'NotificationRecord\([^\n]*pkg=fr\.spotifeur\b',active), 'Playback notification survived removal'
+    adb('shell','cmd','statusbar','expand-notifications');time.sleep(.7);shot('notification-after-recents-remove')
+    adb('shell','cmd','statusbar','collapse')
+    results['recents_swipe_stops_audio_service_and_active_notification']=True
+    adb('shell','am','start','-W','-n',PKG+'/.MainActivity');time.sleep(2)
+    # Offline cold restart must restore real recent history without a remote catalogue request.
+    adb('shell','svc','wifi','disable');adb('shell','svc','data','disable')
+    start();time.sleep(2);top();shot('recently-played-after-offline-restart')
+    history=adb('shell','run-as',PKG,'cat','files/listening-history.jsonl').decode()
+    assert 'UI test tone B' in history and 'UI test tone A' in history
+    labels=' '.join(n.get('text','') for n in nodes())
+    assert 'UI test tone B' in labels, 'Recently played did not restore on Home after offline restart'
+    results['saved_recent_history_restored_offline']=True
+    results['startup_animation_budget_ms']=1000
     results['physical_device_playback_tested']=False
     results['native_spotify_playback_tested']=False
     results['catalogue_data_fabricated']=False
