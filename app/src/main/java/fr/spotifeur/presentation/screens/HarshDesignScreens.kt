@@ -43,10 +43,12 @@ import fr.spotifeur.BuildConfig
 import fr.spotifeur.R
 import fr.spotifeur.SpotifeurModel
 import fr.spotifeur.data.MusicKind
+import fr.spotifeur.data.preferences.LauncherIconManager
 import fr.spotifeur.data.model.toSong
 import fr.spotifeur.presentation.navigation.Screen
 import fr.spotifeur.presentation.navigation.navigateSafely
 import fr.spotifeur.ui.theme.LocalHarshAppearance
+import fr.spotifeur.ui.theme.liquidGlassSurface
 
 @Composable internal fun hr(en: String, hi: String): String = if (LocalHarshAppearance.current.hindi) hi else en
 
@@ -57,7 +59,9 @@ import fr.spotifeur.ui.theme.LocalHarshAppearance
     @Composable fun identity(title: String, value: String, caption: String, color: Color) {
         val selected = profile.appearance == value
         Card(onClick = { model.experience.update { it.copy(appearance = value) } },
-            modifier = Modifier.fillMaxWidth().padding(vertical = 6.dp).border(if (selected) 2.dp else 0.dp, if (selected) color else Color.Transparent, RoundedCornerShape(24.dp)),
+            modifier = Modifier.fillMaxWidth().padding(vertical = 6.dp)
+                .liquidGlassSurface(RoundedCornerShape(24.dp))
+                .border(if (selected) 2.dp else 0.dp, if (selected) color else Color.Transparent, RoundedCornerShape(24.dp)),
             shape = RoundedCornerShape(24.dp), colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerHigh)) {
             Row(Modifier.padding(16.dp), verticalAlignment = Alignment.CenterVertically) {
                 Image(painterResource(if (value == "green_dark") R.drawable.harsh_approved_logo_green else R.drawable.harsh_approved_logo), null,
@@ -73,9 +77,71 @@ import fr.spotifeur.ui.theme.LocalHarshAppearance
     identity("Spotify UI · Green", "green_dark", hr("Black with neon green", "काला और निऑन हरा"), Color(0xFF1ED760))
     identity("Anime Dark", "anime_dark", hr("Black with neon purple", "काला और निऑन बैंगनी"), Color(0xFFB52CFF))
     identity("Light Theme", "anime_light", hr("White, lavender and purple", "सफ़ेद, लैवेंडर और बैंगनी"), Color(0xFF780AF4))
+    identity("Liquid Glass", "liquid_glass", hr("Frosted violet glass with soft highlights", "बैंगनी फ्रॉस्टेड ग्लास और हल्की चमक"), Color(0xFFD6A7FF))
+    HarshAppIconSettings(model)
     SwitchSettingItem(hr("Classic artwork carousel", "क्लासिक आर्टवर्क कैरोसेल"),
         hr("Keep the original swipeable album presentation instead of vinyl", "विनाइल की जगह पुराना स्वाइप करने वाला एल्बम लेआउट रखें"),
         profile.classicArtwork, { checked -> model.experience.update { it.copy(classicArtwork = checked) } })
+}
+
+@Composable
+internal fun HarshAppIconSettings(model: SpotifeurModel) {
+    val profile by model.experience.state.collectAsStateWithLifecycle()
+    val context = LocalContext.current
+    val iconUpdatedMessage = hr("App icon updated", "ऐप आइकन बदल गया")
+    val iconFailedMessage = hr("Could not change app icon", "ऐप आइकन नहीं बदल सका")
+    val choices = listOf(
+        Triple("original", hr("Harsh Green", "हर्ष ग्रीन"), R.drawable.harsh_approved_logo_green),
+        Triple("anime_purple", hr("Anime Purple", "एनीमे पर्पल"), R.drawable.harsh_approved_logo),
+        Triple("liquid_glass", hr("Glass Note", "ग्लास नोट"), R.drawable.ic_launcher_foreground_glass),
+        Triple("aurora", hr("Aurora Wave", "ऑरोरा वेव"), R.drawable.harsh_approved_logo_green),
+    )
+    Text(hr("App icon", "ऐप आइकन"), style = MaterialTheme.typography.titleMedium,
+        fontWeight = FontWeight.Bold, modifier = Modifier.padding(top = 18.dp, bottom = 8.dp))
+    Text(hr("Choose the icon shown on your home screen", "होम स्क्रीन पर दिखने वाला आइकन चुनें"),
+        style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant,
+        modifier = Modifier.padding(bottom = 8.dp))
+    choices.chunked(2).forEach { row ->
+        Row(Modifier.fillMaxWidth()) {
+            row.forEach { (key, label, logo) ->
+                val selected = profile.appIcon == key
+                val glass = key == "liquid_glass"
+                val swatch = when (key) {
+                    "original", "aurora" -> Brush.linearGradient(listOf(Color(0xFF062116), Color(0xFF14B86A)))
+                    "anime_purple" -> Brush.linearGradient(listOf(Color(0xFF120624), Color(0xFF9A27FF)))
+                    else -> Brush.linearGradient(listOf(Color(0xFF111827), Color(0xFF9870D9), Color(0xFFE4D1FF)))
+                }
+                Surface(
+                    onClick = {
+                        if (LauncherIconManager.apply(context, key)) {
+                            model.experience.update { it.copy(appIcon = key) }
+                            Toast.makeText(context, iconUpdatedMessage, Toast.LENGTH_SHORT).show()
+                        } else Toast.makeText(context, iconFailedMessage, Toast.LENGTH_SHORT).show()
+                    },
+                    shape = RoundedCornerShape(22.dp),
+                    color = MaterialTheme.colorScheme.surfaceContainerHigh,
+                    modifier = Modifier.weight(1f).padding(horizontal = 4.dp, vertical = 5.dp)
+                        .liquidGlassSurface(RoundedCornerShape(22.dp))
+                        .border(if (selected) 2.dp else 1.dp,
+                            if (selected) MaterialTheme.colorScheme.primary else Color.White.copy(alpha = .15f),
+                            RoundedCornerShape(22.dp)),
+                ) {
+                    Column(Modifier.padding(12.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+                        Box(Modifier.size(58.dp).clip(RoundedCornerShape(18.dp)).background(swatch), contentAlignment = Alignment.Center) {
+                            Image(painterResource(logo), label, Modifier.fillMaxSize().padding(7.dp).clip(RoundedCornerShape(14.dp)))
+                            if (glass) Box(Modifier.align(Alignment.TopCenter).fillMaxWidth().height(14.dp)
+                                .background(Color.White.copy(alpha = .14f), RoundedCornerShape(topStart = 18.dp, topEnd = 18.dp)))
+                        }
+                        Text(label, modifier = Modifier.padding(top = 8.dp),
+                            style = MaterialTheme.typography.labelLarge, fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium)
+                        if (selected) Icon(Icons.Rounded.CheckCircle, null, tint = MaterialTheme.colorScheme.primary,
+                            modifier = Modifier.size(18.dp).padding(top = 2.dp))
+                    }
+                }
+            }
+            if (row.size == 1) Spacer(Modifier.weight(1f))
+        }
+    }
 }
 
 /** Fixed banner is never bound to currentSong artwork. Buttons only dispatch existing player actions. */
@@ -86,7 +152,8 @@ import fr.spotifeur.ui.theme.LocalHarshAppearance
     val canPlay = player.currentSong != null || recent.any { it.kind == MusicKind.Track } || suggestions.tracks.isNotEmpty()
     Column(Modifier.fillMaxWidth().padding(horizontal = 16.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
         Surface(onClick = { navController.navigateSafely(Screen.Search.route) }, shape = RoundedCornerShape(28.dp),
-            color = MaterialTheme.colorScheme.surfaceContainerHigh, modifier = Modifier.fillMaxWidth()) {
+            color = MaterialTheme.colorScheme.surfaceContainerHigh,
+            modifier = Modifier.fillMaxWidth().liquidGlassSurface(RoundedCornerShape(28.dp))) {
             Row(Modifier.padding(16.dp), verticalAlignment = Alignment.CenterVertically) {
                 Icon(Icons.Rounded.Search, null)
                 Text(hr("Search songs, artists, albums…", "गाने, कलाकार, एल्बम खोजें…"), Modifier.padding(start = 12.dp), color = MaterialTheme.colorScheme.onSurfaceVariant)
@@ -166,7 +233,9 @@ import fr.spotifeur.ui.theme.LocalHarshAppearance
             Triple(hr("About HARSH MUSIC", "हर्ष म्यूज़िक के बारे में"), Icons.Rounded.Info, Screen.SettingsCategory.createRoute("about_harsh")),
         )
         links.forEach { (label, icon, route) ->
-            Surface(onClick = { navController.navigateSafely(route) }, shape = RoundedCornerShape(20.dp), modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp), color = MaterialTheme.colorScheme.surfaceContainerHigh) {
+            Surface(onClick = { navController.navigateSafely(route) }, shape = RoundedCornerShape(20.dp),
+                modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp).liquidGlassSurface(RoundedCornerShape(20.dp)),
+                color = MaterialTheme.colorScheme.surfaceContainerHigh) {
                 Row(Modifier.padding(18.dp), verticalAlignment = Alignment.CenterVertically) {
                     Icon(icon, null, tint = MaterialTheme.colorScheme.primary)
                     Text(label, Modifier.padding(start = 16.dp), fontWeight = FontWeight.SemiBold)

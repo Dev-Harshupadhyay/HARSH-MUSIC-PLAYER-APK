@@ -42,9 +42,11 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
         val launchStore = fr.spotifeur.data.preferences.HarshExperienceStore.get(this)
         val launchProfile = launchStore.state.value
+        fr.spotifeur.data.preferences.LauncherIconManager.apply(this, launchProfile.appIcon)
         // Preferences are read synchronously by the existing store before composing any app UI.
         window.setBackgroundDrawable(android.graphics.drawable.ColorDrawable(
-            if (!launchProfile.dark) 0xFFFCF8FF.toInt() else if (launchProfile.green) 0xFF000804.toInt() else 0xFF05020C.toInt()))
+            if (!launchProfile.dark) 0xFFFCF8FF.toInt() else if (launchProfile.green) 0xFF000804.toInt()
+            else if (launchProfile.liquidGlass) 0xFF080613.toInt() else 0xFF05020C.toInt()))
         launchWelcome.initializePopup(hidden = true, completed = false)
         if (launchProfile.welcomeRequested) launchStore.update { it.copy(welcomeRequested = false) }
         setContent {

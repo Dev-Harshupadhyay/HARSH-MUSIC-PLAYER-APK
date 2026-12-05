@@ -66,8 +66,17 @@ class HarshExperienceTest {
         assertEquals(p.profileKey, p.copy(appearance = "green_light").profileKey)
     }
 
-    @Test fun exactlyThreeFinalThemesAreAvailable() {
-        assertEquals(listOf("green_dark", "anime_dark", "anime_light"), HarshExperience.APPEARANCES)
+    @Test fun allFourFinalThemesAreAvailable() {
+        assertEquals(listOf("green_dark", "anime_dark", "anime_light", "liquid_glass"), HarshExperience.APPEARANCES)
+    }
+
+    @Test fun appIconChoicesPersistAndUnknownValuesFallBackSafely() {
+        for (icon in HarshExperience.APP_ICONS) {
+            val profile = HarshExperience(appIcon = icon, appearance = "liquid_glass")
+            assertEquals(profile, HarshExperience.fromJson(profile.toJson()))
+        }
+        val invalid = HarshExperience.fromJson(JSONObject("""{"appIcon":"invalid"}"""))
+        assertEquals("original", invalid.appIcon)
     }
     @Test fun legacyGreenLightMigratesToRequestedBlackGreenWithoutDataLoss() {
         val p=HarshExperience.fromJson(JSONObject("""{"appearance":"green_light","artists":["A"],"setupComplete":true}"""))

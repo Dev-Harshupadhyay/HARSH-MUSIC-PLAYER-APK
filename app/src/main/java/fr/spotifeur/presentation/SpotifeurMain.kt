@@ -42,6 +42,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.graphics.RectangleShape
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.asComposeRenderEffect
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.pointer.pointerInput
@@ -74,6 +75,8 @@ import fr.spotifeur.presentation.screens.AccountScreen
 import fr.spotifeur.presentation.utils.AppHapticsConfig
 import fr.spotifeur.presentation.utils.LocalAppHapticsConfig
 import fr.spotifeur.presentation.utils.NoOpHapticFeedback
+import fr.spotifeur.ui.theme.HarshThemeBackdrop
+import fr.spotifeur.ui.theme.LocalHarshAppearance
 import kotlinx.collections.immutable.persistentListOf
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.map
@@ -180,11 +183,15 @@ fun SpotifeurMain(model: SpotifeurModel) {
     val rootView = LocalView.current
     LaunchedEffect(hapticsEnabled, rootView) { rootView.rootView?.isHapticFeedbackEnabled = hapticsEnabled }
     val scopedHaptics = remember(platformHaptics, hapticsEnabled) { if (hapticsEnabled) platformHaptics else NoOpHapticFeedback }
+    val liquidGlass = LocalHarshAppearance.current.liquidGlass
     CompositionLocalProvider(
         LocalAppHapticsConfig provides remember(hapticsEnabled) { AppHapticsConfig(enabled = hapticsEnabled) },
         LocalHapticFeedback provides scopedHaptics,
     ) {
+    Box(Modifier.fillMaxSize()) {
+    if (liquidGlass) HarshThemeBackdrop(Modifier.fillMaxSize())
     Scaffold(
+        containerColor = if (liquidGlass) Color.Transparent else MaterialTheme.colorScheme.background,
         modifier = Modifier.fillMaxSize(),
         snackbarHost = { SnackbarHost(snackbar) },
         bottomBar = {
@@ -254,7 +261,7 @@ fun SpotifeurMain(model: SpotifeurModel) {
                                 clip = true
                                 shadowElevation = navBarElevationPx
                             },
-                        color = NavigationBarDefaults.containerColor
+                        color = if (liquidGlass) MaterialTheme.colorScheme.surface else NavigationBarDefaults.containerColor
                     ) {
                         PlayerInternalNavigationBar(
                             navController = navController,
@@ -373,6 +380,7 @@ fun SpotifeurMain(model: SpotifeurModel) {
                 )
             }
         }
+    }
     }
     }
 }

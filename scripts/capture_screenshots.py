@@ -30,7 +30,7 @@ def png_pixel(path, x, y):
     return list(previous[x*channels:x*channels+3])
 def shot(name):
     p=(OUT/(name+'.png')).resolve(); adb('emu','screenrecord','screenshot',p); assert p.stat().st_size>1000; print('Captured',name,flush=True)
-    expected={'home-anime-dark':[5,2,12],'home-green-dark':[0,8,4],'home-anime-light':[252,248,255]}.get(name)
+    expected={'home-anime-dark':[5,2,12],'home-green-dark':[0,8,4],'home-anime-light':[252,248,255],'home-liquid-glass':[8,6,19]}.get(name)
     if expected:
         actual=png_pixel(p,2,480);results.setdefault('rendered_palette_rgb',{})[name]=actual
         assert max(abs(a-b) for a,b in zip(actual,expected))<=16, f'{name} rendered {actual}, expected {expected}'
@@ -103,7 +103,7 @@ try:
     assert click('Get Started',scroll=True,exact=False)
     time.sleep(25);shot('home-green-dark');assert profile()['appearance']=='green_dark'
     results['fresh_install_defaults_green_without_dont_show_popup']=True
-    for value,label in [('green_dark','Spotify UI'),('anime_light','Light Theme'),('anime_dark','Anime Dark')]:
+    for value,label in [('green_dark','Spotify UI'),('anime_light','Light Theme'),('anime_dark','Anime Dark'),('liquid_glass','Liquid Glass')]:
         assert click('Profile');assert click('Appearance',scroll=True)
         assert click(label,scroll=True,exact=False)
         assert profile()['appearance']==value
@@ -113,8 +113,15 @@ try:
         labels=' '.join(n.get('text','') for n in nodes()).lower()
         assert "don't show" not in labels and 'get started' not in labels
         shot('home-'+value.replace('_','-'))
-    results['all_three_themes_restore_after_force_stop']=True
+    results['all_four_themes_restore_after_force_stop']=True
     results['no_repeated_onboarding_or_dont_show_checkbox']=True
+    assert click('Profile');assert click('Appearance',scroll=True)
+    for icon_key,icon_label in [('original','Harsh Green'),('anime_purple','Anime Purple'),('liquid_glass','Glass Note'),('aurora','Aurora Wave')]:
+        assert click(icon_label,scroll=True), f'App icon option missing: {icon_label}'
+        assert profile()['appIcon']==icon_key, f'App icon preference did not persist: {icon_key}'
+        shot('app-icon-'+icon_key.replace('_','-'))
+    start();assert profile()['appIcon']=='aurora'
+    results['four_launcher_icons_persist_after_restart']=True
     assert click('Profile');assert click('Support Harsh',scroll=True)
     shot('support-top');assert click('Copy UPI ID',scroll=True);adb('shell','input','swipe',240,350,240,550,300);shot('support-qr')
     assert 'pmharsh@fam' in ' '.join(n.get('text','') for n in nodes())
