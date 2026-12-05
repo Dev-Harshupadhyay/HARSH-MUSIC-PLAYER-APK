@@ -3,7 +3,7 @@ MEDIA SESSION SERVICE (dumpsys media_session)
 3 sessions listeners.
 Global priority session is com.android.server.telecom/HeadsetMediaButton (userId=0)
   HeadsetMediaButton com.android.server.telecom/HeadsetMediaButton (userId=0)
-    ownerPid=507, ownerUid=1000, userId=0
+    ownerPid=508, ownerUid=1000, userId=0
     package=com.android.server.telecom
     launchIntent=null
     mediaButtonReceiver=null
@@ -25,19 +25,19 @@ Record for full_user=0
   OnMediaKeyEventDispatchedListener: added 0 listener(s)
   OnMediaKeyEventSessionChangedListener: added 1 listener(s)
     from com.android.bluetooth
-  Last MediaButtonReceiver: MBR {pi=PendingIntent{43c7d7f: PendingIntentRecord{b38514c fr.spotifeur startForegroundService}}, type=3}
+  Last MediaButtonReceiver: MBR {pi=PendingIntent{6faf81a: PendingIntentRecord{e8fbf4b fr.spotifeur startForegroundService}}, type=3}
   Media button session is fr.spotifeur/androidx.media3.session.id. (userId=0)
   Sessions Stack - have 1 sessions:
     androidx.media3.session.id. fr.spotifeur/androidx.media3.session.id. (userId=0)
-      ownerPid=3301, ownerUid=10130, userId=0
+      ownerPid=3389, ownerUid=10130, userId=0
       package=fr.spotifeur
-      launchIntent=PendingIntent{c87f595: PendingIntentRecord{aa37092 fr.spotifeur startActivity (whitelist: 597ebd5:+30s0ms)}}
-      mediaButtonReceiver=MBR {pi=PendingIntent{43c7d7f: PendingIntentRecord{b38514c fr.spotifeur startForegroundService}}, type=3}
+      launchIntent=PendingIntent{e7f7d28: PendingIntentRecord{ae75402 fr.spotifeur startActivity (whitelist: 2fa0f8b:+30s0ms)}}
+      mediaButtonReceiver=MBR {pi=PendingIntent{6faf81a: PendingIntentRecord{e8fbf4b fr.spotifeur startForegroundService}}, type=3}
       active=true
       flags=7
       rating type=0
       controllers: 6
-      state=PlaybackState {state=2, position=23376, buffered position=130768, speed=0.0, updated=195059, actions=7340029, custom actions=[], active item id=0, error=null}
+      state=PlaybackState {state=2, position=26941, buffered position=130768, speed=0.0, updated=201516, actions=7340029, custom actions=[], active item id=0, error=null}
       audioAttrs=AudioAttributes: usage=USAGE_MEDIA content=CONTENT_TYPE_MUSIC flags=0x800 tags= bundle=null
       volumeType=1, controlType=2, max=0, current=0
       metadata: size=16, description=UI test tone A, HARSH MUSIC local QA, UI test album A

@@ -86,4 +86,15 @@ class HarshExperienceTest {
         assertTrue(p.setupComplete)
     }
 
+
+    @Test fun hindiSingerPreferencesNeverOverrideAnyManuallySelectedTheme() {
+        for (theme in HarshExperience.APPEARANCES) {
+            val original = HarshExperience(appearance = theme, setupComplete = true)
+            val changed = original.copy(language = "hi", musicLanguages = listOf("Hindi"), artists = listOf("Arijit Singh"))
+            val restored = HarshExperience.fromJson(changed.toJson())
+            assertEquals(theme, restored.appearance)
+            assertEquals(listOf("Arijit Singh"), restored.artists)
+            assertTrue(restored.setupComplete)
+        }
+    }
 }

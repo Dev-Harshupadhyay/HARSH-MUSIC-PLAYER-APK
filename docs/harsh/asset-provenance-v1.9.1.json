@@ -1,0 +1,29 @@
+{
+  "harsh_home_purple_hd.png": {
+    "size": [
+      1672,
+      941
+    ],
+    "sha256": "5470e7867e9ff3ecd01917c4dc660fa7377339a356c8e730dd18f5478b148eef",
+    "operation": "Original uploaded bytes, no edits",
+    "original_attachment": "file_0000000041488211be18fe4615ed6ebb.png"
+  },
+  "harsh_home_green_hd.png": {
+    "size": [
+      1024,
+      1536
+    ],
+    "sha256": "02fa2102073d1340cb4d7acfb41315609a2f289c7ec7ec341c1b10c7653a439a",
+    "operation": "Original uploaded bytes, no edits",
+    "original_attachment": "file_0000000057c88211bf9ac49fb8038aa0.png"
+  },
+  "harsh_reference_banner_light.png": {
+    "size": [
+      430,
+      226
+    ],
+    "sha256": "ac9206e664254fa99c891b490bb8a0fbf8d2dabf5e8745203f4c269b3d3ee795",
+    "operation": "Existing lossless pixel crop from original Light reference; preserved unchanged (no separate new HD Light art supplied)."
+  },
+  "runtime_overlay": "Only native greeting badge and transparent Play Now target; no image regeneration, resampling or overwrite of original source files."
+}

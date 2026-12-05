@@ -8,8 +8,6 @@ import android.net.Uri
 import android.widget.Toast
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.animateColorAsState
-import androidx.compose.animation.core.Animatable
-import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -34,21 +32,17 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import androidx.lifecycle.compose.LocalLifecycleOwner
-import androidx.lifecycle.Lifecycle
-import androidx.lifecycle.repeatOnLifecycle
-import kotlinx.coroutines.delay
 import androidx.navigation.NavHostController
 import fr.spotifeur.BuildConfig
 import fr.spotifeur.R
 import fr.spotifeur.SpotifeurModel
-import fr.spotifeur.data.MusicKind
 import fr.spotifeur.data.preferences.LauncherIconManager
+import fr.spotifeur.ui.theme.liquidGlassSurface
+import fr.spotifeur.data.MusicKind
 import fr.spotifeur.data.model.toSong
 import fr.spotifeur.presentation.navigation.Screen
 import fr.spotifeur.presentation.navigation.navigateSafely
 import fr.spotifeur.ui.theme.LocalHarshAppearance
-import fr.spotifeur.ui.theme.liquidGlassSurface
 
 @Composable internal fun hr(en: String, hi: String): String = if (LocalHarshAppearance.current.hindi) hi else en
 
@@ -59,9 +53,7 @@ import fr.spotifeur.ui.theme.liquidGlassSurface
     @Composable fun identity(title: String, value: String, caption: String, color: Color) {
         val selected = profile.appearance == value
         Card(onClick = { model.experience.update { it.copy(appearance = value) } },
-            modifier = Modifier.fillMaxWidth().padding(vertical = 6.dp)
-                .liquidGlassSurface(RoundedCornerShape(24.dp))
-                .border(if (selected) 2.dp else 0.dp, if (selected) color else Color.Transparent, RoundedCornerShape(24.dp)),
+            modifier = Modifier.fillMaxWidth().padding(vertical = 6.dp).liquidGlassSurface(RoundedCornerShape(24.dp)).border(if (selected) 2.dp else 0.dp, if (selected) color else Color.Transparent, RoundedCornerShape(24.dp)),
             shape = RoundedCornerShape(24.dp), colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerHigh)) {
             Row(Modifier.padding(16.dp), verticalAlignment = Alignment.CenterVertically) {
                 Image(painterResource(if (value == "green_dark") R.drawable.harsh_approved_logo_green else R.drawable.harsh_approved_logo), null,
@@ -152,58 +144,47 @@ internal fun HarshAppIconSettings(model: SpotifeurModel) {
     val canPlay = player.currentSong != null || recent.any { it.kind == MusicKind.Track } || suggestions.tracks.isNotEmpty()
     Column(Modifier.fillMaxWidth().padding(horizontal = 16.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
         Surface(onClick = { navController.navigateSafely(Screen.Search.route) }, shape = RoundedCornerShape(28.dp),
-            color = MaterialTheme.colorScheme.surfaceContainerHigh,
-            modifier = Modifier.fillMaxWidth().liquidGlassSurface(RoundedCornerShape(28.dp))) {
+            color = MaterialTheme.colorScheme.surfaceContainerHigh, modifier = Modifier.fillMaxWidth()) {
             Row(Modifier.padding(16.dp), verticalAlignment = Alignment.CenterVertically) {
                 Icon(Icons.Rounded.Search, null)
                 Text(hr("Search songs, artists, albums…", "गाने, कलाकार, एल्बम खोजें…"), Modifier.padding(start = 12.dp), color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
         }
-        val banner = when (LocalHarshAppearance.current.appearance) {
-            "green_dark" -> R.drawable.harsh_reference_banner_green
-            "anime_light" -> R.drawable.harsh_reference_banner_light
-            else -> R.drawable.harsh_reference_banner_dark_hd
+        val appearance = LocalHarshAppearance.current.appearance
+        val greeting = rememberHomeGreeting()
+        val green = appearance == "green_dark"
+        val light = appearance == "anime_light"
+        val banner = when {
+            green -> R.drawable.harsh_home_green_hd
+            light -> R.drawable.harsh_reference_banner_light
+            else -> R.drawable.harsh_home_purple_hd
         }
-        // The repository artwork preserves the reference identity. Replace only its baked-in
-        // greeting with a live local-time greeting, and add a restrained animated CTA halo.
-        val lifecycle = LocalLifecycleOwner.current.lifecycle
-        var greeting by remember { mutableStateOf(currentHomeGreeting()) }
-        LaunchedEffect(lifecycle) {
-            lifecycle.repeatOnLifecycle(Lifecycle.State.RESUMED) {
-                while (true) {
-                    greeting = currentHomeGreeting()
-                    delay(60_000L)
-                }
+        // Original full-resolution images, never a phone-screen collage or recreated substitute.
+        // Green is portrait: retain its proportions rather than stretching/cropping away the art.
+        BoxWithConstraints(Modifier.fillMaxWidth().aspectRatio(if (green) 1024f / 1536f else if (light) 430f / 226f else 1672f / 941f)
+            .clip(RoundedCornerShape(22.dp))) {
+            Image(painterResource(banner), null, Modifier.fillMaxSize(), contentScale = ContentScale.Fit)
+            val badgeX = if (green) .052f else if (light) .05f else .108f
+            val badgeY = if (green) .208f else if (light) .115f else .100f
+            val badgeW = if (green) .465f else if (light) .365f else .360f
+            val badgeH = if (green) .070f else if (light) .17f else .133f
+            // Opaque native pill occludes ONLY the baked-in greeting. Source image stays byte-exact.
+            // Text scales to the original badge bounds; system font scaling remains supported.
+            val badgeFontSize = with(androidx.compose.ui.platform.LocalDensity.current) { (maxWidth * badgeW * .068f).toSp() }
+            val badgeAccent = if (green) Color(0xFF20F076) else Color(0xFFCC39FF)
+            Box(Modifier.offset(x = maxWidth * badgeX, y = maxHeight * badgeY)
+                .width(maxWidth * badgeW).height(maxHeight * badgeH)
+                .clip(RoundedCornerShape(50)).background(if (green) Color(0xFF001A0B) else Color(0xFF1E003B))
+                .border(1.dp, badgeAccent, RoundedCornerShape(50)), contentAlignment = Alignment.Center) {
+                Text(greeting.label, color = Color.White, fontWeight = FontWeight.SemiBold,
+                    fontSize = badgeFontSize,
+                    maxLines = 1, modifier = Modifier.padding(horizontal = 3.dp))
             }
-        }
-        val glow = remember { Animatable(0.28f) }
-        LaunchedEffect(lifecycle) {
-            lifecycle.repeatOnLifecycle(Lifecycle.State.RESUMED) {
-                while (true) {
-                    glow.animateTo(0.72f, tween(900))
-                    glow.animateTo(0.28f, tween(900))
-                }
-            }
-        }
-        val bannerAccent = MaterialTheme.colorScheme.primary
-        Box(Modifier.fillMaxWidth().aspectRatio(1.94f).clip(RoundedCornerShape(22.dp))) {
-            Image(painterResource(banner), "Keep Listening. Music makes life better.", Modifier.fillMaxSize(), contentScale = ContentScale.Crop)
-            Row(
-                Modifier.align(Alignment.TopStart).padding(start = 18.dp, top = 23.dp)
-                    .width(144.dp).height(31.dp).clip(RoundedCornerShape(20.dp))
-                    .background(if (LocalHarshAppearance.current.green) Color(0xFF00140A) else Color(0xFF120424))
-                    .border(1.dp, bannerAccent.copy(alpha = .9f), RoundedCornerShape(20.dp))
-                    .padding(horizontal = 11.dp),
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.Center,
-            ) {
-                Text(greeting.text, color = Color.White, style = MaterialTheme.typography.labelMedium,
-                    fontWeight = FontWeight.SemiBold, maxLines = 1, softWrap = false)
-                Text(" ${greeting.emoji}", style = MaterialTheme.typography.labelMedium, maxLines = 1, softWrap = false)
-            }
-            Box(Modifier.align(Alignment.BottomStart).padding(start = 18.dp, bottom = 27.dp)
-                .width(158.dp).height(40.dp)
-                .border(1.dp, bannerAccent.copy(alpha = glow.value), RoundedCornerShape(24.dp))
+            Box(Modifier.offset(x = maxWidth * (if (green) .06f else if (light) .05f else .108f),
+                    y = maxHeight * (if (green) .560f else if (light) .66f else .730f))
+                .width(maxWidth * (if (green) .49f else if (light) .37f else .395f))
+                .height(maxHeight * (if (green) .10f else if (light) .23f else .16f))
+                .clip(RoundedCornerShape(24.dp))
                 .clickable(enabled = canPlay, role = androidx.compose.ui.semantics.Role.Button,
                     onClickLabel = "Play Now") {
                     when {
@@ -213,7 +194,7 @@ internal fun HarshAppIconSettings(model: SpotifeurModel) {
                             tracks.firstOrNull()?.let { model.ui.playSongs(tracks.map { it.toSong() }, it.toSong(), "Keep Listening") }
                         }
                     }
-                }.semantics { contentDescription = "Play Now" })
+                }.then(Modifier.semantics { contentDescription = "Play Now" }))
         }
     }
 }
@@ -233,9 +214,7 @@ internal fun HarshAppIconSettings(model: SpotifeurModel) {
             Triple(hr("About HARSH MUSIC", "हर्ष म्यूज़िक के बारे में"), Icons.Rounded.Info, Screen.SettingsCategory.createRoute("about_harsh")),
         )
         links.forEach { (label, icon, route) ->
-            Surface(onClick = { navController.navigateSafely(route) }, shape = RoundedCornerShape(20.dp),
-                modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp).liquidGlassSurface(RoundedCornerShape(20.dp)),
-                color = MaterialTheme.colorScheme.surfaceContainerHigh) {
+            Surface(onClick = { navController.navigateSafely(route) }, shape = RoundedCornerShape(20.dp), modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp), color = MaterialTheme.colorScheme.surfaceContainerHigh) {
                 Row(Modifier.padding(18.dp), verticalAlignment = Alignment.CenterVertically) {
                     Icon(icon, null, tint = MaterialTheme.colorScheme.primary)
                     Text(label, Modifier.padding(start = 16.dp), fontWeight = FontWeight.SemiBold)

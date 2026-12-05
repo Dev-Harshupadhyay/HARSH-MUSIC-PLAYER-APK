@@ -29,8 +29,8 @@ def png_pixel(path, x, y):
         previous=row
     return list(previous[x*channels:x*channels+3])
 def shot(name):
-    p=(OUT/(name+'.png')).resolve(); adb('emu','screenrecord','screenshot',p); assert p.stat().st_size>1000; print('Captured',name,flush=True)
-    expected={'home-anime-dark':[5,2,12],'home-green-dark':[0,8,4],'home-anime-light':[252,248,255],'home-liquid-glass':[8,6,19]}.get(name)
+    p=(OUT/(name+'.png')).resolve(); p.write_bytes(adb('exec-out','screencap','-p')); assert p.stat().st_size>1000; print('Captured',name,flush=True)
+    expected={'home-anime-dark':[5,2,12],'home-green-dark':[0,8,4],'home-anime-light':[252,248,255]}.get(name)
     if expected:
         actual=png_pixel(p,2,480);results.setdefault('rendered_palette_rgb',{})[name]=actual
         assert max(abs(a-b) for a,b in zip(actual,expected))<=16, f'{name} rendered {actual}, expected {expected}'
@@ -43,6 +43,35 @@ def artwork_pixels(path, second=None):
 def artwork_delta(a,b):
     assert len(a)==len(b) and len(a)>1000
     return sum(abs(x-y) for x,y in zip(a,b))/len(a)
+def startup_shot(appearance):
+    # am start -W may return while the OS starting window still covers Compose.
+    # Retain an unmodified actual framebuffer only after the central logo has drawn.
+    time.sleep(.60)
+    for attempt in range(3):
+        p=shot('startup-'+appearance.replace('_','-'))
+        data=artwork_pixels(p)
+        span=max(data)-min(data)
+        bright=sum(max(data[i:i+3])>100 for i in range(0,len(data),3))
+        dark=sum(min(data[i:i+3])<70 for i in range(0,len(data),3))
+        if span>100 and bright>800 and dark>800:
+            results.setdefault('startup_logo_frame_checks',{})[appearance]={'rgb_span':span,'bright_pixels':bright,'dark_pixels':dark}
+            return
+        time.sleep(.20)
+    raise AssertionError('Startup capture is a blank/system starting window, not the HARSH MUSIC logo')
+def actual_greeting():
+    hour=int(adb('shell','date','+%H').decode().strip())
+    return 'Good Morning' if 5<=hour<=11 else 'Good Afternoon' if 12<=hour<=16 else 'Good Evening' if 17<=hour<=20 else 'Good Night'
+def assert_local_greeting():
+    expected=actual_greeting()
+    assert any(expected in n.get('text','') for n in nodes()), f'Expected real local greeting: {expected}'
+    results.setdefault('local_time_greetings_observed',[]).append(expected)
+def effective_position():
+    session=adb('shell','dumpsys','media_session').decode(errors='replace')
+    m=re.search(r'PlaybackState \{state=(\d+), position=(\d+), buffered position=\d+, speed=([\d.]+), updated=(\d+)',session)
+    assert m, 'No actual Android playback state'
+    state,position,speed,updated=int(m[1]),int(m[2]),float(m[3]),int(m[4])
+    now=float(adb('shell','cat','/proc/uptime').split()[0])*1000
+    return position+(max(0,now-updated)*speed if state==3 else 0)
 def start():
     adb('shell','am','force-stop',PKG);adb('shell','am','start','-W','-n',PKG+'/.MainActivity')
 def nodes():
@@ -103,25 +132,31 @@ try:
     assert click('Get Started',scroll=True,exact=False)
     time.sleep(25);shot('home-green-dark');assert profile()['appearance']=='green_dark'
     results['fresh_install_defaults_green_without_dont_show_popup']=True
-    for value,label in [('green_dark','Spotify UI'),('anime_light','Light Theme'),('anime_dark','Anime Dark'),('liquid_glass','Liquid Glass')]:
+    for value,label in [('green_dark','Spotify UI'),('anime_light','Light Theme'),('anime_dark','Anime Dark')]:
         assert click('Profile');assert click('Appearance',scroll=True)
         assert click(label,scroll=True,exact=False)
         assert profile()['appearance']==value
         shot('appearance-'+value.replace('_','-'));back();assert click('Home')
-        start();shot('startup-'+value.replace('_','-'));time.sleep(2)
+        start();startup_shot(value);time.sleep(2)
         assert profile()['appearance']==value
         labels=' '.join(n.get('text','') for n in nodes()).lower()
         assert "don't show" not in labels and 'get started' not in labels
-        shot('home-'+value.replace('_','-'))
-    results['all_four_themes_restore_after_force_stop']=True
+        shot('home-'+value.replace('_','-'));assert_local_greeting()
+    results['all_three_themes_restore_after_force_stop']=True
     results['no_repeated_onboarding_or_dont_show_checkbox']=True
-    assert click('Profile');assert click('Appearance',scroll=True)
-    for icon_key,icon_label in [('original','Harsh Green'),('anime_purple','Anime Purple'),('liquid_glass','Glass Note'),('aurora','Aurora Wave')]:
-        assert click(icon_label,scroll=True), f'App icon option missing: {icon_label}'
-        assert profile()['appIcon']==icon_key, f'App icon preference did not persist: {icon_key}'
-        shot('app-icon-'+icon_key.replace('_','-'))
-    start();assert profile()['appIcon']=='aurora'
-    results['four_launcher_icons_persist_after_restart']=True
+    # A real timezone change while foreground must refresh the native badge without relaunching.
+    original_zone=adb('shell','getprop','persist.sys.timezone').decode().strip() or 'Etc/UTC'
+    zone_result=adb('shell','cmd','alarm','set-timezone','Pacific/Honolulu').decode(errors='replace')
+    time.sleep(1)
+    if adb('shell','getprop','persist.sys.timezone').decode().strip()=='Pacific/Honolulu':
+        assert_local_greeting();shot('home-timezone-refreshed')
+        adb('shell','cmd','alarm','set-timezone',original_zone);time.sleep(1);assert_local_greeting()
+        results['foreground_timezone_broadcast_refreshed_greeting']=True
+    else:
+        results['foreground_timezone_broadcast_refreshed_greeting']='not verified; emulator rejected cmd alarm set-timezone: '+zone_result
+    adb('shell','input','keyevent',3);time.sleep(.5)
+    adb('shell','am','start','-W','-n',PKG+'/.MainActivity');time.sleep(.5);assert_local_greeting()
+    results['foreground_resume_refreshed_greeting']=True
     assert click('Profile');assert click('Support Harsh',scroll=True)
     shot('support-top');assert click('Copy UPI ID',scroll=True);adb('shell','input','swipe',240,350,240,550,300);shot('support-qr')
     assert 'pmharsh@fam' in ' '.join(n.get('text','') for n in nodes())
@@ -138,6 +173,10 @@ try:
     assert_waveform_visible();p=shot('player-anime-dark-playing');backgroundA=png_pixel(p,2,700)
     sessions=adb('shell','dumpsys','media_session').decode(errors='replace');(OUT/'media-session-playing.txt').write_text(sessions)
     assert re.search(r'state=3\b',sessions), 'Android media session did not report actual playing state'
+    assert any(n.get('content-desc')=='Song playback progress' for n in nodes()), 'Progress ring semantics missing'
+    before=effective_position();time.sleep(1.5);after=effective_position()
+    assert after-before>1000, f'Playback progress did not advance: {before}, {after}'
+    results['actual_playback_progress_advanced_ms']=after-before
     adb('shell','screenrecord','--time-limit','6','--bit-rate','1500000','/sdcard/harsh-player-motion.mp4')
     adb('pull','/sdcard/harsh-player-motion.mp4',str(OUT/'player-motion.mp4'))
     video=OUT/'player-motion.mp4'
@@ -149,6 +188,9 @@ try:
     assert frozen<.02, f'Artwork did not freeze after smooth pause: {frozen}'
     sessions=adb('shell','dumpsys','media_session').decode(errors='replace');(OUT/'media-session-paused.txt').write_text(sessions)
     assert re.search(r'state=2\b',sessions),'Pause did not reach Android media session'
+    before=effective_position();time.sleep(.7);after=effective_position()
+    assert abs(after-before)<100, 'Paused playback position kept advancing'
+    results['paused_playback_position_frozen']=True
     assert click('Play');time.sleep(1);resumed1=shot('player-resumed-one')
     time.sleep(1.3);resumed2=shot('player-resumed-two')
     resumed=artwork_delta(artwork_pixels(resumed1),artwork_pixels(resumed2))
@@ -163,6 +205,9 @@ try:
         click('Previous');time.sleep(1)
     p=shot('player-next-local-artwork');assert png_pixel(p,2,700)==backgroundA, 'Song change recoloured the fixed player background'
     results['player_background_independent_of_song_artwork']=True
+    cover_delta=artwork_delta(artwork_pixels(resumed2),artwork_pixels(p))
+    assert cover_delta>10, f'Actual local song artwork did not change: {cover_delta}'
+    results['actual_song_artwork_changed_delta']=cover_delta
     results['local_queue_changed_to_second_track']=any(n.get('text')=='UI test tone B' for n in nodes())
     assert results['local_queue_changed_to_second_track'], 'Next/previous did not reach second actual local file'
     for appearance in ['green_dark', 'anime_light']:

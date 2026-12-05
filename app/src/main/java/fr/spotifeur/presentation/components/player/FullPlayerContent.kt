@@ -842,7 +842,7 @@ private fun FullPlayerAlbumCoverSection(
 ) {
     if (!fr.spotifeur.ui.theme.LocalHarshAppearance.current.classicArtwork) {
         VinylArtwork(song, isPlayingProvider(), currentSheetState == PlayerSheetState.EXPANDED && expansionFractionProvider() > .9f,
-            positionProvider = currentPositionProvider, durationProvider = totalDurationProvider,
+            positionMs = currentPositionProvider, durationMs = totalDurationProvider,
             onOpenAlbum = { onAlbumClick(song) }, onSwipe = { next ->
                 val target = currentMediaItemIndex + if (next) 1 else -1
                 currentPlaybackQueue.getOrNull(target)?.let { onSongSelected(it, target) }

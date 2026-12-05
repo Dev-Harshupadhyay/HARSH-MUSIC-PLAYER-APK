@@ -1,5 +1,5 @@
 <p align="center"><img src="docs/harsh/references/approved-logo.png" width="112" alt="Approved HARSH MUSIC monogram"></p>
-<h1 align="center">HARSH MUSIC · v1.9.0</h1>
+<h1 align="center">HARSH MUSIC · v1.9.1</h1>
 <p align="center">Your Music. Your World. · Made by Harsh · Existing Kotlin/Compose Android app</p>
 
 ## Exactly three themes
@@ -14,7 +14,9 @@ Select in the existing **Settings → Appearance** / **Profile → Appearance** 
 
 ## Original references, not replacement artwork
 
-The three user-supplied originals are preserved in [references](docs/harsh/references). Home banner assets are **lossless original pixel crops**, with source hashes/crop rectangles in [asset provenance](docs/harsh/references/asset-provenance.json). The banner is fixed per theme, never replaced by current song art. It includes the reference’s fixed English banner copy; the Play Now hit target dispatches existing real player actions, not a fake button.
+The new Purple anime Home asset is the original **1672×941 PNG**, byte-for-byte; Green is the original **1024×1536 PNG** with its portrait proportions retained inside the existing scrollable header. Neither is recreated, recompressed or upscaled in source. Exact source hashes: [v1.9.1 provenance](docs/harsh/asset-provenance-v1.9.1.json). Light retains its existing original 430×226 pixel crop from the prior Light composite reference; no separate HD Light banner was attached and no higher resolution is claimed.
+
+The native greeting badge now reads the phone's local clock/timezone: Morning 05:00–11:59, Afternoon 12:00–16:59, Evening 17:00–20:59, Night 21:00–04:59. It refreshes on foreground resume and minute/date/time/timezone broadcasts. Only the baked-in greeting is covered by native text; the original anime/artwork layout is retained. Other banner copy remains original English artwork. Play Now dispatches existing real actions.
 
 The selected HARSH MUSIC monogram is used at startup and as the launcher foreground. Green uses a deterministic hue conversion of that same geometry, not a new design or Spotify’s logo. No new AI banner/artwork has been substituted for these uploaded references. The older unused generated banner resource is not displayed.
 
@@ -23,25 +25,25 @@ The references are composite mockups. The app uses native, functional controls, 
 ## Real playback animation
 
 - Circular mini-player artwork rotates with actual playing state, decelerates on pause and continues its saved angle on resume; covers update with actual track metadata.
-- Full player uses current-song circular art, luminous rotating outer ring and lightweight playback-state waveform.
+- Full player uses current-song circular art and a selected-theme luminous ring driven by **actual position/duration**, not independent decorative rotation. Artwork rotates at approximately 20 seconds per turn; mini/full thumbnails crossfade over 420 ms. The waveform remains lightweight playback-state decoration.
 - No second music player, fake progress, sample catalogue or substituted song art.
 - Draw/graphics-phase frame work is gated by visibility and resumed lifecycle; disabled animations are respected.
 - The waveform is **decorative playback-state animation, not measured audio frequencies**.
 
-The old welcome modal/Don’t show again checkbox is removed. A short automatic saved-theme startup appears on launches; the existing first-use entry has Get Started, with no forced taste form. Taste remains editable from Settings. Android’s OS-owned launch splash/icon is distinct from the app-rendered saved-theme startup.
+The old welcome modal/Don’t show again checkbox is removed. An automatic saved-theme logo startup uses a **1,800 ms foreground budget + 200 ms fade**; the existing first-use entry has Get Started, with no forced taste form. Taste remains editable from Settings. Android’s OS-owned launch splash/icon is distinct from the app-rendered saved-theme startup.
 
 ## Download
 
-- [Verified APK release](https://github.com/Dev-Harshupadhyay/HARSH-MUSIC-PLAYER-APK/releases/tag/harsh-v1.9.0)
-- [Complete source ZIP](https://github.com/Dev-Harshupadhyay/HARSH-MUSIC-PLAYER-APK/releases/download/harsh-v1.9.0/HARSH-MUSIC-v1.9.0-complete-source.zip)
-- [Original runtime screenshots and videos](https://github.com/Dev-Harshupadhyay/HARSH-MUSIC-PLAYER-APK/releases/download/harsh-v1.9.0/HARSH-MUSIC-v1.9.0-real-ui.zip)
+- [Verified APK release](https://github.com/Dev-Harshupadhyay/HARSH-MUSIC-PLAYER-APK/releases/tag/harsh-v1.9.1)
+- [Complete source ZIP](https://github.com/Dev-Harshupadhyay/HARSH-MUSIC-PLAYER-APK/releases/download/harsh-v1.9.1/HARSH-MUSIC-v1.9.1-complete-source.zip)
+- [Original runtime screenshots and videos](https://github.com/Dev-Harshupadhyay/HARSH-MUSIC-PLAYER-APK/releases/download/harsh-v1.9.1/HARSH-MUSIC-v1.9.1-real-ui.zip)
 - [Modified files](MODIFIED_FILES.txt) · [Exact verification](VERIFICATION.md) · [Implementation](HARSH_MUSIC.md)
 
-**ARM64 Android 8.0+**, package `fr.spotifeur`, version **1.9.0 / code 33**. Debug signing may differ from previous builds. Export/back up before uninstalling a conflicting installation; uninstall deletes private data and may remove downloads. Updates are restricted to this HARSH MUSIC repository and still enforce archive/package/version/digest/signature checks.
+**ARM64 Android 8.0+**, package `fr.spotifeur`, version **1.9.1 / code 34**. Debug signing may differ from previous builds. Export/back up before uninstalling a conflicting installation; uninstall deletes private data and may remove downloads. Updates are restricted to this HARSH MUSIC repository and still enforce archive/package/version/digest/signature checks.
 
 ## Actual installed-app captures
 
-Both native and engine-free builds passed **192 tests**, with zero failures/errors/skips and **zero lint errors** (257 warnings/16 hints each). The actual emulator smoke passed all three force-stop/reopen theme checks, current-song playback/track changes, stable backgrounds, and measured artwork motion/freeze/resume. [Exact results](VERIFICATION.md).
+Both native and engine-free builds passed **213 tests**, with zero failures/errors/skips and **zero lint errors** (259 warnings/16 hints each). The actual emulator smoke passed all three force-stop/reopen theme checks, current-song playback/track changes, stable backgrounds, measured artwork motion/freeze/resume, real song-cover changes and playback progress, plus foreground timezone/resume greeting changes. Startup captures reject blank/system starting windows before accepting actual logo frames. [Exact results](VERIFICATION.md).
 
 <table>
 <tr><th>Green · default</th><th>Anime Dark</th><th>Light</th></tr>
