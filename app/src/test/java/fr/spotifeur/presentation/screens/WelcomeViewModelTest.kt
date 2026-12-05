@@ -7,7 +7,7 @@ import org.junit.Test
 class WelcomeViewModelTest {
     @Test fun newLaunchStartsEnglishAndVisible() {
         val model = WelcomeViewModel(SavedStateHandle())
-        assertEquals(1_800L, model.remaining.value)
+        assertEquals(1_000L, model.remaining.value)
         assertFalse(model.hindi.value)
     }
 
@@ -17,7 +17,7 @@ class WelcomeViewModelTest {
         first.advance(300L)
         first.toggleLanguage()
         val restored = WelcomeViewModel(saved)
-        assertEquals(1_500L, restored.remaining.value)
+        assertEquals(700L, restored.remaining.value)
         assertTrue(restored.hindi.value)
     }
 
@@ -32,7 +32,7 @@ class WelcomeViewModelTest {
         model.toggleLanguage()
         model.toggleLanguage()
         assertFalse(model.hindi.value)
-        assertEquals(1_300L, model.remaining.value)
+        assertEquals(500L, model.remaining.value)
     }
 
     @Test fun explicitLanguageSelectionIsNotAnOppositeToggle() {

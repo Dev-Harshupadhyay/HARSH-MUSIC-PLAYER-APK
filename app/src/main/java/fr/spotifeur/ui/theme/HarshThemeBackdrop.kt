@@ -25,7 +25,7 @@ fun HarshThemeBackdrop(modifier: Modifier = Modifier) {
 fun Modifier.harshThemeBackground(): Modifier {
     val p=LocalHarshAppearance.current
     val c=MaterialTheme.colorScheme
-    return drawBehind { drawScene(p,c) }
+    return if (p.liquidGlass) this else drawBehind { drawScene(p,c) }
 }
 
 private fun DrawScope.drawScene(p: HarshExperience,c: ColorScheme) {
@@ -41,5 +41,12 @@ private fun DrawScope.drawScene(p: HarshExperience,c: ColorScheme) {
         if (!p.dark) {
             drawCircle(c.primary.copy(alpha=.055f), w * .21f, Offset(w * .97f,h*.25f))
             drawCircle(c.primary.copy(alpha=.045f), w * .065f, Offset(w * .11f,h*.20f))
+        }
+        if (p.liquidGlass) {
+            drawCircle(
+                Brush.radialGradient(listOf(Color.White.copy(alpha=.09f), c.primary.copy(alpha=.10f), Color.Transparent), Offset(w*.16f,h*.15f), w*.72f),
+                w*.72f, Offset(w*.16f,h*.15f)
+            )
+            drawCircle(c.primary.copy(alpha=.055f), w*.24f, Offset(w*.92f,h*.63f))
         }
 }

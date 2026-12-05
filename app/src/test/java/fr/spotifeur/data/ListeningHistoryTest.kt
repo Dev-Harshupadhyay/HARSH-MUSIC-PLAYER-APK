@@ -6,6 +6,15 @@ import org.junit.Test
 class ListeningHistoryTest {
     private fun track(id: String) = Music(id, id, "", MusicKind.Track)
 
+    @Test fun homeRecentRestoresNewestDistinctSavedTracks() {
+        val entries = listOf(HistoryEntry(track("b"), 300), HistoryEntry(track("a"), 200), HistoryEntry(track("b"), 100))
+        assertEquals(listOf("b", "a"), recentHistoryTracks(entries).map { it.id })
+    }
+    @Test fun homeRecentIsBoundedAndEmptyHistoryStaysEmpty() {
+        assertEquals(emptyList<Music>(), recentHistoryTracks(emptyList()))
+        assertEquals((0..11).map { "$it" }, recentHistoryTracks((0..25).map { HistoryEntry(track("$it"), 100L - it) }).map { it.id })
+    }
+
     @Test fun spotifyRecentPlaysKeepTheLastTrackOfEachContext() {
         val json = """{"playContexts":[
             {"uri":"spotify:album:a","lastPlayedTime":2000,"lastPlayedTrackUri":"spotify:track:t1"},

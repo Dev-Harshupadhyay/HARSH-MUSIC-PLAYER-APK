@@ -1,5 +1,5 @@
 {
-  "capture_revision": "821e4b5e970d9042016f7937c1a33f40300889b6",
+  "capture_revision": "d473655693c584f43c1ee75e65a069d4b3ad0672",
   "apk_mode": "engine-free UI and real local-playback verification; not native Spotify validation",
   "rendered_palette_rgb": {
     "home-green-dark": [
@@ -34,18 +34,31 @@
       "rgb_span": 255,
       "bright_pixels": 13120,
       "dark_pixels": 48290
+    },
+    "liquid_glass": {
+      "rgb_span": 255,
+      "bright_pixels": 13120,
+      "dark_pixels": 48290
     }
   },
   "local_time_greetings_observed": [
-    "Good Afternoon",
-    "Good Afternoon",
-    "Good Afternoon",
-    "Good Night",
-    "Good Afternoon",
-    "Good Afternoon"
+    "Good Evening",
+    "Good Evening",
+    "Good Evening",
+    "Good Evening",
+    "Good Morning",
+    "Good Evening",
+    "Good Evening"
   ],
-  "all_three_themes_restore_after_force_stop": true,
+  "all_four_themes_restore_after_force_stop": true,
   "no_repeated_onboarding_or_dont_show_checkbox": true,
+  "resolved_launcher_components": {
+    "original": "priority=0 preferredOrder=0 match=0x108000 specificIndex=-1 isDefault=false\nfr.spotifeur/.launcher.IconOriginal",
+    "anime_purple": "priority=0 preferredOrder=0 match=0x108000 specificIndex=-1 isDefault=false\nfr.spotifeur/.launcher.IconAnimePurple",
+    "liquid_glass": "priority=0 preferredOrder=0 match=0x108000 specificIndex=-1 isDefault=false\nfr.spotifeur/.launcher.IconLiquidGlass",
+    "aurora": "priority=0 preferredOrder=0 match=0x108000 specificIndex=-1 isDefault=false\nfr.spotifeur/.launcher.IconAurora"
+  },
+  "four_launcher_icons_resolve_and_persist_after_restart": true,
   "foreground_timezone_broadcast_refreshed_greeting": true,
   "foreground_resume_refreshed_greeting": true,
   "support_qr_and_copy_button_reachable": true,
@@ -67,21 +80,31 @@
       927,
       444,
       960
+    ],
+    [
+      36,
+      927,
+      444,
+      960
     ]
   ],
-  "actual_playback_progress_advanced_ms": 1550.0,
+  "actual_playback_progress_advanced_ms": 1678.0,
   "paused_playback_position_frozen": true,
   "artwork_frame_delta": {
-    "playing": 24.54546875,
+    "playing": 24.553130787037038,
     "paused": 0.0,
-    "resumed": 11.222424768518518
+    "resumed": 10.925711805555556
   },
   "actual_artwork_rotation_freezes_and_resumes": true,
   "real_local_audio_play_pause_and_media_session": true,
   "player_background_independent_of_song_artwork": true,
-  "actual_song_artwork_changed_delta": 63.19754050925926,
+  "actual_song_artwork_changed_delta": 62.74948495370371,
   "local_queue_changed_to_second_track": true,
-  "playback_continues_across_navigation_and_all_three_player_appearances": true,
+  "playback_continues_across_navigation_and_all_four_player_appearances": true,
+  "home_preserves_background_playback": true,
+  "recents_swipe_stops_audio_service_and_active_notification": true,
+  "saved_recent_history_restored_offline": true,
+  "startup_animation_budget_ms": 1000,
   "physical_device_playback_tested": false,
   "native_spotify_playback_tested": false,
   "catalogue_data_fabricated": false,

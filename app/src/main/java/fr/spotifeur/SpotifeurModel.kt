@@ -508,6 +508,14 @@ class SpotifeurModel(private val app: Application) : AndroidViewModel(app) {
                 known.forEach(::installLocalPlaylist)
             }
         }
+        viewModelScope.launch {
+            withContext(Dispatchers.IO) { listeningHistory.load() }
+            listeningHistory.entries.collect { entries ->
+                val tracks = fr.spotifeur.data.recentHistoryTracks(entries)
+                tracks.forEach { ui.register(it) }
+                mutableRecent.value = tracks
+            }
+        }
         refreshLocalTracks()
         refreshYouTubeLibrary()
         viewModelScope.launch {
@@ -520,9 +528,6 @@ class SpotifeurModel(private val app: Application) : AndroidViewModel(app) {
                 else if (playback.playing && position != counted) {
                     counted = position
                     withContext(Dispatchers.IO) { listeningHistory.record(track) }
-                }
-                if (track != null && playback.playing && mutableRecent.value.firstOrNull()?.id != track.id) {
-                    mutableRecent.update { (listOf(track) + it.filterNot { previous -> previous.id == track.id }).take(12) }
                 }
             }
         }

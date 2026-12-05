@@ -1,212 +1,90 @@
-HARSH MUSIC v1.9.1 — increment over published v1.9.0
-Android revision/tag: baf7fa4 / harsh-v1.9.1
-
-M	.github/workflows/finalize-release.yml
-M	.github/workflows/publish-harsh.yml
-M	HARSH_MUSIC.md
-M	MODIFIED_FILES.txt
-M	README.md
-M	RELEASE_NOTES_HARSH.md
-M	VERIFICATION.md
-M	app/build.gradle.kts
-M	app/src/main/java/fr/spotifeur/presentation/components/player/FullPlayerContent.kt
-M	app/src/main/java/fr/spotifeur/presentation/components/player/HarshPlayerMotion.kt
-M	app/src/main/java/fr/spotifeur/presentation/screens/HarshDesignScreens.kt
-M	app/src/main/java/fr/spotifeur/presentation/screens/HarshExperienceScreen.kt
-A	app/src/main/java/fr/spotifeur/presentation/screens/HomeGreeting.kt
-M	app/src/main/java/fr/spotifeur/presentation/screens/WelcomeScreen.kt
-A	app/src/main/res/drawable-nodpi/harsh_home_green_hd.png
-A	app/src/main/res/drawable-nodpi/harsh_home_purple_hd.png
-M	app/src/test/java/fr/spotifeur/data/preferences/HarshExperienceTest.kt
-M	app/src/test/java/fr/spotifeur/presentation/components/player/HarshMotionTest.kt
-A	app/src/test/java/fr/spotifeur/presentation/screens/HomeGreetingTest.kt
-M	app/src/test/java/fr/spotifeur/presentation/screens/WelcomeTimingTest.kt
-M	app/src/test/java/fr/spotifeur/presentation/screens/WelcomeViewModelTest.kt
-M	docs/harsh/CREDITS.md
-A	docs/harsh/VERIFICATION-v1.8.1.md
-A	docs/harsh/asset-provenance-v1.9.1.json
-M	docs/harsh/screenshots/appearance-anime-dark.png
-M	docs/harsh/screenshots/appearance-anime-light.png
-A	docs/harsh/screenshots/appearance-green-dark.png
-D	docs/harsh/screenshots/appearance-green-light.png
-M	docs/harsh/screenshots/device-log.txt
-A	docs/harsh/screenshots/first-use-green.png
-D	docs/harsh/screenshots/home-anime-dark-restored.png
-M	docs/harsh/screenshots/home-anime-dark.png
-M	docs/harsh/screenshots/home-anime-light.png
-A	docs/harsh/screenshots/home-green-dark.png
-D	docs/harsh/screenshots/home-green-light.png
-A	docs/harsh/screenshots/home-timezone-refreshed.png
-M	docs/harsh/screenshots/local-files.txt
-M	docs/harsh/screenshots/media-session-paused.txt
-M	docs/harsh/screenshots/media-session-playing.txt
-A	docs/harsh/screenshots/mini-player-motion.mp4
-A	docs/harsh/screenshots/mini-player-playing.png
-M	docs/harsh/screenshots/player-anime-dark-paused.png
-M	docs/harsh/screenshots/player-anime-dark-playing.png
-M	docs/harsh/screenshots/player-anime-light.png
-A	docs/harsh/screenshots/player-green-dark.png
-D	docs/harsh/screenshots/player-green-light.png
-M	docs/harsh/screenshots/player-motion.mp4
-M	docs/harsh/screenshots/player-next-local-artwork.png
-A	docs/harsh/screenshots/player-paused-still.png
-A	docs/harsh/screenshots/player-resumed-one.png
-A	docs/harsh/screenshots/player-resumed-two.png
-D	docs/harsh/screenshots/profile.png
-M	docs/harsh/screenshots/smoke-results.json
-A	docs/harsh/screenshots/startup-anime-dark.png
-A	docs/harsh/screenshots/startup-anime-light.png
-A	docs/harsh/screenshots/startup-green-dark.png
-M	docs/harsh/screenshots/support-qr.png
-M	docs/harsh/screenshots/support-top.png
-D	docs/harsh/screenshots/welcome-popup.png
-A	docs/harsh/verification-v1.9.0.json
-M	scripts/capture_screenshots.py
-
-Additional current verification/docs updates: README.md, HARSH_MUSIC.md, VERIFICATION.md, MODIFIED_FILES.txt, .github/workflows/finalize-release.yml, docs/harsh/IMPLEMENTATION-v1.9.1.md, docs/harsh/VERIFICATION-v1.9.0.md, docs/harsh/verification-v1.9.1.json, docs/harsh/asset-provenance-v1.9.1.json.
-
---- Previous cumulative modification record retained ---
-HARSH MUSIC v1.9.0 — modified/added/deleted files
-Compared with original v1.7.1 source a03746699354e3d0a577ce36a085732f0d6ff537.
-
-MODIFIED .github/workflows/build.yml
-ADDED    .github/workflows/finalize-release.yml
-ADDED    .github/workflows/publish-harsh.yml
-ADDED    .github/workflows/screenshots.yml
-MODIFIED .gitignore
-ADDED    HARSH_MUSIC.md
-ADDED    MODIFIED_FILES.txt
-MODIFIED README.md
-ADDED    RELEASE_NOTES_HARSH.md
-ADDED    UPSTREAM_README.md
-ADDED    VERIFICATION.md
-MODIFIED app/build.gradle.kts
-MODIFIED app/src/main/java/fr/spotifeur/MainActivity.kt
-MODIFIED app/src/main/java/fr/spotifeur/SpotifeurModel.kt
-ADDED    app/src/main/java/fr/spotifeur/data/HomeDiscoveryRepository.kt
-ADDED    app/src/main/java/fr/spotifeur/data/HomeExplore.kt
-ADDED    app/src/main/java/fr/spotifeur/data/RecentLocalMusic.kt
-MODIFIED app/src/main/java/fr/spotifeur/data/diagnostics/DiagnosticReport.kt
-ADDED    app/src/main/java/fr/spotifeur/data/preferences/HarshExperienceStore.kt
-MODIFIED app/src/main/java/fr/spotifeur/data/preferences/HomeLayout.kt
-MODIFIED app/src/main/java/fr/spotifeur/presentation/SpotifeurMain.kt
-MODIFIED app/src/main/java/fr/spotifeur/presentation/components/UnifiedPlayerSheetLayers.kt
-MODIFIED app/src/main/java/fr/spotifeur/presentation/components/UnifiedPlayerSheetShared.kt
-MODIFIED app/src/main/java/fr/spotifeur/presentation/components/player/AnimatedPlaybackControls.kt
-MODIFIED app/src/main/java/fr/spotifeur/presentation/components/player/FullPlayerContent.kt
-ADDED    app/src/main/java/fr/spotifeur/presentation/components/player/HarshPlayerMotion.kt
-MODIFIED app/src/main/java/fr/spotifeur/presentation/components/scoped/SheetThemeState.kt
-MODIFIED app/src/main/java/fr/spotifeur/presentation/navigation/AppNavigation.kt
-MODIFIED app/src/main/java/fr/spotifeur/presentation/navigation/MainRootRoutes.kt
-MODIFIED app/src/main/java/fr/spotifeur/presentation/navigation/Screen.kt
-ADDED    app/src/main/java/fr/spotifeur/presentation/screens/HarshDesignScreens.kt
-ADDED    app/src/main/java/fr/spotifeur/presentation/screens/HarshExperienceScreen.kt
-ADDED    app/src/main/java/fr/spotifeur/presentation/screens/HarshHomeDiscovery.kt
-MODIFIED app/src/main/java/fr/spotifeur/presentation/screens/HomeScreen.kt
-MODIFIED app/src/main/java/fr/spotifeur/presentation/screens/SettingsScreen.kt
-ADDED    app/src/main/java/fr/spotifeur/presentation/screens/WelcomeScreen.kt
-ADDED    app/src/main/java/fr/spotifeur/ui/theme/HarshAppearance.kt
-ADDED    app/src/main/java/fr/spotifeur/ui/theme/HarshThemeBackdrop.kt
-MODIFIED app/src/main/java/fr/spotifeur/ui/theme/Theme.kt
-MODIFIED app/src/main/java/fr/spotifeur/update/GitHubRelease.kt
-MODIFIED app/src/main/java/fr/spotifeur/update/UpdatePrompt.kt
-ADDED    app/src/main/res/drawable-nodpi/harsh_anime_banner.jpg
-ADDED    app/src/main/res/drawable-nodpi/harsh_approved_logo.png
-ADDED    app/src/main/res/drawable-nodpi/harsh_approved_logo_green.png
-ADDED    app/src/main/res/drawable-nodpi/harsh_reference_banner_dark.png
-ADDED    app/src/main/res/drawable-nodpi/harsh_reference_banner_green.png
-ADDED    app/src/main/res/drawable-nodpi/harsh_reference_banner_light.png
-ADDED    app/src/main/res/drawable-nodpi/harsh_support_qr.png
-ADDED    app/src/main/res/drawable/harsh_profile.xml
-ADDED    app/src/main/res/drawable/ic_harsh_music.xml
-MODIFIED app/src/main/res/drawable/ic_launcher_foreground.xml
-ADDED    app/src/main/res/values-fr/harsh_redesign_strings.xml
-ADDED    app/src/main/res/values-fr/welcome_strings.xml
-ADDED    app/src/main/res/values/harsh_experience_strings.xml
-ADDED    app/src/main/res/values/harsh_redesign_strings.xml
-ADDED    app/src/main/res/values/welcome_strings.xml
-ADDED    app/src/test/java/fr/spotifeur/data/HomeDiscoveryRulesTest.kt
-ADDED    app/src/test/java/fr/spotifeur/data/HomeExploreTest.kt
-ADDED    app/src/test/java/fr/spotifeur/data/preferences/HarshExperienceTest.kt
-ADDED    app/src/test/java/fr/spotifeur/presentation/components/player/HarshMotionTest.kt
-ADDED    app/src/test/java/fr/spotifeur/presentation/screens/HarshSupportTest.kt
-ADDED    app/src/test/java/fr/spotifeur/presentation/screens/WelcomeTimingTest.kt
-ADDED    app/src/test/java/fr/spotifeur/presentation/screens/WelcomeViewModelTest.kt
-ADDED    app/src/test/java/fr/spotifeur/ui/theme/HarshAppearanceTest.kt
-MODIFIED app/src/test/java/fr/spotifeur/update/GitHubReleaseTest.kt
-ADDED    docs/harsh/CREDITS.md
-ADDED    docs/harsh/VERIFICATION-v1.7.1.md
-ADDED    docs/harsh/VERIFICATION-v1.7.2.md
-ADDED    docs/harsh/VERIFICATION-v1.8.1.md
-ADDED    docs/harsh/logo.svg
-ADDED    docs/harsh/references/approved-logo.png
-ADDED    docs/harsh/references/asset-provenance.json
-ADDED    docs/harsh/references/dark.png
-ADDED    docs/harsh/references/green.png
-ADDED    docs/harsh/references/light.png
-ADDED    docs/harsh/screenshots/appearance-anime-dark.png
-ADDED    docs/harsh/screenshots/appearance-anime-light.png
-ADDED    docs/harsh/screenshots/appearance-green-dark.png
-ADDED    docs/harsh/screenshots/device-log.txt
-ADDED    docs/harsh/screenshots/first-use-green.png
-ADDED    docs/harsh/screenshots/home-anime-dark.png
-ADDED    docs/harsh/screenshots/home-anime-light.png
-ADDED    docs/harsh/screenshots/home-green-dark.png
-ADDED    docs/harsh/screenshots/local-files.txt
-ADDED    docs/harsh/screenshots/local-media-index.txt
-ADDED    docs/harsh/screenshots/media-session-paused.txt
-ADDED    docs/harsh/screenshots/media-session-playing.txt
-ADDED    docs/harsh/screenshots/mini-player-motion.mp4
-ADDED    docs/harsh/screenshots/mini-player-playing.png
-ADDED    docs/harsh/screenshots/player-anime-dark-paused.png
-ADDED    docs/harsh/screenshots/player-anime-dark-playing.png
-ADDED    docs/harsh/screenshots/player-anime-light.png
-ADDED    docs/harsh/screenshots/player-green-dark.png
-ADDED    docs/harsh/screenshots/player-motion.mp4
-ADDED    docs/harsh/screenshots/player-next-local-artwork.png
-ADDED    docs/harsh/screenshots/player-paused-still.png
-ADDED    docs/harsh/screenshots/player-resumed-one.png
-ADDED    docs/harsh/screenshots/player-resumed-two.png
-ADDED    docs/harsh/screenshots/smoke-results.json
-ADDED    docs/harsh/screenshots/startup-anime-dark.png
-ADDED    docs/harsh/screenshots/startup-anime-light.png
-ADDED    docs/harsh/screenshots/startup-green-dark.png
-ADDED    docs/harsh/screenshots/support-qr.png
-ADDED    docs/harsh/screenshots/support-top.png
-ADDED    docs/harsh/verification-v1.8.1.json
-ADDED    docs/harsh/verification-v1.9.0.json
-ADDED    docs/harsh/verification/TEST-fr.spotifeur.data.AccountAudioQualityTest.xml
-ADDED    docs/harsh/verification/TEST-fr.spotifeur.data.AudioFingerprintTest.xml
-ADDED    docs/harsh/verification/TEST-fr.spotifeur.data.HomeDiscoveryRulesTest.xml
-ADDED    docs/harsh/verification/TEST-fr.spotifeur.data.ListeningHistoryTest.xml
-ADDED    docs/harsh/verification/TEST-fr.spotifeur.data.LocalAndLyricsTest.xml
-ADDED    docs/harsh/verification/TEST-fr.spotifeur.data.MultiServiceTest.xml
-ADDED    docs/harsh/verification/TEST-fr.spotifeur.data.OfflineCacheTest.xml
-ADDED    docs/harsh/verification/TEST-fr.spotifeur.data.PinnedStoreTest.xml
-ADDED    docs/harsh/verification/TEST-fr.spotifeur.data.PlaylistConverterTest.xml
-ADDED    docs/harsh/verification/TEST-fr.spotifeur.data.ReportedIssuesTest.xml
-ADDED    docs/harsh/verification/TEST-fr.spotifeur.data.SkibidisongFallbackCasesTest.xml
-ADDED    docs/harsh/verification/TEST-fr.spotifeur.data.SkibidisongTest.xml
-ADDED    docs/harsh/verification/TEST-fr.spotifeur.data.SpotifyCatalogTest.xml
-ADDED    docs/harsh/verification/TEST-fr.spotifeur.data.SpotifyLibraryTest.xml
-ADDED    docs/harsh/verification/TEST-fr.spotifeur.data.SpotifyPlaylistProtocolTest.xml
-ADDED    docs/harsh/verification/TEST-fr.spotifeur.data.SpotifyRadioTest.xml
-ADDED    docs/harsh/verification/TEST-fr.spotifeur.data.SpotifySearchTest.xml
-ADDED    docs/harsh/verification/TEST-fr.spotifeur.data.TrackRelinkingTest.xml
-ADDED    docs/harsh/verification/TEST-fr.spotifeur.data.YouTubeAccountTest.xml
-ADDED    docs/harsh/verification/TEST-fr.spotifeur.data.preferences.HarshExperienceTest.xml
-ADDED    docs/harsh/verification/TEST-fr.spotifeur.playback.DownloadCollectionTest.xml
-ADDED    docs/harsh/verification/TEST-fr.spotifeur.playback.NativeAudioTest.xml
-ADDED    docs/harsh/verification/TEST-fr.spotifeur.presentation.screens.HistorySwipeTest.xml
-ADDED    docs/harsh/verification/TEST-fr.spotifeur.presentation.screens.WelcomeTimingTest.xml
-ADDED    docs/harsh/verification/TEST-fr.spotifeur.presentation.screens.WelcomeViewModelTest.xml
-ADDED    docs/harsh/verification/TEST-fr.spotifeur.ui.theme.ExpressiveColorsTest.xml
-ADDED    docs/harsh/verification/TEST-fr.spotifeur.update.GitHubReleaseTest.xml
-ADDED    docs/harsh/verification/TEST-fr.spotifeur.update.UpdateReminderTest.xml
-ADDED    docs/harsh/verification/lint-results-debug.xml
-ADDED    docs/harsh/verification/native-build.log
-ADDED    scripts/capture_screenshots.py
-
-Playback: all 19 playback files and 7 YouTube integration files are byte-identical to original.
-Original runtime is a pinned external build input. v1.9.0 adds no music engine or backend.
-Current scope: original-reference theme assets, three persisted identities (Green default), saved-theme startup, no popup/checkbox, mini/full real-art rotation and theme-only player backgrounds. Existing functional Android layout is retained, not a pixel-identical reference clone.
+HARSH MUSIC v1.10.0 — changes relative to previous main
+.github/workflows/pr-ui-recheck.yml
+.github/workflows/pr-verification.yml
+.github/workflows/screenshots.yml
+HARSH_MUSIC.md
+MODIFIED_FILES.txt
+README.md
+RELEASE_NOTES_HARSH.md
+VERIFICATION.md
+app/build.gradle.kts
+app/src/main/AndroidManifest.xml
+app/src/main/java/fr/spotifeur/MainActivity.kt
+app/src/main/java/fr/spotifeur/SpotifeurModel.kt
+app/src/main/java/fr/spotifeur/data/ListeningHistory.kt
+app/src/main/java/fr/spotifeur/data/preferences/HarshExperienceStore.kt
+app/src/main/java/fr/spotifeur/data/preferences/LauncherIconManager.kt
+app/src/main/java/fr/spotifeur/playback/SpotifeurPlaybackService.kt
+app/src/main/java/fr/spotifeur/presentation/SpotifeurMain.kt
+app/src/main/java/fr/spotifeur/presentation/screens/HarshDesignScreens.kt
+app/src/main/java/fr/spotifeur/presentation/screens/HomeScreen.kt
+app/src/main/java/fr/spotifeur/presentation/screens/SettingsComponents.kt
+app/src/main/java/fr/spotifeur/presentation/screens/SettingsScreen.kt
+app/src/main/java/fr/spotifeur/presentation/screens/WelcomeScreen.kt
+app/src/main/java/fr/spotifeur/ui/theme/HarshAppearance.kt
+app/src/main/java/fr/spotifeur/ui/theme/HarshThemeBackdrop.kt
+app/src/main/java/fr/spotifeur/ui/theme/LiquidGlass.kt
+app/src/main/res/drawable/ic_launcher_aurora_background.xml
+app/src/main/res/drawable/ic_launcher_foreground_aurora.xml
+app/src/main/res/drawable/ic_launcher_foreground_glass.xml
+app/src/main/res/drawable/ic_launcher_foreground_purple.xml
+app/src/main/res/drawable/ic_launcher_glass_background.xml
+app/src/main/res/drawable/ic_launcher_purple_background.xml
+app/src/main/res/mipmap-anydpi/ic_launcher_aurora.xml
+app/src/main/res/mipmap-anydpi/ic_launcher_glass.xml
+app/src/main/res/mipmap-anydpi/ic_launcher_purple.xml
+app/src/test/java/fr/spotifeur/data/ListeningHistoryTest.kt
+app/src/test/java/fr/spotifeur/data/preferences/HarshExperienceTest.kt
+app/src/test/java/fr/spotifeur/presentation/components/player/HarshMotionTest.kt
+app/src/test/java/fr/spotifeur/presentation/screens/WelcomeTimingTest.kt
+app/src/test/java/fr/spotifeur/presentation/screens/WelcomeViewModelTest.kt
+app/src/test/java/fr/spotifeur/ui/theme/HarshAppearanceTest.kt
+docs/harsh/IMPLEMENTATION-v1.10.0.md
+docs/harsh/VERIFICATION-v1.9.1.md
+docs/harsh/screenshots/after-recents-media-session.txt
+docs/harsh/screenshots/after-recents-notifications.txt
+docs/harsh/screenshots/after-recents-services.txt
+docs/harsh/screenshots/app-icon-anime-purple.png
+docs/harsh/screenshots/app-icon-aurora.png
+docs/harsh/screenshots/app-icon-liquid-glass.png
+docs/harsh/screenshots/app-icon-original.png
+docs/harsh/screenshots/appearance-anime-dark.png
+docs/harsh/screenshots/appearance-anime-light.png
+docs/harsh/screenshots/appearance-green-dark.png
+docs/harsh/screenshots/appearance-liquid-glass.png
+docs/harsh/screenshots/device-log.txt
+docs/harsh/screenshots/first-use-green.png
+docs/harsh/screenshots/home-anime-dark.png
+docs/harsh/screenshots/home-anime-light.png
+docs/harsh/screenshots/home-green-dark.png
+docs/harsh/screenshots/home-liquid-glass.png
+docs/harsh/screenshots/home-timezone-refreshed.png
+docs/harsh/screenshots/local-files.txt
+docs/harsh/screenshots/local-media-index.txt
+docs/harsh/screenshots/media-session-paused.txt
+docs/harsh/screenshots/media-session-playing.txt
+docs/harsh/screenshots/mini-player-motion.mp4
+docs/harsh/screenshots/mini-player-playing.png
+docs/harsh/screenshots/notification-after-recents-remove.png
+docs/harsh/screenshots/player-anime-dark-paused.png
+docs/harsh/screenshots/player-anime-dark-playing.png
+docs/harsh/screenshots/player-anime-light.png
+docs/harsh/screenshots/player-green-dark.png
+docs/harsh/screenshots/player-liquid-glass.png
+docs/harsh/screenshots/player-motion.mp4
+docs/harsh/screenshots/player-next-local-artwork.png
+docs/harsh/screenshots/player-paused-still.png
+docs/harsh/screenshots/player-resumed-one.png
+docs/harsh/screenshots/player-resumed-two.png
+docs/harsh/screenshots/recently-played-after-offline-restart.png
+docs/harsh/screenshots/recently-played-offline-visible-titles.png
+docs/harsh/screenshots/recents-before-remove.png
+docs/harsh/screenshots/smoke-results.json
+docs/harsh/screenshots/startup-anime-dark.png
+docs/harsh/screenshots/startup-anime-light.png
+docs/harsh/screenshots/startup-green-dark.png
+docs/harsh/screenshots/startup-liquid-glass.png
+docs/harsh/screenshots/support-qr.png
+docs/harsh/screenshots/support-top.png
+docs/harsh/verification-v1.10.0.json
+scripts/capture_screenshots.py

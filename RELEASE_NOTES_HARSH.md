@@ -1,3 +1,17 @@
+# HARSH MUSIC v1.10.0
+
+- Retain Liquid Glass as an approved fourth theme and four selectable launcher icons.
+- Fix audio and notification continuing after the task is swiped out of Recent Apps; preserve Home/screen-lock background listening.
+- Restore Home Recently Played from saved real history offline.
+- Reduce intentional startup wait and avoid unnecessary launcher-state writes.
+- Fix Liquid Glass heading/control contrast; preserve v1.9.1 player/greeting fixes and original HD banners.
+- Both build variants: 218 passing tests, lint zero errors; final real Android UI/local-playback checks passed.
+- Debug-signed APK: signing certificate differs from v1.9.1; an in-place update is not supported without the original signing key. Back up data before any user-chosen uninstall.
+
+---
+
+## Previous release notes
+
 # HARSH MUSIC v1.9.1 · Local-time greeting & playback-synced vinyl
 
 - Existing Kotlin/Compose app updated in place; same navigation, playback engine, libraries, search and download architecture.

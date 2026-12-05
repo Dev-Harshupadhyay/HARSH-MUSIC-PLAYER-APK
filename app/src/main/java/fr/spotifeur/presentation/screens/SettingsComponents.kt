@@ -92,6 +92,7 @@ import fr.spotifeur.presentation.components.subcomps.TightWrapText
 import fr.spotifeur.presentation.components.MiniPlayerHeight
 import fr.spotifeur.utils.formatDuration
 import fr.spotifeur.ui.theme.ExpTitleTypography
+import fr.spotifeur.ui.theme.liquidGlassSurface
 
 @Composable
 fun SettingsSection(title: String, icon: @Composable () -> Unit, content: @Composable () -> Unit) {
@@ -125,6 +126,7 @@ fun SettingsItem(
             modifier =
                     Modifier.fillMaxWidth()
                             .clip(RoundedCornerShape(10.dp))
+                            .liquidGlassSurface(RoundedCornerShape(10.dp))
                             .clickable(onClick = onClick)
     ) {
         Row(
@@ -173,7 +175,7 @@ fun SwitchSettingItem(
 
     Surface(
             color = MaterialTheme.colorScheme.surfaceContainer,
-            modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(10.dp))
+            modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(10.dp)).liquidGlassSurface(RoundedCornerShape(10.dp))
     ) {
         Row(
                 verticalAlignment = Alignment.CenterVertically,
@@ -262,7 +264,8 @@ fun ThemeSelectorItem(
     Surface(
             color = MaterialTheme.colorScheme.surfaceContainer,
             modifier =
-                    Modifier.fillMaxWidth().clip(RoundedCornerShape(10.dp)).clickable {
+                    Modifier.fillMaxWidth().clip(RoundedCornerShape(10.dp))
+                        .liquidGlassSurface(RoundedCornerShape(10.dp)).clickable {
                         showSheet = true
                     }
     ) {
@@ -386,7 +389,7 @@ fun SliderSettingsItem(
 ) {
     Surface(
             color = MaterialTheme.colorScheme.surfaceContainer,
-            modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(10.dp))
+            modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(10.dp)).liquidGlassSurface(RoundedCornerShape(10.dp))
     ) {
         Column(modifier = Modifier.padding(16.dp)) {
             Row(
@@ -433,7 +436,7 @@ fun ActionSettingsItem(
 ) {
     Surface(
         color = MaterialTheme.colorScheme.surfaceContainer,
-        modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(10.dp))
+        modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(10.dp)).liquidGlassSurface(RoundedCornerShape(10.dp))
     ) {
         Column(modifier = Modifier.padding(16.dp)) {
             Row(

@@ -156,7 +156,8 @@ fun HomeScreen(model: SpotifeurModel, navController: NavHostController, paddingV
     val openLibrary: () -> Unit = { navController.navigateToTopLevelSafely(Screen.Library.route) }
 
     Box(Modifier.fillMaxSize()) {
-        fr.spotifeur.ui.theme.HarshThemeBackdrop(Modifier.fillMaxSize())
+        if (!fr.spotifeur.ui.theme.LocalHarshAppearance.current.liquidGlass)
+            fr.spotifeur.ui.theme.HarshThemeBackdrop(Modifier.fillMaxSize())
         Scaffold(
             containerColor = Color.Transparent,
             modifier = Modifier.fillMaxSize(),

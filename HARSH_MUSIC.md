@@ -1,3 +1,18 @@
+# Current update: HARSH MUSIC v1.10.0
+
+Liquid Glass is now an explicitly approved fourth theme, with four persisted launcher-icon choices. Removing the app from Recent Apps stops playback and its media notification; Home background listening remains supported. Home Recently Played restores saved local history offline. The intentional startup animation wait is shorter (1000 ms plus 200 ms fade).
+
+Verification: native and engine-free variants each passed 218 tests and lint with zero errors; the final actual Android emulator checks passed. See [VERIFICATION.md](VERIFICATION.md) for exact source/artifact identity, real screenshots and limitations. **The CI debug signer differs from v1.9.1; do not uninstall without backing up data.**
+
+- [Implementation notes](docs/harsh/IMPLEMENTATION-v1.10.0.md)
+- [Machine-readable verification](docs/harsh/verification-v1.10.0.json)
+- [Actual Android screenshots](docs/harsh/screenshots)
+- [Native APK ZIP](https://nightly.link/Dev-Harshupadhyay/HARSH-MUSIC-PLAYER-APK/actions/artifacts/15945053043.zip)
+
+---
+
+## Previous release documentation (v1.9.1)
+
 # HARSH MUSIC — v1.9.1 reference-theme implementation
 
 This is the existing Kotlin/Jetpack Compose Android application, not a separate demo. Original project and service credits are collected in [Credits](docs/harsh/CREDITS.md); source licences and copyright notices are retained.

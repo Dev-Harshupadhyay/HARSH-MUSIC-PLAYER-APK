@@ -1,0 +1,154 @@
+{
+  "version": "1.10.0",
+  "version_code": 35,
+  "apk_source_revision": "2bf629b503ad60753aed38133401d6e907e084e8",
+  "capture_revision": "d473655693c584f43c1ee75e65a069d4b3ad0672",
+  "native_and_engine_free_run": 47549384439,
+  "real_android_run": 47550649845,
+  "apk": {
+    "bytes": 85187335,
+    "sha256": "c5d3166fc0c5dafd016c48c6580db278fa069ce76b56f222707a75b97b80ec01",
+    "signature_verifies": true,
+    "scheme_v2": true,
+    "signer_certificate_sha256": "4ca848b7801705561c0e8b1756b8816bab9501285b5d0498d3233cdc5d69e326",
+    "signer_matches_v1_9_1": false,
+    "variant": "debug, native ARM64 runtime included",
+    "min_sdk": 26,
+    "target_sdk": 36,
+    "download_zip": "https://nightly.link/Dev-Harshupadhyay/HARSH-MUSIC-PLAYER-APK/actions/artifacts/15945053043.zip"
+  },
+  "unit_tests_each_variant": {
+    "tests": 218,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "lint_each_variant": {
+    "errors": 0,
+    "warnings": 261,
+    "hints": 16
+  },
+  "original_hd_asset_sha256": {
+    "purple": "5470e7867e9ff3ecd01917c4dc660fa7377339a356c8e730dd18f5478b148eef",
+    "green": "02fa2102073d1340cb4d7acfb41315609a2f289c7ec7ec341c1b10c7653a439a"
+  },
+  "actual_android": {
+    "capture_revision": "d473655693c584f43c1ee75e65a069d4b3ad0672",
+    "apk_mode": "engine-free UI and real local-playback verification; not native Spotify validation",
+    "rendered_palette_rgb": {
+      "home-green-dark": [
+        0,
+        8,
+        4
+      ],
+      "home-anime-light": [
+        252,
+        248,
+        255
+      ],
+      "home-anime-dark": [
+        5,
+        2,
+        12
+      ]
+    },
+    "fresh_install_defaults_green_without_dont_show_popup": true,
+    "startup_logo_frame_checks": {
+      "green_dark": {
+        "rgb_span": 255,
+        "bright_pixels": 13120,
+        "dark_pixels": 48256
+      },
+      "anime_light": {
+        "rgb_span": 255,
+        "bright_pixels": 19360,
+        "dark_pixels": 42048
+      },
+      "anime_dark": {
+        "rgb_span": 255,
+        "bright_pixels": 13120,
+        "dark_pixels": 48290
+      },
+      "liquid_glass": {
+        "rgb_span": 255,
+        "bright_pixels": 13120,
+        "dark_pixels": 48290
+      }
+    },
+    "local_time_greetings_observed": [
+      "Good Evening",
+      "Good Evening",
+      "Good Evening",
+      "Good Evening",
+      "Good Morning",
+      "Good Evening",
+      "Good Evening"
+    ],
+    "all_four_themes_restore_after_force_stop": true,
+    "no_repeated_onboarding_or_dont_show_checkbox": true,
+    "resolved_launcher_components": {
+      "original": "priority=0 preferredOrder=0 match=0x108000 specificIndex=-1 isDefault=false\nfr.spotifeur/.launcher.IconOriginal",
+      "anime_purple": "priority=0 preferredOrder=0 match=0x108000 specificIndex=-1 isDefault=false\nfr.spotifeur/.launcher.IconAnimePurple",
+      "liquid_glass": "priority=0 preferredOrder=0 match=0x108000 specificIndex=-1 isDefault=false\nfr.spotifeur/.launcher.IconLiquidGlass",
+      "aurora": "priority=0 preferredOrder=0 match=0x108000 specificIndex=-1 isDefault=false\nfr.spotifeur/.launcher.IconAurora"
+    },
+    "four_launcher_icons_resolve_and_persist_after_restart": true,
+    "foreground_timezone_broadcast_refreshed_greeting": true,
+    "foreground_resume_refreshed_greeting": true,
+    "support_qr_and_copy_button_reachable": true,
+    "waveform_visible_bounds": [
+      [
+        36,
+        927,
+        444,
+        960
+      ],
+      [
+        36,
+        927,
+        444,
+        960
+      ],
+      [
+        36,
+        927,
+        444,
+        960
+      ],
+      [
+        36,
+        927,
+        444,
+        960
+      ]
+    ],
+    "actual_playback_progress_advanced_ms": 1678.0,
+    "paused_playback_position_frozen": true,
+    "artwork_frame_delta": {
+      "playing": 24.553130787037038,
+      "paused": 0.0,
+      "resumed": 10.925711805555556
+    },
+    "actual_artwork_rotation_freezes_and_resumes": true,
+    "real_local_audio_play_pause_and_media_session": true,
+    "player_background_independent_of_song_artwork": true,
+    "actual_song_artwork_changed_delta": 62.74948495370371,
+    "local_queue_changed_to_second_track": true,
+    "playback_continues_across_navigation_and_all_four_player_appearances": true,
+    "home_preserves_background_playback": true,
+    "recents_swipe_stops_audio_service_and_active_notification": true,
+    "saved_recent_history_restored_offline": true,
+    "startup_animation_budget_ms": 1000,
+    "physical_device_playback_tested": false,
+    "native_spotify_playback_tested": false,
+    "catalogue_data_fabricated": false,
+    "waveform_kind": "playback-state decorative animation, not audio frequency measurement"
+  },
+  "limitations": [
+    "Actual UI/local-audio checks used an engine-free x86_64 Android API 30 emulator, not a physical phone.",
+    "Native runtime packaging and signature verified; native Spotify/provider playback on a physical ARM64 device was not tested.",
+    "OEM launcher icon caching, Bluetooth/audio focus/battery/UPI payment completion not physically tested.",
+    "This CI debug signer differs from v1.9.1; it cannot directly update that APK. A trusted original signing key or an explicit user-managed backup/migration is required. Uninstalling erases app data.",
+    "1000 ms is the deliberate animation budget plus a 200 ms transition, not an end-to-end performance benchmark."
+  ]
+}
