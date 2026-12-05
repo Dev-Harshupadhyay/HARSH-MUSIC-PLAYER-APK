@@ -28,6 +28,8 @@ class HarshAppearanceTest {
 
     @Test fun liquidGlassThemeUsesDarkVioletGlassTints() {
         val p = harshColorScheme(HarshExperience(appearance = "liquid_glass"))
+        assertEquals(Color.Black, p.onPrimary)
+        assertEquals(Color.Black, p.onSecondary)
         assertEquals(Color(0xFF080613), p.background)
         assertTrue(p.surface.alpha < 1f)
         assertTrue(p.surfaceContainerHigh.alpha < 1f)

@@ -268,8 +268,15 @@ try:
     start();time.sleep(2);top();shot('recently-played-after-offline-restart')
     history=adb('shell','run-as',PKG,'cat','files/listening-history.jsonl').decode()
     assert 'UI test tone B' in history and 'UI test tone A' in history
-    labels=' '.join(n.get('text','') for n in nodes())
-    assert 'UI test tone B' in labels, 'Recently played did not restore on Home after offline restart'
+    tree=nodes()
+    assert any(n.get('text')=='Recently played' for n in tree), 'Home recent shelf missing'
+    assert any(n.get('content-desc')=='UI test tone B' or n.get('text')=='UI test tone B' for n in tree), 'Saved recent artwork/title missing after offline restart'
+    # Card captions begin below the viewport on this 480x960 device; reveal them
+    # rather than mistaking a clipped caption for an empty history store.
+    adb('shell','input','swipe',240,740,240,430,300);time.sleep(.5)
+    tree=nodes()
+    assert any(n.get('text')=='UI test tone B' and center(n) for n in tree), 'Saved recent caption not reachable by scrolling'
+    shot('recently-played-offline-visible-titles')
     results['saved_recent_history_restored_offline']=True
     results['startup_animation_budget_ms']=1000
     results['physical_device_playback_tested']=False

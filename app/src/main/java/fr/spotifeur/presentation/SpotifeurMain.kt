@@ -192,6 +192,7 @@ fun SpotifeurMain(model: SpotifeurModel) {
     if (liquidGlass) HarshThemeBackdrop(Modifier.fillMaxSize())
     Scaffold(
         containerColor = if (liquidGlass) Color.Transparent else MaterialTheme.colorScheme.background,
+        contentColor = MaterialTheme.colorScheme.onBackground,
         modifier = Modifier.fillMaxSize(),
         snackbarHost = { SnackbarHost(snackbar) },
         bottomBar = {

@@ -23,15 +23,15 @@ fun harshColorScheme(profile: HarshExperience): ColorScheme {
     val secondary = Color(if (dark) 0xFFBDB5C9 else 0xFF645C70)
     val base = if (dark) darkColorScheme() else lightColorScheme()
     return base.copy(
-        primary = accent, onPrimary = if (green) Color.Black else Color.White,
+        primary = accent, onPrimary = if (green || glass) Color.Black else Color.White,
         primaryContainer = raised, onPrimaryContainer = text,
-        secondary = accent, onSecondary = if (green) Color.Black else Color.White,
+        secondary = accent, onSecondary = if (green || glass) Color.Black else Color.White,
         secondaryContainer = raised, onSecondaryContainer = text,
-        tertiary = accent, onTertiary = if (green) Color.Black else Color.White,
+        tertiary = accent, onTertiary = if (green || glass) Color.Black else Color.White,
         tertiaryContainer = raised, onTertiaryContainer = text,
         primaryFixed = raised, primaryFixedDim = accent, onPrimaryFixed = text, onPrimaryFixedVariant = text,
         secondaryFixed = raised, secondaryFixedDim = accent, onSecondaryFixed = text, onSecondaryFixedVariant = text,
-        tertiaryFixed = raised, tertiaryFixedDim = accent, onTertiaryFixed = if (green) Color.Black else Color.White, onTertiaryFixedVariant = text,
+        tertiaryFixed = raised, tertiaryFixedDim = accent, onTertiaryFixed = if (green || glass) Color.Black else Color.White, onTertiaryFixedVariant = text,
         background = background, onBackground = text,
         surface = surface, onSurface = text, onSurfaceVariant = secondary,
         surfaceVariant = raised, surfaceTint = accent,
