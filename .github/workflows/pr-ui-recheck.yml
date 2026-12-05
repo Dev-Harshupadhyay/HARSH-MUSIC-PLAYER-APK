@@ -1,0 +1,59 @@
+name: Recheck exact tested PR APK on Android
+on:
+  push:
+    branches: [arena/8b3896ac-harsh-music-player-apk]
+    paths: [scripts/capture_screenshots.py, .github/workflows/pr-ui-recheck.yml]
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  actual-android:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Verify native and engine-free jobs and identical Android sources
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh run view 47549384439 --json headSha,jobs > "$RUNNER_TEMP/tested.json"
+          python3 - <<'PYTEST'
+          import json,os
+          r=json.load(open(os.environ['RUNNER_TEMP']+'/tested.json'))
+          assert r['headSha']=='2bf629b503ad60753aed38133401d6e907e084e8'
+          jobs={j['name']:j['conclusion'] for j in r['jobs']}
+          assert jobs['native']=='success' and jobs['engine-free']=='success', jobs
+          PYTEST
+          git diff --exit-code 2bf629b503ad60753aed38133401d6e907e084e8 HEAD -- app native-runtime gradle gradlew gradlew.bat build.gradle.kts settings.gradle.kts gradle.properties
+      - uses: actions/download-artifact@v4
+        with:
+          name: harsh-music-debug-no-engine
+          path: screenshot-apk
+          run-id: 47549384439
+          github-token: ${{ github.token }}
+      - name: Install QA media generator
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      - name: Enable hardware virtualization
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - name: Verify themes, launcher icons, real playback, Recents stop and saved history
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 30
+          target: default
+          arch: x86_64
+          cores: 2
+          ram-size: 1536M
+          disable-animations: false
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none -camera-front none -no-metrics
+          script: python3 scripts/capture_screenshots.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: harsh-pr-real-android
+          path: docs/harsh/screenshots/

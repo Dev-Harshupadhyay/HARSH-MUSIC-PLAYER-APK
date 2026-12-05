@@ -173,8 +173,14 @@ try:
     adb('shell','am','start','-W','-n',PKG+'/.MainActivity');time.sleep(.5);assert_local_greeting()
     results['foreground_resume_refreshed_greeting']=True
     assert click('Profile');assert click('Support Harsh',scroll=True)
-    shot('support-top');assert click('Copy UPI ID',scroll=True);adb('shell','input','swipe',240,350,240,550,300);shot('support-qr')
+    shot('support-top');assert click('Copy UPI ID',scroll=True)
+    # The UPI caption is BELOW the QR. Do not swipe back toward the page title
+    # after copying; that made this assertion depend on the previous scroll offset.
+    for _ in range(5):
+        if 'pmharsh@fam' in ' '.join(n.get('text','') for n in nodes()):break
+        adb('shell','input','swipe',240,750,240,430,300);time.sleep(.3)
     assert 'pmharsh@fam' in ' '.join(n.get('text','') for n in nodes())
+    time.sleep(1);shot('support-qr')
     results['support_qr_and_copy_button_reachable']=True
     back();assert click('Home');top()
     assert click('UI test tone A',scroll=True), 'Real MediaStore QA track not found on Home'

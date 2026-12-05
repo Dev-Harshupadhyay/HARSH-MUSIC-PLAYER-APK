@@ -10,6 +10,7 @@ concurrency:
   cancel-in-progress: true
 jobs:
   engine-free:
+    if: "!startsWith(github.event.head_commit.message, 'test(ui):')"
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:
@@ -53,6 +54,7 @@ jobs:
           name: harsh-music-debug-no-engine
           path: app/build/outputs/apk/debug/app-debug.apk
   native:
+    if: "!startsWith(github.event.head_commit.message, 'test(ui):')"
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:
