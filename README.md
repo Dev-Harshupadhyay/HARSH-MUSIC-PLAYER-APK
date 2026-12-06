@@ -4,7 +4,7 @@
 
 <p align="center">
   <strong>Local listening. Expressive themes. One real music player.</strong><br>
-  An existing Kotlin / Jetpack Compose Android app, customized as HARSH MUSIC.
+  <strong>HARSH MUSIC</strong> · Built with <strong>Kotlin</strong> &amp; <strong>Jetpack Compose</strong>.
 </p>
 
 <p align="center">
@@ -17,7 +17,24 @@
 
 ---
 
-## What's new in v1.10.0
+## ⚡ Built with
+
+<table>
+  <tr>
+    <td align="center"><img src="docs/harsh/readme/tech/kotlin.svg" width="400" alt="Kotlin logo — KOTLIN, language"><br><strong>KOTLIN</strong> · App logic</td>
+    <td align="center"><img src="docs/harsh/readme/tech/jetpackcompose.svg" width="400" alt="Jetpack Compose logo — JETPACK COMPOSE, native UI"><br><strong>JETPACK COMPOSE</strong> · Native screens</td>
+  </tr>
+  <tr>
+    <td align="center"><img src="docs/harsh/readme/tech/android.svg" width="400" alt="Android logo — ANDROID, mobile platform"><br><strong>ANDROID</strong> · Android 8.0+</td>
+    <td align="center"><img src="docs/harsh/readme/tech/gradle.svg" width="400" alt="Gradle logo — GRADLE, build tooling"><br><strong>GRADLE</strong> · Build, test &amp; lint</td>
+  </tr>
+</table>
+
+<p align="center"><strong>MEDIA3 / EXOPLAYER</strong> &nbsp;•&nbsp; <strong>COROUTINES &amp; FLOW</strong> &nbsp;•&nbsp; <strong>MATERIAL 3</strong> &nbsp;•&nbsp; <strong>JDK 21</strong></p>
+
+---
+
+## ✨ What's new in v1.10.0
 
 | Update | What it means |
 | :--- | :--- |
@@ -30,7 +47,9 @@
 
 No account, playlist, taste or appearance reset was introduced. Fresh installations default to **black + neon green**; a saved theme remains selected when reopening.
 
-## Four looks, one library
+<a id="four-looks-one-library"></a>
+
+## 🎨 Four looks, one library
 
 **These are actual installed-app screenshots, not UI mockups.** Tap an image to open the original capture.
 
@@ -86,7 +105,9 @@ Change the look at **Profile → Appearance** or **Settings → Appearance**. Th
 
 The greeting follows the phone's local time and timezone and refreshes on resume/time changes. The anime Home banner stays fixed; it is not taken from the current song. The original uploaded Purple **1672 × 941** and Green **1024 × 1536** assets are preserved byte-for-byte. Light retains its existing **430 × 226** reference crop; no HD upgrade is claimed. [Asset provenance](docs/harsh/asset-provenance-v1.9.1.json).
 
-## Download & installation
+<a id="download--installation"></a>
+
+## 📥 Download & installation
 
 | Item | Link / details |
 | :--- | :--- |
@@ -118,7 +139,7 @@ Signer certificate SHA-256
 
 </details>
 
-## Verified, with clear limits
+## ✅ Verified, with clear limits
 
 | Check | Observed result |
 | :--- | :--- |
@@ -143,7 +164,9 @@ Search, provider integrations, local files, playlists, queue, supported download
 
 Optional support is available at **Profile → Support Harsh**: UPI deep link, QR and Copy UPI ID for `pmharsh@fam`. Verify the recipient in your UPI app before paying. HARSH MUSIC never collects a UPI PIN or claims an unverified payment succeeded. [Developer website](https://new-profotilo-flame.vercel.app/).
 
-## Build it yourself
+<a id="build-it-yourself"></a>
+
+## 🛠️ Build it yourself
 
 **Toolchain:** JDK 21 · Android platform `37.0` · Android Build Tools `36.0.0`.
 
@@ -160,14 +183,23 @@ cd HARSH-MUSIC-PLAYER-APK
   :app:assembleDebug :app:testDebugUnitTest :app:lintDebug
 ```
 
-APK output: `app/build/outputs/apk/debug/app-debug.apk`. Native-runtime provenance and carrier checksum are documented in the [build workflow](.github/workflows/pr-verification.yml) and [Credits](docs/harsh/CREDITS.md). Locally generated debug keys are not interchangeable with a published APK's signing key.
+APK output: `app/build/outputs/apk/debug/app-debug.apk`. Native-runtime provenance and carrier checksum are documented in the [build workflow](.github/workflows/pr-verification.yml) and [technical / third-party notices](docs/harsh/CREDITS.md). Locally generated debug keys are not interchangeable with a published APK's signing key.
 
 ### Project notes
 
 [Implementation v1.10.0](docs/harsh/IMPLEMENTATION-v1.10.0.md) · [Modified files](MODIFIED_FILES.txt) · [Release notes](RELEASE_NOTES_HARSH.md) · [Screenshot gallery](docs/harsh/SCREENSHOTS.md) · [Historical v1.9.1 verification](docs/harsh/VERIFICATION-v1.9.1.md)
 
-## Credits & licence
+## 👨‍💻 Credits
 
-Based on **[Spotifeur by jean-voila](https://github.com/jean-voila/Spotifeur)** v1.7.1 (`a03746699354e3d0a577ce36a085732f0d6ff537`). Licensed under [GPL-3.0](LICENSE); original copyrights and third-party notices are preserved. [Full credits](docs/harsh/CREDITS.md) · [Original documentation](UPSTREAM_README.md).
+<p align="center">
+  <img src="docs/harsh/readme/author.svg" width="100%" alt="HARSH UPADHYAY — HARSH MUSIC branding, UI customization and project maintenance">
+</p>
 
-HARSH MUSIC branding/customization: **Harsh Upadhyay**. User-provided reference images are retained without claiming authorship. The approved monogram was generated and selected separately by the user; the README header reuses that approved logo. Service names and trademarks belong to their respective owners. HARSH MUSIC is not affiliated with Spotify and does not use Spotify's logo as its app identity.
+<h3 align="center"><strong>HARSH UPADHYAY</strong></h3>
+<p align="center"><strong>HARSH MUSIC branding · UI customization · Project maintenance</strong><br><a href="https://new-profotilo-flame.vercel.app/"><strong>Portfolio / Developer website →</strong></a></p>
+
+## Licence & notices
+
+Licensed under [GPL-3.0](LICENSE). Original copyrights, source attribution and required third-party notices are preserved in the [legal / third-party notices](docs/harsh/CREDITS.md) and corresponding source files.
+
+User-provided reference images are retained without claiming authorship. The approved HARSH MUSIC monogram was generated and selected separately by the user; the README header reuses that approved logo. Technology icons identify their respective tools and trademark owners; they do not imply endorsement. [README image notes](docs/harsh/readme/ASSET-NOTICES.md).
