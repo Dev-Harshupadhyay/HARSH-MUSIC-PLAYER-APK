@@ -1,0 +1,11 @@
+{
+  "version": "1.10.0",
+  "tag": "harsh-v1.10.0",
+  "build_run_id": 47549384439,
+  "ui_run_id": 47550649845,
+  "apk_source_revision": "2bf629b503ad60753aed38133401d6e907e084e8",
+  "capture_revision": "d473655693c584f43c1ee75e65a069d4b3ad0672",
+  "apk_bytes": 85187335,
+  "apk_sha256": "c5d3166fc0c5dafd016c48c6580db278fa069ce76b56f222707a75b97b80ec01",
+  "signer_certificate_sha256": "4ca848b7801705561c0e8b1756b8816bab9501285b5d0498d3233cdc5d69e326"
+}

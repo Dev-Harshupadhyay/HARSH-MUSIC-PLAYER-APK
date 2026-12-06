@@ -9,6 +9,8 @@ permissions:
 
 jobs:
   publish:
+    # v1.10.0 publishes the exact previously tested/signed artifact, never a rebuild.
+    if: github.ref_name != 'harsh-v1.10.0'
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:
