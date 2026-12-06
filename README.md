@@ -90,8 +90,9 @@ The greeting follows the phone's local time and timezone and refreshes on resume
 
 | Item | Link / details |
 | :--- | :--- |
-| **Current verified native APK** | [Download v1.10.0 APK ZIP](https://nightly.link/Dev-Harshupadhyay/HARSH-MUSIC-PLAYER-APK/actions/artifacts/15945053043.zip) |
-| **Inside the ZIP** | Extract `app/build/outputs/apk/debug/app-debug.apk`. |
+| **Current verified native APK** | [Download v1.10.0 APK directly](https://github.com/Dev-Harshupadhyay/HARSH-MUSIC-PLAYER-APK/releases/download/harsh-v1.10.0/HARSH-MUSIC-v1.10.0-debug.apk) |
+| **Release Assets** | [Open v1.10.0 release](https://github.com/Dev-Harshupadhyay/HARSH-MUSIC-PLAYER-APK/releases/tag/harsh-v1.10.0) · choose `HARSH-MUSIC-v1.10.0-debug.apk`; no ZIP extraction needed. |
+| **Complete source / evidence** | [Source ZIP](https://github.com/Dev-Harshupadhyay/HARSH-MUSIC-PLAYER-APK/releases/download/harsh-v1.10.0/HARSH-MUSIC-v1.10.0-complete-source.zip) · [Real UI ZIP](https://github.com/Dev-Harshupadhyay/HARSH-MUSIC-PLAYER-APK/releases/download/harsh-v1.10.0/HARSH-MUSIC-v1.10.0-real-ui.zip). These are not installers. |
 | **Compatibility** | Android **8.0+**, ARM64 device; package `fr.spotifeur`. |
 | **Build identity** | v1.10.0 · versionCode **35** · debug-signed · native runtime included. |
 | **Screenshot evidence** | [45 unmodified evidence files](docs/harsh/screenshots) · [Browse the gallery](docs/harsh/SCREENSHOTS.md). |
@@ -100,7 +101,7 @@ The greeting follows the phone's local time and timezone and refreshes on resume
 > [!WARNING]
 > **Check signing before installing.** The v1.10.0 CI debug certificate differs from the published v1.9.1 certificate. Android will reject a direct update of that APK. Reliable in-place updates require the original trusted signing key. **Do not uninstall without a backup: uninstalling deletes private app data and may remove downloads.** No automatic uninstall or data reset is performed.
 
-The current APK link is a **CI artifact**, not a new stable-signed release; artifact retention applies. If it expires, use the source and verification records to identify the build—do not substitute an unverified mirror.
+The current download is a **published GitHub Release Asset**, not a temporary CI ZIP. Publication copied the exact already-verified APK without rebuilding or re-signing. It remains **debug-signed**, not a stable release-key migration. [Publication verification](https://github.com/Dev-Harshupadhyay/HARSH-MUSIC-PLAYER-APK/actions/runs/47606890649).
 
 <details>
 <summary><strong>APK checksum and signing identity</strong></summary>

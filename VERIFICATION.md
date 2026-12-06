@@ -27,7 +27,7 @@
 - SHA-256: `c5d3166fc0c5dafd016c48c6580db278fa069ce76b56f222707a75b97b80ec01`.
 - Local `apksigner verify --verbose --print-certs`: **verifies**, v2 signature, RSA 2048 Android Debug certificate.
 - Signer certificate SHA-256: `4ca848b7801705561c0e8b1756b8816bab9501285b5d0498d3233cdc5d69e326`.
-- [Download native APK ZIP](https://nightly.link/Dev-Harshupadhyay/HARSH-MUSIC-PLAYER-APK/actions/artifacts/15945053043.zip) (contains `app/build/outputs/apk/debug/app-debug.apk`; CI artifact retention applies).
+- [Download native APK directly](https://github.com/Dev-Harshupadhyay/HARSH-MUSIC-PLAYER-APK/releases/download/harsh-v1.10.0/HARSH-MUSIC-v1.10.0-debug.apk) · [Published release](https://github.com/Dev-Harshupadhyay/HARSH-MUSIC-PLAYER-APK/releases/tag/harsh-v1.10.0). No ZIP extraction needed. The original CI artifact remains build provenance; the published APK was copied without rebuilding or re-signing.
 
 ## Important remaining limits
 
@@ -36,3 +36,7 @@
 Actual UI/playback testing used an Android API 30 x86_64 emulator with an engine-free APK. The native variant was built, unit-tested, linted, and independently signature/package-verified, but physical ARM64/native-provider playback, OEM launcher caching, Bluetooth/audio focus/battery behaviour and UPI settlement remain unverified. Not every latent app bug is claimed fixed.
 
 Historical v1.9.1 verification is preserved in `docs/harsh/VERIFICATION-v1.9.1.md` and its published release. The generic screenshots directory now contains v1.10.0 evidence; do not label it v1.9.1 evidence.
+
+## Published Release Assets
+
+[Publication run 47606890649](https://github.com/Dev-Harshupadhyay/HARSH-MUSIC-PLAYER-APK/actions/runs/47606890649) succeeded. The release is public, non-draft and marked Latest. Nine uploaded assets include the direct APK, APK checksum, source archive, 45-file UI evidence archive, test/lint reports, verification Markdown/JSON, signature report and aggregate checksums. The public APK was downloaded again and its SHA-256 matched `c5d3166fc0c5dafd016c48c6580db278fa069ce76b56f222707a75b97b80ec01` exactly. Signing compatibility limitations above remain unchanged.

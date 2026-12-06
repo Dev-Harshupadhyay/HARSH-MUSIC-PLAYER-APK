@@ -7,7 +7,7 @@ Verification: native and engine-free variants each passed 218 tests and lint wit
 - [Implementation notes](docs/harsh/IMPLEMENTATION-v1.10.0.md)
 - [Machine-readable verification](docs/harsh/verification-v1.10.0.json)
 - [Actual Android screenshots](docs/harsh/screenshots)
-- [Native APK ZIP](https://nightly.link/Dev-Harshupadhyay/HARSH-MUSIC-PLAYER-APK/actions/artifacts/15945053043.zip)
+- [Direct v1.10.0 APK](https://github.com/Dev-Harshupadhyay/HARSH-MUSIC-PLAYER-APK/releases/download/harsh-v1.10.0/HARSH-MUSIC-v1.10.0-debug.apk)
 
 ---
 
